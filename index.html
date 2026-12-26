@@ -669,6 +669,16 @@ svg{display:block}
   white-space:nowrap;
 }
 .prod-meta small{font-size:10.5px;color:var(--muted)}
+.prod-brand-tag{
+  padding:1px 7px;
+  border-radius:7px;
+  background:#f4f0ff;
+  border:1px solid #e2daf6;
+  color:#6f57ad;
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+}
 .prod-aside{flex:0 0 auto;text-align:right}
 .stock-badge{
   display:inline-block;
@@ -1129,6 +1139,7 @@ svg{display:block}
   line-height:1.55;
 }
 .edit-hint b{flex:0 0 auto;display:grid;place-items:center;width:16px;height:16px;margin-top:1px;border-radius:50%;background:#c9574a;color:#fff;font-size:10px}
+.edit-hint:empty{display:none}
 .edit-hint.ok{background:#f1f8f4;border-color:#cfe7d8;color:#2f7d55}
 .edit-hint.ok b{background:#2f7d55}
 .edit-preview{
@@ -1264,24 +1275,30 @@ svg{display:block}
 .detail-slot.has-image{border-style:solid;border-color:#dceaf2;background:#fff;cursor:default}
 .detail-slot.has-image img{width:100%;height:100%;object-fit:cover}
 .detail-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.detail-add-pick{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.detail-ai{position:absolute;top:4px;left:4px;z-index:3;padding:3px 7px;border:0;border-radius:8px;background:linear-gradient(135deg,#2b7fb5,#3f9ad6);color:#fff;font-size:10px;font-weight:700;line-height:1.2;cursor:pointer}
 .detail-remove{position:absolute;top:4px;right:4px;z-index:2;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(24,42,56,.72);color:#fff;font-size:14px;line-height:1;cursor:pointer}
 .detail-replace{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:5px 0;background:rgba(24,42,56,.58);color:#fff;font-size:10px;font-weight:600;cursor:pointer}
 .detail-replace input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .detail-count{color:var(--blue);font-weight:700}
+.edit-optional{color:#9aa7b0;font-style:normal;font-weight:400}
+.edit-textarea{min-height:82px;resize:vertical;line-height:1.6}
+.ai-desc-btn{width:100%;margin-top:7px;padding:7px 0;border:1px solid #d9e9f3;border-radius:10px;background:#f4f9fd;color:var(--blue);font-size:11.5px;font-weight:700;cursor:pointer}
 .editor-slot-ref{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:9px 11px;border-radius:11px;background:var(--blue-soft);color:var(--blue)}
 .editor-slot-ref span{font-size:11px;color:#6e93ab}
 .editor-slot-ref strong{font-size:12.5px}
 .editor-slot-ref small{margin-left:auto;font-size:10px;color:#6e93ab}
-.edit-help{margin:-6px 0 12px;font-size:10.5px;color:var(--muted)}
+.edit-help{margin:9px 0 8px;font-size:10.5px;line-height:1.55;color:var(--muted)}
 .edit-required{color:#c0503f;font-style:normal}
 .editor-save{flex:1;width:100%}
 .record-foot-actions{display:flex;justify-content:flex-end;margin-top:10px}
 .editor-inventory-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 0 9px}
 .editor-inventory-head b{font-size:12.5px;color:var(--ink)}
 .editor-inventory-head small{font-size:10.5px;color:var(--muted)}
-.stock-triple{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stock-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stock-grid + .stock-grid{margin-top:9px}
 .stock-cell{min-width:0}
-.stock-cell .form-label{margin-bottom:5px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.stock-cell .form-label{margin-bottom:5px;font-size:10.5px;color:var(--muted);white-space:normal;line-height:1.5}
 .stock-cell .form-label i{vertical-align:middle}
 .stock-value{display:block;height:40px;padding:0 6px;border-radius:10px;background:#f2f6f9;border:1px solid #e4ecf1;color:var(--ink);font-size:14px;font-weight:800;line-height:40px;text-align:center}
 .stock-value.low{background:#fdf3f1;border-color:#f3d3cd;color:var(--red)}
@@ -1665,14 +1682,14 @@ svg{display:block}
     { id:'g3', name:'普通会员礼品', productIds:['p4'] }
   ];
   const PRODUCTS = [
-    { id:'p1', slot:1, name:'面部护理礼盒', cost:28, price:98, stock:300, remaining:150, tone:0 },
-    { id:'p2', slot:2, name:'眼周护理套装', cost:96, price:553, stock:300, remaining:150, tone:1 },
-    { id:'p3', slot:3, name:'保湿喷雾', cost:18, price:79, stock:80, remaining:40, tone:2 },
-    { id:'p4', slot:4, name:'胶原面膜套装', cost:36, price:128, stock:48, remaining:24, tone:3 },
-    { id:'p5', slot:5, name:'口红礼盒', cost:48, price:199, stock:6, remaining:2, tone:0 },
-    { id:'p6', slot:6, name:'精华护理套装', cost:72, price:326, stock:50, remaining:25, tone:1 },
-    { id:'p7', slot:7, name:'香氛护手礼盒', cost:32, price:118, stock:120, remaining:60, tone:2 },
-    { id:'p8', slot:8, name:'焕颜精华液', cost:58, price:268, stock:90, remaining:45, tone:3 }
+    { id:'p1', slot:1, name:'面部护理礼盒', brand:'素研 SUYAN', desc:'温和氨基酸洁面搭配舒缓精华，秋冬换季维稳，敏感肌也能日常使用。', cost:28, price:98, stock:300, remaining:150, tone:0 },
+    { id:'p2', slot:2, name:'眼周护理套装', brand:'肌研 LAB', desc:'紧致淡纹眼霜搭配金属按摩棒，早晚分步护理，改善眼周暗沉。', cost:96, price:553, stock:300, remaining:150, tone:1 },
+    { id:'p3', slot:3, name:'保湿喷雾', brand:'水研 AQUA', desc:'细腻雾感喷雾，随时补水也方便叠加精华，出行装可随身携带。', cost:18, price:79, stock:80, remaining:40, tone:2 },
+    { id:'p4', slot:4, name:'胶原面膜套装', brand:'素研 SUYAN', desc:'重组胶原蛋白膜布贴合度高，敷后肌肤紧致透亮，礼盒内含 5 片。', cost:36, price:128, stock:48, remaining:24, tone:3 },
+    { id:'p5', slot:5, name:'口红礼盒', brand:'COLOR NOTE', desc:'丝绒哑光质地礼盒，含四支日常色号，通勤与约会都合适。', cost:48, price:199, stock:6, remaining:2, tone:0 },
+    { id:'p6', slot:6, name:'精华护理套装', brand:'肌研 LAB', desc:'高浓度烟酰胺精华温和提亮，混油皮夏季用也不黏腻。', cost:72, price:326, stock:50, remaining:25, tone:1 },
+    { id:'p7', slot:7, name:'香氛护手礼盒', brand:'手作 HANDS', desc:'乳木果护手霜滋润不黏，留香约 8 小时，礼盒含三支旅行装。', cost:32, price:118, stock:120, remaining:60, tone:2 },
+    { id:'p8', slot:8, name:'焕颜精华液', brand:'安瓶 ANBOW', desc:'安瓶式精华双效抗初老，上脸清爽好推开，夜间叠加面霜使用。', cost:58, price:268, stock:90, remaining:45, tone:3 }
   ];
   PRODUCTS.forEach(p => {
     p.threshold = Math.floor(p.stock / 2);
@@ -1972,7 +1989,7 @@ svg{display:block}
       const chips = prods.length ? prods.map(p => `
         <span class="tier-prod-chip">
           ${p.image ? `<img src="${p.image}" alt="">` : `<i>第 ${p.slot} 格</i>`}
-          <span class="tpc-body"><b>${escapeAttr(p.name)}</b><small>${escapeAttr(t.name)} · 第 ${p.slot} 格</small></span>
+          <span class="tpc-body"><b>${escapeAttr(p.name)}</b><small>${p.brand ? escapeAttr(p.brand) + ' · ' : ''}${escapeAttr(t.name)} · 第 ${p.slot} 格</small></span>
           <em class="tpc-price">￥${p.price.toFixed(2)}</em>
         </span>`).join('')
         : `<span class="tier-prod-empty">未选择九宫格商品，点击「编辑档位」添加</span>`;
@@ -1993,7 +2010,6 @@ svg{display:block}
           </div>
           <div class="tier-actions">
             <button class="btn-ghost" type="button" data-action="open-tier-editor" data-id="${t.id}">编辑档位</button>
-            <button class="btn-ghost" type="button" data-action="tier-add-members" data-id="${t.id}">按等级选择</button>
             <button class="btn-primary" type="button" data-action="jump-member-page" data-id="${t.id}">去添加人</button>
           </div>
         </article>`;
@@ -2036,7 +2052,7 @@ svg{display:block}
       const prodList = prods.length ? prods.map(p => `
         <div class="preview-prod">
           <span class="prod-thumb tone-${p.tone}">${p.image ? `<img src="${p.image}" alt="">` : `<i>${p.slot}</i>`}</span>
-          <div class="m-main"><b>${escapeAttr(p.name)}</b><small>九宫格第 ${p.slot} 格 · 剩余 ${p.remaining} 件 · 单件成本 ￥${p.cost.toFixed(2)}</small></div>
+          <div class="m-main"><b>${escapeAttr(p.name)}</b><small>${p.brand ? escapeAttr(p.brand) + ' · ' : ''}九宫格第 ${p.slot} 格 · 剩余 ${p.remaining} 件 · 单件成本 ￥${p.cost.toFixed(2)}</small></div>
           <b class="prod-price">￥${p.price.toFixed(2)}</b>
         </div>`).join('') : `<div class="tier-empty"><b>本档还没有选择九宫格商品</b>请点击底部「重新编辑」进入档位编辑选择 1 个商品。</div>`;
       const rows = members.length ? members.map(id => previewMemberRow(memberById(id), hasProd ? tier : null, true)).join('')
@@ -2063,7 +2079,6 @@ svg{display:block}
           </div>
           <div class="mp-edit-bar">
             <button class="btn-ghost" type="button" data-action="re-edit-tier" data-id="${tier.id}">重新编辑</button>
-            <button class="tier-preview-btn" type="button" data-action="preview-add-members" data-id="${tier.id}">按等级选择</button>
             <button class="btn-primary" type="button" data-action="jump-member-page" data-id="${tier.id}">＋ 添加指定会员</button>
           </div>
         </div>`;
@@ -2105,7 +2120,6 @@ svg{display:block}
         </div>
         <div class="mp-edit-bar">
           <button class="btn-ghost" type="button" data-action="toggle-preview-edit">${mp.editMode ? '完成编辑' : '重新选择'}</button>
-          <button class="tier-preview-btn" type="button" data-action="preview-add-members">按等级选择</button>
           <button class="btn-primary" type="button" data-action="jump-member-page">＋ 添加指定会员</button>
         </div>
       </div>`;
@@ -2237,8 +2251,8 @@ svg{display:block}
       const overAssigned = required > remaining;
       const prodTier = state.giftTiers.find(t => t.productIds.indexOf(p.id) >= 0);
       const stateText = isLow
-        ? '库存不足 · 剩余 ' + remaining + ' 件，预警线 ' + p.threshold + ' 件，建议补货 ' + replenish + ' 件'
-        : '库存正常 · 剩余 ' + remaining + ' 件，预警线 ' + p.threshold + ' 件';
+        ? '库存不足 · 剩余 ' + remaining + ' 件，报警数量 ' + p.threshold + ' 件，建议补货 ' + replenish + ' 件'
+        : '库存正常 · 剩余 ' + remaining + ' 件，报警数量 ' + p.threshold + ' 件';
       return `
         <article class="prod-card" id="prod-${p.id}">
           <div class="prod-top">
@@ -2249,6 +2263,7 @@ svg{display:block}
               <strong>${p.name}</strong>
               <div class="prod-meta">
                 <span class="slot-tag">第 ${p.slot} 格</span>
+                ${p.brand ? `<span class="prod-brand-tag">${escapeAttr(p.brand)}</span>` : ''}
                 ${prodTier ? `<span class="prod-tier-tag">${escapeAttr(prodTier.name)}</span>` : ''}
                 <small>单件成本 ￥${p.cost.toFixed(2)}</small>
                 <small>详图 ${(p.detailImages || []).filter(Boolean).length}/3</small>
@@ -2301,7 +2316,7 @@ svg{display:block}
       warn.innerHTML = `
         <div class="gw-head">
           <span class="gw-icon">✓</span>
-          <span class="gw-copy"><strong>库存正常 · ${list.length} 件商品均高于预警线</strong><small>剩余库存低于预警线时，会在此提醒补货。</small></span>
+          <span class="gw-copy"><strong>库存正常 · ${list.length} 件商品均高于报警数量</strong><small>剩余库存低于报警数量时，会在此提醒补货。</small></span>
         </div>`;
       return;
     }
@@ -2315,7 +2330,7 @@ svg{display:block}
         <div class="gw-row">
           <span>
             <b>${i === 0 ? '<em class="gw-priority">优先补货</em>' : ''}九宫格第 ${item.p.slot} 格 · ${item.p.name}</b>
-            <small>当前剩余 ${item.remaining} 件 · 预警线 ${item.threshold} 件</small>
+            <small>当前剩余 ${item.remaining} 件 · 报警数量 ${item.threshold} 件</small>
           </span>
           <span class="gw-action">
             <strong>建议补 ${item.replenish} 件</strong>
@@ -2414,7 +2429,7 @@ svg{display:block}
             </div>
           </div>
           <div class="sheet-card">
-            <div class="editor-media-title"><b>本档指定会员</b><span><small>已选 ${members.length} 人</small> <button class="tier-preview-btn" type="button" data-action="tier-add-members" data-id="${tier.id}">按等级选择</button></span></div>
+            <div class="editor-media-title"><b>本档指定会员</b><span><small>已选 ${members.length} 人</small></span></div>
             ${memberRows}
           </div>
         </div>
@@ -2790,7 +2805,6 @@ svg{display:block}
       ${productChips}
       ${rows}
       <div class="record-foot-actions">
-        <button class="tier-preview-btn" type="button" data-action="claims-picker">按等级选择</button>
         <button class="rec-complete-btn" type="button" data-action="jump-member-page">＋ 添加指定人</button>
       </div>`;
   }
@@ -2815,7 +2829,7 @@ svg{display:block}
         <article class="rec-stock-row">
           <div class="rec-stock-main">
             <strong>${escapeAttr(item.product.name)}</strong>
-            <small>九宫格第 ${item.product.slot} 格 · ${item.low ? '库存偏低' : '库存正常'} · 预警线 ${item.product.threshold} 件</small>
+            <small>九宫格第 ${item.product.slot} 格 · ${item.low ? '库存偏低' : '库存正常'} · 报警数量 ${item.product.threshold} 件</small>
           </div>
           <div class="rec-stock-meta">
             <span class="rec-stock-value ${item.low ? 'is-remove' : 'is-add'}">剩余 ${item.remaining} 件</span>
@@ -2842,11 +2856,11 @@ svg{display:block}
       <button class="rec-stock-back" type="button" data-action="records-stock-back">‹ 返回全部库存</button>
       ${summary}
       <div class="record-filters">
-        <span class="rec-state ${detail.low ? '' : 'is-complete'}">${escapeAttr(product.name)} · 预警线 ${product.threshold} 件</span>
+        <span class="rec-state ${detail.low ? '' : 'is-complete'}">${escapeAttr(product.name)} · 报警数量 ${product.threshold} 件</span>
       </div>
       ${logRows}
       <div class="restock-card">
-        <div class="restock-head"><b>补充库存</b><small>${detail.low ? '低于预警线，建议补 ' + replenish + ' 件' : '当前库存充足'}</small></div>
+        <div class="restock-head"><b>补充库存</b><small>${detail.low ? '低于报警数量，建议补 ' + replenish + ' 件' : '当前库存充足'}</small></div>
         <div class="restock-row">
           <input class="field-input" id="restockInput" type="number" min="1" step="1" inputmode="numeric" placeholder="输入补货数量（件）">
           <button class="btn-primary" type="button" data-action="restock-apply">确认补货</button>
@@ -2868,9 +2882,11 @@ svg{display:block}
     const n = Math.floor(Number(value));
     if (!Number.isFinite(n) || n <= 0) { showToast('请输入大于 0 的补货数量'); return; }
     if (n > 9999) { showToast('单次补货最多 9999 件'); return; }
+    const oldStock = product.stock;
+    const autoThreshold = product.threshold === Math.floor(oldStock / 2);
     product.stock += n;
     product.remaining += n;
-    product.threshold = Math.floor(product.stock / 2);
+    if (autoThreshold) product.threshold = Math.floor(product.stock / 2);
     state.logs[product.id] = state.logs[product.id] || [];
     state.logs[product.id].unshift({ label:'库存补充', delta:n, time:nowText(), ref:'库存调整' });
     renderMain();
@@ -2927,8 +2943,8 @@ svg{display:block}
     if (!product && state.products.length >= 8) { showToast('九宫格最多添加 8 件商品'); return; }
     const detailImages = product ? [0,1,2].map(i => (product.detailImages || [])[i] || '') : ['','',''];
     state.editor = product
-      ? { mode:'edit', id:product.id, focus:focus || '', draft:{ name:product.name, price:String(product.price), cost:String(product.cost), stock:String(product.stock), tone:product.tone, image:product.image || '', detailImages } }
-      : { mode:'add', id:null, focus:'', draft:{ name:'', price:'', cost:'', stock:'', tone:state.products.length % 4, image:'', detailImages } };
+      ? { mode:'edit', id:product.id, focus:focus || '', draft:{ brand:product.brand || '', name:product.name, desc:product.desc || '', price:String(product.price), cost:String(product.cost), stock:String(product.stock), threshold:String(product.threshold), thresholdTouched:product.threshold !== Math.floor(product.stock / 2), tone:product.tone, image:product.image || '', detailImages } }
+      : { mode:'add', id:null, focus:'', draft:{ brand:'', name:'', desc:'', price:'', cost:'', stock:'', threshold:'', thresholdTouched:false, tone:state.products.length % 4, image:'', detailImages } };
     state.picker = null;
     state.assign = null;
     state.records = null;
@@ -3057,12 +3073,64 @@ svg{display:block}
     </svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
+  function buildAiDetailDataUrl(a, variant){
+    const style = AI_STYLES.find(s => s.id === a.style) || AI_STYLES[0];
+    const pal = style.palettes[variant % style.palettes.length];
+    const dims = a.ratio === '1:1' ? [340,340] : a.ratio === '4:3' ? [380,285] : [288,380];
+    const w = dims[0], h = dims[1];
+    const s = Math.min(w, h) / 300;
+    const cx = variant === 1 ? w * 0.34 : variant === 2 ? w * 0.66 : w * 0.5;
+    const cy = h * 0.34;
+    const g = variant === 0 ? [0,0,1,1] : variant === 1 ? [0,1,1,0] : [1,0,0,1];
+    const brand = Array.from(String(a.brand || '').trim() || '产品品牌').slice(0, 8).join('');
+    const name = Array.from(String(a.name || '').trim() || '产品名称').slice(0, 8).join('');
+    const descLines = String(a.desc || '').trim()
+      .split(/\n|；|;/).map(t => t.trim()).filter(Boolean)
+      .slice(0, 3)
+      .map(t => Array.from(t).slice(0, 18).join(''));
+    const descSvg = descLines.map((line, i) =>
+      `<text x="16" y="${h - 16 - (descLines.length - 1 - i) * 20}" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="${Math.max(10, 12 * s)}" font-weight="500" fill="rgba(38,60,75,.62)">${xmlEscape(line)}</text>`
+    ).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+      <defs>
+        <linearGradient id="bg" x1="${g[0]}" y1="${g[1]}" x2="${g[2]}" y2="${g[3]}">
+          <stop offset="0" stop-color="${pal[0]}"/>
+          <stop offset="1" stop-color="${pal[1]}"/>
+        </linearGradient>
+      </defs>
+      <rect width="${w}" height="${h}" fill="url(#bg)"/>
+      <circle cx="${variant === 1 ? w * 0.86 : w * 0.14}" cy="${variant === 2 ? h * 0.16 : h * 0.12}" r="${34 * s}" fill="rgba(255,255,255,.3)"/>
+      <circle cx="${variant === 2 ? w * 0.12 : w * 0.88}" cy="${variant === 1 ? h * 0.5 : h * 0.46}" r="${22 * s}" fill="rgba(255,255,255,.22)"/>
+      <rect x="14" y="14" width="${Math.max(58, brand.length * 11 + 22)}" height="22" rx="11" fill="rgba(255,255,255,.76)"/>
+      <text x="${14 + Math.max(58, brand.length * 11 + 22) / 2}" y="29" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="10.5" font-weight="700" fill="${pal[2]}">${xmlEscape(brand)}</text>
+      <g transform="translate(${cx} ${cy}) scale(${s})">
+        <ellipse cx="0" cy="58" rx="66" ry="11" fill="rgba(24,52,70,.10)"/>
+        <rect x="-46" y="-6" width="92" height="62" rx="8" fill="${pal[2]}"/>
+        <rect x="-46" y="-6" width="92" height="62" rx="8" fill="rgba(255,255,255,.08)"/>
+        <rect x="-52" y="-24" width="104" height="24" rx="7" fill="${pal[2]}"/>
+        <rect x="-52" y="-24" width="104" height="24" rx="7" fill="rgba(255,255,255,.22)"/>
+        <rect x="-8" y="-24" width="16" height="80" fill="rgba(255,255,255,.82)"/>
+        <rect x="-46" y="8" width="92" height="14" fill="rgba(255,255,255,.82)"/>
+        <path d="M0 -24 C-26 -58 -54 -40 -30 -24 Z" fill="rgba(255,255,255,.9)"/>
+        <path d="M0 -24 C26 -58 54 -40 30 -24 Z" fill="rgba(255,255,255,.9)"/>
+        <circle cx="0" cy="-24" r="7" fill="#fff"/>
+      </g>
+      <text x="${w / 2}" y="${cy + 84 * s}" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="${Math.max(16, 24 * s)}" font-weight="800" fill="${pal[2]}">${xmlEscape(name)}</text>
+      <text x="${w / 2}" y="${cy + 108 * s}" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="${Math.max(10, 12 * s)}" font-weight="600" fill="rgba(38,60,75,.55)">AI 生成详图 · 原型演示</text>
+      ${descSvg}
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
   function openAiCover(){
     if (!state.editor) return;
     syncEditorDraft();
     state.aiCover = {
+      mode:'cover',
+      detailIndex:-1,
       content: state.editor.draft.name || '',
       desc: '',
+      brand: state.editor.draft.brand || '',
+      name: state.editor.draft.name || '',
       style: 'fresh',
       ratio: '5:4',
       results: [],
@@ -3070,6 +3138,44 @@ svg{display:block}
       loading: false
     };
     renderOverlays();
+  }
+  function openAiDetail(index){
+    if (!state.editor) return;
+    syncEditorDraft();
+    const slot = Math.min(2, Math.max(0, Number(index) || 0));
+    state.aiCover = {
+      mode:'detail',
+      detailIndex:slot,
+      content: state.editor.draft.name || '',
+      desc: state.editor.draft.desc || '',
+      brand: state.editor.draft.brand || '',
+      name: state.editor.draft.name || '',
+      style: 'fresh',
+      ratio: '3:4',
+      results: [],
+      selected: 0,
+      loading: false
+    };
+    renderOverlays();
+  }
+  function buildAiDesc(brand, name){
+    const b = String(brand || '').trim() || '本品牌';
+    const n = String(name || '').trim() || '本品';
+    return b + '「' + n + '」礼赠套装：\n'
+      + '1. 规格与配置：' + n + '一套，含正装与配套护理步骤说明。\n'
+      + '2. 适用人群：日常护理与会员礼赠皆宜，敏感肌建议先做局部测试。\n'
+      + '3. 使用方法：洁面后取适量均匀涂抹，避开眼周；早晚各一次。\n'
+      + '4. 温馨提示：置于阴凉处保存，开封后请尽快使用，收到货请核对数量与外观。';
+  }
+  function generateAiDesc(){
+    const e = state.editor;
+    if (!e) return;
+    syncEditorDraft();
+    const text = buildAiDesc(e.draft.brand, e.draft.name);
+    e.draft.desc = text;
+    const field = document.getElementById('editDesc');
+    if (field) field.value = text;
+    showToast('已生成详细文字描述');
   }
   function closeAiCover(){
     clearTimeout(aiCoverTimer);
@@ -3080,6 +3186,16 @@ svg{display:block}
   function syncAiCover(){
     const a = state.aiCover;
     if (!a) return;
+    if (a.mode === 'detail') {
+      const brand = document.getElementById('aiBrand');
+      const name = document.getElementById('aiName');
+      const desc = document.getElementById('aiDetailDesc');
+      if (brand) a.brand = brand.value;
+      if (name) a.name = name.value;
+      if (desc) a.desc = desc.value;
+      a.content = a.name;
+      return;
+    }
     const content = document.getElementById('aiContent');
     const desc = document.getElementById('aiDesc');
     if (content) a.content = content.value;
@@ -3089,6 +3205,28 @@ svg{display:block}
     const a = state.aiCover;
     if (!a || a.loading) return;
     syncAiCover();
+    if (a.mode === 'detail') {
+      if (!String(a.name).trim()) {
+        showToast('请填写产品名称');
+        const input = document.getElementById('aiName');
+        if (input) input.focus();
+        return;
+      }
+      a.loading = true;
+      a.results = [];
+      a.selected = 0;
+      renderOverlays();
+      clearTimeout(aiCoverTimer);
+      aiCoverTimer = setTimeout(() => {
+        if (state.aiCover !== a) return;
+        a.loading = false;
+        a.results = [0,1,2].map(i => buildAiDetailDataUrl(a, i));
+        a.selected = 0;
+        renderOverlays();
+        showToast('已生成 3 张详图');
+      }, 1100);
+      return;
+    }
     if (!String(a.content).trim()) {
       showToast('请填写图片内容');
       const input = document.getElementById('aiContent');
@@ -3115,6 +3253,15 @@ svg{display:block}
     const src = a.results[a.selected] || a.results[0];
     clearTimeout(aiCoverTimer);
     aiCoverTimer = null;
+    if (a.mode === 'detail') {
+      const slot = a.detailIndex;
+      state.editor.draft.detailImages = state.editor.draft.detailImages || ['','',''];
+      state.editor.draft.detailImages[slot] = src;
+      state.aiCover = null;
+      renderOverlays();
+      showToast('已应用 AI 生成详图 ' + (slot + 1));
+      return;
+    }
     state.editor.draft.image = src;
     state.aiCover = null;
     renderOverlays();
@@ -3123,17 +3270,19 @@ svg{display:block}
   function renderAiCover(){
     const a = state.aiCover;
     if (!a) return '';
+    const isDetail = a.mode === 'detail';
     const styleChips = AI_STYLES.map(s => `<button type="button" class="${a.style === s.id ? 'on' : ''}" data-action="ai-style" data-style="${s.id}">${s.name}</button>`).join('');
-    const ratioChips = [['5:4','5:4 推荐'],['1:1','1:1'],['4:3','4:3']].map(r => `<button type="button" class="${a.ratio === r[0] ? 'on' : ''}" data-action="ai-ratio" data-ratio="${r[0]}">${r[1]}</button>`).join('');
-    const ratioCss = a.ratio === '1:1' ? '1/1' : a.ratio === '4:3' ? '4/3' : '5/4';
+    const ratioList = isDetail ? [['3:4','3:4 推荐'],['1:1','1:1'],['4:3','4:3']] : [['5:4','5:4 推荐'],['1:1','1:1'],['4:3','4:3']];
+    const ratioChips = ratioList.map(r => `<button type="button" class="${a.ratio === r[0] ? 'on' : ''}" data-action="ai-ratio" data-ratio="${r[0]}">${r[1]}</button>`).join('');
+    const ratioCss = a.ratio === '1:1' ? '1/1' : a.ratio === '4:3' ? '4/3' : isDetail ? '3/4' : '5/4';
     const loading = a.loading
       ? `<div class="ai-loading"><div class="ai-skel" style="aspect-ratio:${ratioCss}"></div><div class="ai-skel" style="aspect-ratio:${ratioCss}"></div><div class="ai-skel" style="aspect-ratio:${ratioCss}"></div></div>
-         <div class="ai-loading-text"><span class="ai-dot"></span>AI 正在生成主图，请稍候…</div>`
+         <div class="ai-loading-text"><span class="ai-dot"></span>AI 正在生成${isDetail ? '详图' : '主图'}，请稍候…</div>`
       : '';
     const results = a.results.length
       ? `<div class="ai-results">${a.results.map((src, i) => `
           <button type="button" class="ai-result ${a.selected === i ? 'on' : ''}" style="aspect-ratio:${ratioCss}" data-action="ai-pick" data-index="${i}" aria-label="选择方案 ${i + 1}">
-            <img src="${src}" alt="AI 生成主图方案 ${i + 1}">
+            <img src="${src}" alt="AI 生成${isDetail ? '详图' : '主图'}方案 ${i + 1}">
             <span class="ai-check">✓</span>
             <span class="ai-no">方案 ${i + 1}</span>
           </button>`).join('')}</div>`
@@ -3143,27 +3292,38 @@ svg{display:block}
          <button class="ai-primary" type="button" disabled>生成中…</button>`
       : a.results.length
         ? `<button class="ai-cancel" type="button" data-action="ai-generate">重新生成</button>
-           <button class="ai-primary" type="button" data-action="ai-apply">使用选中主图</button>`
+           <button class="ai-primary" type="button" data-action="ai-apply">使用选中${isDetail ? '详图' : '主图'}</button>`
         : `<button class="ai-cancel" type="button" data-action="ai-close">取消</button>
-           <button class="ai-primary" type="button" data-action="ai-generate">生成 3 张主图</button>`;
+           <button class="ai-primary" type="button" data-action="ai-generate">生成 3 张${isDetail ? '详图' : '主图'}</button>`;
+    const fields = isDetail
+      ? `<label class="ai-field" for="aiBrand"><span>产品品牌</span>
+            <input class="field-input" id="aiBrand" maxlength="30" placeholder="例如：素研 SUYAN" value="${escapeAttr(a.brand)}">
+          </label>
+          <label class="ai-field" for="aiName"><span>产品名称 <i>*</i></span>
+            <input class="field-input" id="aiName" maxlength="40" placeholder="例如：面部护理礼盒" value="${escapeAttr(a.name)}">
+          </label>
+          <label class="ai-field" for="aiDetailDesc"><span>详细文字描述</span>
+            <textarea class="field-input ai-textarea" id="aiDetailDesc" maxlength="200" rows="4" placeholder="例如：温和氨基酸洁面搭配舒缓精华，敏感肌可用">${escapeAttr(a.desc)}</textarea>
+          </label>`
+      : `<label class="ai-field" for="aiContent"><span>图片内容 <i>*</i></span>
+            <input class="field-input" id="aiContent" maxlength="30" placeholder="例如：面部护理礼盒" value="${escapeAttr(a.content)}">
+          </label>
+          <label class="ai-field" for="aiDesc"><span>文字描述（选填）</span>
+            <textarea class="field-input ai-textarea" id="aiDesc" maxlength="120" rows="3" placeholder="可分行输入，最多 3 行，例如：浅蓝背景，礼盒居中，柔和光影">${escapeAttr(a.desc)}</textarea>
+          </label>`;
     return `
       <div class="overlay-screen ai-layer">
         <div class="ai-backdrop" data-action="ai-close"></div>
-        <section class="ai-sheet" role="dialog" aria-modal="true" aria-label="AI 生成主图">
+        <section class="ai-sheet" role="dialog" aria-modal="true" aria-label="AI 生成${isDetail ? '详图' : '主图'}">
           <header class="ai-head">
-            <div><h2>AI 生成主图</h2><small>本地演示 · 不上传</small></div>
+            <div><h2>AI 生成${isDetail ? '详图' : '主图'}</h2><small>本地演示 · 不上传</small></div>
             <button class="ai-x" type="button" data-action="ai-close" aria-label="关闭">×</button>
           </header>
           <div class="ai-body">
-            <label class="ai-field" for="aiContent"><span>图片内容 <i>*</i></span>
-              <input class="field-input" id="aiContent" maxlength="30" placeholder="例如：面部护理礼盒" value="${escapeAttr(a.content)}">
-            </label>
-            <label class="ai-field" for="aiDesc"><span>文字描述（选填）</span>
-              <textarea class="field-input ai-textarea" id="aiDesc" maxlength="120" rows="3" placeholder="可分行输入，最多 3 行，例如：浅蓝背景，礼盒居中，柔和光影">${escapeAttr(a.desc)}</textarea>
-            </label>
+            ${fields}
             <div class="ai-field"><span>画面风格</span><div class="ai-chips">${styleChips}</div></div>
             <div class="ai-field"><span>画面比例</span><div class="ai-chips">${ratioChips}</div></div>
-            <p class="ai-hint">生成 3 张主图，可挑选一张设为商品主图。</p>
+            <p class="ai-hint">${isDetail ? '生成 3 张详图，可挑选一张写入第 ' + (a.detailIndex + 1) + ' 张详图位。' : '生成 3 张主图，可挑选一张设为商品主图。'}</p>
             ${loading}
             ${results}
           </div>
@@ -3408,10 +3568,12 @@ svg{display:block}
     const stock = Number(draft.stock);
     const hasNums = draft.stock !== '' && Number.isFinite(stock) && stock >= 0;
     if (!hasNums) return { hasNums:false, stock:0, sold:0, remaining:0, threshold:0, low:false };
-    const threshold = Math.floor(stock / 2);
+    const alarm = Number(draft.threshold);
+    const hasAlarm = draft.threshold !== '' && draft.threshold !== undefined && draft.threshold !== null && Number.isFinite(alarm) && alarm >= 0;
+    const threshold = hasAlarm ? Math.floor(alarm) : Math.floor(stock / 2);
     const remaining = product && stock === product.stock
       ? Math.min(product.remaining, stock)
-      : threshold;
+      : Math.floor(stock / 2);
     const sold = Math.max(0, stock - remaining);
     return { hasNums:true, stock, sold, remaining, threshold, low: remaining < threshold };
   }
@@ -3429,6 +3591,9 @@ svg{display:block}
     const threshold = calc.threshold;
     const low = calc.low;
     const soldCount = calc.sold;
+    const thresholdValue = d.threshold !== undefined && d.threshold !== null && d.threshold !== ''
+      ? d.threshold
+      : (hasNums ? String(Math.floor(stock / 2)) : '');
     const hint = '<div class="edit-hint" id="editLowHint"></div>';
     const imagePreview = d.image
       ? `<img src="${d.image}" alt="商品图片预览">`
@@ -3440,11 +3605,15 @@ svg{display:block}
             <img src="${src}" alt="商品详图 ${i + 1}">
             <button class="detail-remove" type="button" data-action="remove-detail" data-index="${i}" aria-label="删除详图 ${i + 1}">×</button>
             <label class="detail-replace">更换<input id="editDetailInput${i}" type="file" accept="image/jpeg,image/png,image/webp" data-detail-index="${i}" aria-label="更换商品详图 ${i + 1}"></label>
+            <button class="detail-ai" type="button" data-action="ai-detail" data-index="${i}" aria-label="AI 生成详图 ${i + 1}">AI 生成</button>
           </div>`
-        : `<label class="detail-slot detail-add" for="editDetailInput${i}">
-            <span>＋</span><small>添加详图 ${i + 1}</small>
-            <input id="editDetailInput${i}" type="file" accept="image/jpeg,image/png,image/webp" data-detail-index="${i}" aria-label="上传商品详图 ${i + 1}">
-          </label>`;
+        : `<div class="detail-slot detail-add">
+            <label class="detail-add-pick" for="editDetailInput${i}">
+              <span>＋</span><small>添加详图 ${i + 1}</small>
+              <input id="editDetailInput${i}" type="file" accept="image/jpeg,image/png,image/webp" data-detail-index="${i}" aria-label="上传商品详图 ${i + 1}">
+            </label>
+            <button class="detail-ai" type="button" data-action="ai-detail" data-index="${i}" aria-label="AI 生成详图 ${i + 1}">AI 生成</button>
+          </div>`;
     }).join('');
     const detailCount = (d.detailImages || []).filter(Boolean).length;
     return `
@@ -3478,10 +3647,18 @@ svg{display:block}
               <strong>第 ${slot} 格</strong>
               <small>每个商品独立设置价格与库存</small>
             </div>
-            ${hint}
             <div class="edit-block">
-              <label class="form-label" for="editName">商品名称 <i class="edit-required">*</i></label>
-              <input class="field-input" id="editName" value="${escapeAttr(d.name)}" maxlength="40" placeholder="请输入商品名称">
+              <label class="form-label" for="editBrand">产品品牌 <i class="edit-required">*</i></label>
+              <input class="field-input" id="editBrand" value="${escapeAttr(d.brand)}" maxlength="30" placeholder="请输入产品品牌，例如：素研 SUYAN">
+            </div>
+            <div class="edit-block">
+              <label class="form-label" for="editName">产品名称 <i class="edit-required">*</i></label>
+              <input class="field-input" id="editName" value="${escapeAttr(d.name)}" maxlength="40" placeholder="请输入产品名称">
+            </div>
+            <div class="edit-block">
+              <label class="form-label" for="editDesc">详细文字描述 <i class="edit-optional">选填</i></label>
+              <textarea class="field-input edit-textarea" id="editDesc" rows="4" maxlength="200" placeholder="填写功效、规格、适用人群、卖点等，可点击右侧 AI 生成">${escapeAttr(d.desc)}</textarea>
+              <button class="ai-desc-btn" type="button" data-action="ai-desc">AI 生成描述</button>
             </div>
             <div class="edit-grid">
               <div class="edit-block">
@@ -3494,11 +3671,17 @@ svg{display:block}
               </div>
             </div>
             <div class="editor-inventory-head"><b>库存设置</b><small>每个商品独立计算</small></div>
-            <div class="stock-triple">
+            <div class="stock-grid">
               <div class="stock-cell">
                 <label class="form-label" for="editStock">总库存（件） <i class="edit-required">*</i></label>
                 <input class="field-input" id="editStock" type="number" min="0" step="1" inputmode="numeric" value="${escapeAttr(d.stock)}" placeholder="请输入总库存">
               </div>
+              <div class="stock-cell">
+                <label class="form-label" for="editThreshold">报警数量（件） <i class="edit-required">*</i></label>
+                <input class="field-input" id="editThreshold" type="number" min="0" step="1" inputmode="numeric" value="${escapeAttr(thresholdValue)}" placeholder="剩余低于此值报警">
+              </div>
+            </div>
+            <div class="stock-grid">
               <div class="stock-cell">
                 <span class="form-label">出货数量（件）</span>
                 <output class="stock-value" id="editSold">${soldCount}</output>
@@ -3508,7 +3691,8 @@ svg{display:block}
                 <output class="stock-value ${low ? 'low' : ''}" id="editRemaining">${remaining}</output>
               </div>
             </div>
-            <p class="edit-help">剩余库存按总库存的一半自动生成（总库存 80 → 剩余 40）；剩余低于预警线时提醒补货。</p>
+            ${hint}
+            <p class="edit-help">剩余库存按总库存的一半自动生成（总库存 80 → 剩余 40）；报警数量可自定义，剩余低于报警数量时提醒补货。</p>
             <p class="form-help" id="editSoldNote" style="margin:-4px 0 12px">${e.mode === 'edit' ? '当前出货 ' + soldCount + ' 件；修改总库存会自动写入库存记录。' : '添加后将生成一条「活动初始库存」记录。'}</p>
             <div class="edit-block">
               <label class="form-label">无图时主图色系</label>
@@ -3516,8 +3700,8 @@ svg{display:block}
             </div>
             <div class="edit-preview ${hasNums ? (low ? 'low' : 'ok') : ''}" id="editPreview">
               ${hasNums
-                ? `<b>${low ? '库存不足' : '库存正常'}</b><span>总库存 ${stock} 件 · 出货 ${soldCount} 件 · 剩余 ${remaining} 件 · 预警线 ${threshold} 件</span>`
-                : '<b>填写总库存后预览</b><span>剩余库存与预警线自动为总库存的一半</span>'}
+                ? `<b>${low ? '库存不足' : '库存正常'}</b><span>总库存 ${stock} 件 · 出货 ${soldCount} 件 · 剩余 ${remaining} 件 · 报警数量 ${threshold} 件</span>`
+                : '<b>填写总库存后预览</b><span>剩余库存自动为总库存的一半，报警数量可自定义</span>'}
             </div>
           </div>
         </div>
@@ -3534,15 +3718,26 @@ svg{display:block}
       const el = document.getElementById(id);
       return el ? el.value : '';
     };
+    if (document.getElementById('editBrand')) e.draft.brand = get('editBrand');
     if (document.getElementById('editName')) e.draft.name = get('editName');
+    if (document.getElementById('editDesc')) e.draft.desc = get('editDesc');
     if (document.getElementById('editPrice')) e.draft.price = get('editPrice');
     if (document.getElementById('editCost')) e.draft.cost = get('editCost');
     if (document.getElementById('editStock')) e.draft.stock = get('editStock');
+    if (document.getElementById('editThreshold')) e.draft.threshold = get('editThreshold');
   }
   function updateEditorPreview(){
     const e = state.editor;
     if (!e) return;
     const product = e.mode === 'edit' ? productById(e.id) : null;
+    const stockNum = Number(e.draft.stock);
+    const hasStock = e.draft.stock !== '' && Number.isFinite(stockNum) && stockNum >= 0;
+    const thresholdEl = document.getElementById('editThreshold');
+    if (!e.draft.thresholdTouched) {
+      const auto = hasStock ? String(Math.floor(stockNum / 2)) : '';
+      e.draft.threshold = auto;
+      if (thresholdEl && thresholdEl.value !== auto) thresholdEl.value = auto;
+    }
     const calc = editorStockCalc(e.draft, product);
     const soldEl = document.getElementById('editSold');
     const remainEl = document.getElementById('editRemaining');
@@ -3555,10 +3750,10 @@ svg{display:block}
         hintEl.innerHTML = '';
       } else if (calc.low) {
         hintEl.className = 'edit-hint';
-        hintEl.innerHTML = `<b>!</b><span>当前剩余 ${calc.remaining} 件，低于预警线 ${calc.threshold} 件，建议补货 ${calc.threshold - calc.remaining} 件。可直接调高下方总库存。</span>`;
+        hintEl.innerHTML = `<b>!</b><span>当前剩余 ${calc.remaining} 件，低于报警数量 ${calc.threshold} 件，建议补货 ${calc.threshold - calc.remaining} 件。可直接调高下方总库存或调整报警数量。</span>`;
       } else if (wasLow) {
         hintEl.className = 'edit-hint ok';
-        hintEl.innerHTML = `<b>✓</b><span>库存已恢复正常：剩余 ${calc.remaining} 件，预警线 ${calc.threshold} 件。</span>`;
+        hintEl.innerHTML = `<b>✓</b><span>库存已恢复正常：剩余 ${calc.remaining} 件，报警数量 ${calc.threshold} 件。</span>`;
       } else {
         hintEl.className = 'edit-hint';
         hintEl.innerHTML = '';
@@ -3578,37 +3773,44 @@ svg{display:block}
     if (!el) return;
     if (!calc.hasNums) {
       el.className = 'edit-preview';
-      el.innerHTML = '<b>填写总库存后预览</b><span>剩余库存与预警线自动为总库存的一半</span>';
+      el.innerHTML = '<b>填写总库存后预览</b><span>剩余库存自动为总库存的一半，报警数量可自定义</span>';
       return;
     }
     el.className = 'edit-preview ' + (calc.low ? 'low' : 'ok');
-    el.innerHTML = `<b>${calc.low ? '库存不足' : '库存正常'}</b><span>总库存 ${calc.stock} 件 · 出货 ${calc.sold} 件 · 剩余 ${calc.remaining} 件 · 预警线 ${calc.threshold} 件</span>`;
+    el.innerHTML = `<b>${calc.low ? '库存不足' : '库存正常'}</b><span>总库存 ${calc.stock} 件 · 出货 ${calc.sold} 件 · 剩余 ${calc.remaining} 件 · 报警数量 ${calc.threshold} 件</span>`;
   }
   function saveEditor(){
     syncEditorDraft();
     const e = state.editor;
     if (!e) return;
+    const brand = String(e.draft.brand || '').trim();
     const name = String(e.draft.name).trim();
+    const desc = String(e.draft.desc || '').trim();
     const price = Number(e.draft.price);
     const cost = Number(e.draft.cost);
     const stock = Number(e.draft.stock);
+    const alarm = Number(e.draft.threshold);
     const focusField = id => { const el = document.getElementById(id); if (el) { el.focus(); el.select && el.select(); } };
-    if (!name) { showToast('请填写商品名称'); focusField('editName'); return; }
+    if (!brand) { showToast('请填写产品品牌'); focusField('editBrand'); return; }
+    if (!name) { showToast('请填写产品名称'); focusField('editName'); return; }
     if (e.draft.price === '' || !Number.isFinite(price) || price < 0) { showToast('请填写有效的商品价格'); focusField('editPrice'); return; }
     if (e.draft.cost === '' || !Number.isFinite(cost) || cost < 0) { showToast('请填写有效的单件成本价'); focusField('editCost'); return; }
     if (e.draft.stock === '' || !Number.isFinite(stock) || stock < 0 || !Number.isInteger(stock)) { showToast('请填写 0 或正整数库存'); focusField('editStock'); return; }
+    if (e.draft.threshold === '' || e.draft.threshold === undefined || !Number.isFinite(alarm) || alarm < 0 || !Number.isInteger(alarm)) { showToast('请填写 0 或正整数的报警数量'); focusField('editThreshold'); return; }
     const round2 = v => Math.round(v * 100) / 100;
     if (e.mode === 'edit') {
       const product = productById(e.id);
       if (!product) return;
       const stockDelta = stock - product.stock;
       const oldName = product.name;
+      product.brand = brand;
       product.name = name;
+      product.desc = desc;
       product.price = round2(price);
       product.cost = round2(cost);
       product.stock = stock;
       product.remaining = stockDelta === 0 ? Math.min(product.remaining, stock) : Math.floor(stock / 2);
-      product.threshold = Math.floor(stock / 2);
+      product.threshold = alarm;
       product.tone = e.draft.tone;
       product.image = e.draft.image || '';
       product.detailImages = [0,1,2].map(i => (e.draft.detailImages || [])[i] || '');
@@ -3627,7 +3829,7 @@ svg{display:block}
     const id = 'p' + state.productSeq;
     const slot = nextFreeSlot();
     const remaining = Math.floor(stock / 2);
-    state.products.push({ id, slot, name, cost:round2(cost), price:round2(price), stock, remaining, threshold:remaining, tone:e.draft.tone, image:e.draft.image || '', detailImages:[0,1,2].map(i => (e.draft.detailImages || [])[i] || '') });
+    state.products.push({ id, slot, brand, name, desc, cost:round2(cost), price:round2(price), stock, remaining, threshold:alarm, tone:e.draft.tone, image:e.draft.image || '', detailImages:[0,1,2].map(i => (e.draft.detailImages || [])[i] || '') });
     state.logs[id] = [{ label:'活动初始库存', delta:stock, time:nowText(), ref:'商品配置' }];
     state.editor = null;
     renderMain();
@@ -3895,6 +4097,8 @@ svg{display:block}
       openAiCover();
       return;
     }
+    if (action === 'ai-detail') { openAiDetail(el.dataset.index); return; }
+    if (action === 'ai-desc') { generateAiDesc(); return; }
     if (action === 'ai-close') { closeAiCover(); return; }
     if (action === 'ai-generate') { generateAiCovers(); return; }
     if (action === 'ai-apply') { applyAiCover(); return; }
@@ -4252,7 +4456,7 @@ svg{display:block}
       rerenderPickerSearch();
       return;
     }
-    if (state.aiCover && (event.target.id === 'aiContent' || event.target.id === 'aiDesc')) {
+    if (state.aiCover && ['aiContent','aiDesc','aiBrand','aiName','aiDetailDesc'].indexOf(event.target.id) >= 0) {
       syncAiCover();
       return;
     }
@@ -4267,7 +4471,8 @@ svg{display:block}
       }
       return;
     }
-    if (state.editor && ['editName','editPrice','editCost','editStock'].indexOf(event.target.id) >= 0) {
+    if (state.editor && ['editBrand','editName','editDesc','editPrice','editCost','editStock','editThreshold'].indexOf(event.target.id) >= 0) {
+      if (event.target.id === 'editThreshold') state.editor.draft.thresholdTouched = true;
       syncEditorDraft();
       updateEditorPreview();
     }
