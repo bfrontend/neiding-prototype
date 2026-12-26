@@ -411,6 +411,83 @@ svg{display:block}
 .btn-row .btn-primary{flex:1}
 
 /* ---------- 成本预估 ---------- */
+.overview-card{
+  padding:14px;
+  margin-bottom:12px;
+  border-radius:16px;
+  background:#fff;
+  border:1px solid #d9e8f3;
+  box-shadow:var(--shadow);
+}
+.overview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.overview-head h3{margin:0;font-size:15px;color:var(--ink)}
+.overview-head small{font-size:10.5px;color:var(--muted);text-align:right}
+.ov-stats{display:flex;align-items:stretch;margin-bottom:12px;border-radius:12px;background:#f5f9fc;overflow:hidden}
+.ov-stats > div{flex:1;padding:9px 6px;text-align:center}
+.ov-stats > div + div{border-left:1px solid #e4edf3}
+.ov-stats strong{display:block;font-size:17px;font-weight:800;color:var(--blue);line-height:1.2}
+.ov-stats strong.warn{color:var(--red)}
+.ov-stats small{display:block;margin-top:2px;font-size:10px;color:var(--muted)}
+.ov-grid-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ov-grid-title b{font-size:12.5px;color:var(--ink)}
+.ov-grid-title small{font-size:10px;color:var(--muted)}
+.ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ov-cell{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:1px;
+  min-height:64px;
+  padding:6px 7px;
+  border:1px solid #e3edf4;
+  border-radius:11px;
+  background:#fbfdfe;
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+}
+.ov-cell i{
+  position:absolute;
+  top:5px;
+  left:5px;
+  display:grid;
+  place-items:center;
+  min-width:18px;
+  height:16px;
+  padding:0 4px;
+  border-radius:6px;
+  background:var(--blue-soft);
+  color:var(--blue);
+  font-style:normal;
+  font-size:9px;
+  font-weight:800;
+}
+.ov-cell b{display:block;font-size:10.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-cell small{display:block;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-cell.empty{background:#fbfcfd;border-style:dashed;color:#9fb3c0;align-items:center;justify-content:center}
+.ov-cell.empty b{color:#9fb3c0;font-weight:600}
+.ov-cell.low b{color:var(--red)}
+.ov-draw{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  border-radius:11px;
+  border:1px dashed #e7b38f;
+  background:linear-gradient(145deg,#fff5eb,#ffe8d2);
+  color:#b3591f;
+  font:inherit;
+  cursor:pointer;
+}
+.ov-draw i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff9a4a,#ef6c2e);color:#fff;font-style:normal;font-size:13px;font-weight:800;box-shadow:0 4px 10px rgba(239,108,46,.28)}
+.ov-draw b{font-size:10.5px}
+.ov-draw small{font-size:9px;opacity:.8}
+.ov-actions{display:flex;gap:8px;margin-top:12px}
+.ov-actions button{flex:1;height:38px;border-radius:11px;font-size:12px;font-weight:700}
+.roster-sheet-card{padding:0}
+
 .cost-card{
   padding:14px;
   margin-bottom:12px;
@@ -564,6 +641,7 @@ svg{display:block}
   border:1px solid #e3edf4;
   box-shadow:0 3px 10px rgba(30,80,110,.04);
 }
+.prod-card.flash{border-color:var(--blue);box-shadow:0 0 0 2px rgba(45,124,175,.22),0 6px 16px rgba(30,80,110,.1)}
 .prod-top{display:flex;align-items:flex-start;gap:10px}
 .prod-thumb{
   flex:0 0 auto;
@@ -1199,6 +1277,12 @@ svg{display:block}
 .editor-inventory-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 0 9px}
 .editor-inventory-head b{font-size:12.5px;color:var(--ink)}
 .editor-inventory-head small{font-size:10.5px;color:var(--muted)}
+.stock-triple{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stock-cell{min-width:0}
+.stock-cell .form-label{margin-bottom:5px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.stock-cell .form-label i{vertical-align:middle}
+.stock-value{display:block;height:40px;padding:0 6px;border-radius:10px;background:#f2f6f9;border:1px solid #e4ecf1;color:var(--ink);font-size:14px;font-weight:800;line-height:40px;text-align:center}
+.stock-value.low{background:#fdf3f1;border-color:#f3d3cd;color:var(--red)}
 .prod-thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .foot .btn-primary{padding:0 16px}
 
@@ -1223,8 +1307,13 @@ svg{display:block}
 .tier-preview-btn{flex:0 0 auto;padding:5px 9px;border-radius:8px;border:1px solid #cfe2ee;background:#fff;color:var(--blue);font-size:10.5px;font-weight:700}
 .tier-products{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
 .tier-prod-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 8px 4px 5px;border-radius:9px;background:#fff;border:1px solid #e1ecf3;color:#456577;font-size:10.5px;font-weight:600}
-.tier-prod-chip i{display:grid;place-items:center;width:20px;height:20px;flex:0 0 auto;border-radius:6px;background:var(--blue-soft);color:var(--blue);font-style:normal;font-size:9px}
+.tier-prod-chip i{display:grid;place-items:center;min-width:20px;height:20px;flex:0 0 auto;padding:0 5px;border-radius:6px;background:var(--blue-soft);color:var(--blue);font-style:normal;font-size:9px;white-space:nowrap}
 .tier-prod-chip img{width:20px;height:20px;flex:0 0 auto;border-radius:6px;object-fit:cover}
+.tier-prod-chip .tpc-body{min-width:0;display:flex;flex-direction:column;gap:1px}
+.tier-prod-chip .tpc-body b{font-size:11px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tier-prod-chip .tpc-body small{font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tier-prod-chip .tpc-price{margin-left:2px;font-style:normal;font-size:11px;font-weight:800;color:#d05a4a;white-space:nowrap}
+.prod-tier-tag{padding:1px 7px;border-radius:7px;background:#f2ecfb;border:1px solid #e1d6f3;color:#7a63b8;font-size:10px;font-weight:700;white-space:nowrap}
 .tier-prod-empty{padding:7px 9px;border-radius:9px;background:var(--amber-bg);color:var(--amber);font-size:10.5px;font-weight:600}
 .tier-members-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid #eef4f8;font-size:10.5px;color:var(--muted)}
 .tier-members-line b{color:var(--ink);font-size:11.5px}
@@ -1477,12 +1566,11 @@ svg{display:block}
           </section>
 
           <div class="content-heading" id="sec-gift">
-            <h2>指定中奖礼品</h2>
-            <p>先创建礼品档位并选择 1 个九宫格商品，再为档位添加指定会员。</p>
+            <h2>抽奖配置</h2>
+            <p>九宫格商品、礼品档位与指定中奖会员一览</p>
           </div>
 
-          <section class="tiers-card" id="tiersCard"></section>
-          <section class="roster-card" id="rosterCard"></section>
+          <section class="overview-card" id="overviewCard"></section>
           <section class="cost-card" id="costCard"></section>
 
           <div class="content-heading">
@@ -1514,6 +1602,12 @@ svg{display:block}
               <span class="mp-arrow">›</span>
             </button>
           </section>
+
+          <div class="content-heading">
+            <h2>礼品档位</h2>
+            <p>创建档位并选择 1 个九宫格商品，再为档位添加指定会员</p>
+          </div>
+          <section class="tiers-card" id="tiersCard"></section>
         </div>
         <footer class="foot">
           <span class="foot-note">保存当前分区的设置</span>
@@ -1621,6 +1715,7 @@ svg{display:block}
       tierEditor:null,
       memberPreview:null,
       rosterFilter:'all',
+      rosterSheet:false,
       drawCount:1,
       picker:null,
       assign:null,
@@ -1810,13 +1905,74 @@ svg{display:block}
   }
 
   /* ---------- main dynamic renders ---------- */
+  function renderOverview(){
+    const el = document.getElementById('overviewCard');
+    if (!el) return;
+    const products = state.products;
+    const lows = products.filter(isLowStock);
+    const slots = [1,2,3,4,5,6,7,8];
+    const cells = [];
+    let slotIndex = 0;
+    for (let i = 0; i < 9; i += 1) {
+      if (i === 4) {
+        cells.push('<button class="ov-draw" type="button" data-action="ov-draw" aria-label="抽奖按钮，固定占位"><i>抽</i><b>抽奖按钮</b><small>固定占 1 格</small></button>');
+        continue;
+      }
+      const slot = slots[slotIndex];
+      slotIndex += 1;
+      const p = products.find(x => x.slot === slot);
+      if (!p) {
+        cells.push('<div class="ov-cell empty"><b>第 ' + slot + ' 格</b><small>待添加商品</small></div>');
+        continue;
+      }
+      const low = isLowStock(p);
+      cells.push('<button class="ov-cell ' + (low ? 'low' : '') + '" type="button" data-action="focus-product" data-id="' + p.id + '" aria-label="第 ' + slot + ' 格 ' + escapeAttr(p.name) + '">' +
+        '<i>第 ' + slot + ' 格</i>' +
+        '<b>' + escapeAttr(p.name) + '</b>' +
+        '<small>￥' + p.price.toFixed(2) + ' · 剩余 ' + p.remaining + '</small>' +
+      '</button>');
+    }
+    el.innerHTML = `
+      <div class="overview-head">
+        <h3>抽奖配置总览</h3>
+        <small>${products.length}/8 件商品 · ${state.giftTiers.length} 个礼品档位</small>
+      </div>
+      <div class="ov-stats">
+        <div><strong>${products.length}/8</strong><small>九宫格商品</small></div>
+        <div><strong>${state.giftTiers.length}</strong><small>礼品档位</small></div>
+        <div><strong>${state.memberIds.length}</strong><small>指定会员</small></div>
+        <div><strong class="${lows.length ? 'warn' : ''}">${lows.length}</strong><small>库存预警</small></div>
+      </div>
+      <div class="ov-grid-title"><b>九宫格布局</b><small>8 个商品位 + 1 个抽奖按钮</small></div>
+      <div class="ov-grid">${cells.join('')}</div>
+      <div class="ov-actions">
+        <button type="button" class="btn-ghost" data-action="open-roster">审核 · 中奖名单</button>
+        <button type="button" class="btn-primary" data-action="open-member-preview">指定人预览</button>
+      </div>`;
+  }
+
+  function focusProduct(pid){
+    const target = document.getElementById('prod-' + pid);
+    const sc = document.getElementById('mainScroll');
+    if (!target || !sc) return;
+    const scRect = sc.getBoundingClientRect();
+    const tRect = target.getBoundingClientRect();
+    sc.scrollTo({ top: sc.scrollTop + (tRect.top - scRect.top) - 10, behavior:'smooth' });
+    target.classList.add('flash');
+    setTimeout(() => target.classList.remove('flash'), 1300);
+  }
+
   function renderTiers(){
     const tiers = state.giftTiers;
     const rows = tiers.map(t => {
       const prods = tierProducts(t);
       const memberIds = tierMemberIds(t.id);
       const chips = prods.length ? prods.map(p => `
-        <span class="tier-prod-chip">${p.image ? `<img src="${p.image}" alt="">` : `<i>${p.slot}</i>`}${escapeAttr(p.name)}</span>`).join('')
+        <span class="tier-prod-chip">
+          ${p.image ? `<img src="${p.image}" alt="">` : `<i>第 ${p.slot} 格</i>`}
+          <span class="tpc-body"><b>${escapeAttr(p.name)}</b><small>${escapeAttr(t.name)} · 第 ${p.slot} 格</small></span>
+          <em class="tpc-price">￥${p.price.toFixed(2)}</em>
+        </span>`).join('')
         : `<span class="tier-prod-empty">未选择九宫格商品，点击「编辑档位」添加</span>`;
       const names = memberIds.slice(0, 3).map(id => (memberById(id) || {}).name || '').filter(Boolean).join('、');
       return `
@@ -1954,6 +2110,8 @@ svg{display:block}
   }
 
   function renderRoster(){
+    const host = document.getElementById('rosterCard');
+    if (!host) return;
     const ids = state.memberIds;
     const pendingIds = pendingMemberIds();
     const assignedIds = assignedMemberIds();
@@ -1984,7 +2142,7 @@ svg{display:block}
       </div>
     `;
 
-    document.getElementById('rosterCard').innerHTML = `
+    host.innerHTML = `
       <div class="roster-head">
         <h3>中奖名单</h3>
         <div class="counts">
@@ -2006,6 +2164,25 @@ svg{display:block}
         <button class="btn-ghost" type="button" data-action="open-picker">按会员等级选择</button>
       </div>
     `;
+  }
+
+  function renderRosterSheet(){
+    if (!state.rosterSheet) return '';
+    return `
+      <div class="overlay-screen">
+        <header class="hdr">
+          <button class="hbtn" data-action="close-roster">‹</button>
+          <h1>中奖名单</h1>
+          <span class="haud">审核页面</span>
+        </header>
+        <div class="sheet-scroll">
+          <p class="tier-edit-note">中奖名单属于审核页面场景，抽奖配置页只在总览中提供入口。</p>
+          <section class="roster-card" id="rosterCard"></section>
+        </div>
+        <footer class="foot">
+          <button class="btn-primary" type="button" data-action="close-roster">关闭</button>
+        </footer>
+      </div>`;
   }
 
   function renderCost(){
@@ -2061,7 +2238,7 @@ svg{display:block}
         ? '库存不足 · 剩余 ' + remaining + ' 件，预警线 ' + p.threshold + ' 件，建议补货 ' + replenish + ' 件'
         : '库存正常 · 剩余 ' + remaining + ' 件，预警线 ' + p.threshold + ' 件';
       return `
-        <article class="prod-card">
+        <article class="prod-card" id="prod-${p.id}">
           <div class="prod-top">
             <span class="prod-thumb tone-${p.tone}">
               ${p.image ? `<img src="${p.image}" alt="">` : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.5" width="16" height="10" rx="1.5"/><path d="M3.5 6.5h17v3h-17zM12 6.5v13"/><path d="M12 6.5c-2.4 0-3.8-1-3.8-2.3S9.6 2.6 12 6.5c2.4-3.9 3.8-2.3 3.8-1S14.4 6.5 12 6.5z"/></svg>`}
@@ -2070,6 +2247,7 @@ svg{display:block}
               <strong>${p.name}</strong>
               <div class="prod-meta">
                 <span class="slot-tag">第 ${p.slot} 格</span>
+                ${prodTier ? `<span class="prod-tier-tag">${escapeAttr(prodTier.name)}</span>` : ''}
                 <small>单件成本 ￥${p.cost.toFixed(2)}</small>
                 <small>详图 ${(p.detailImages || []).filter(Boolean).length}/3</small>
               </div>
@@ -2081,7 +2259,7 @@ svg{display:block}
           </div>
           <div class="stock-line">
             <span>总库存<b>${p.stock}</b></span>
-            <span>售出数量<b>${sold}</b></span>
+            <span>出货数量<b>${sold}</b></span>
             <span>剩余库存<b>${remaining}</b></span>
           </div>
           <div class="stock-state ${isLow ? 'low' : ''}"><i>${isLow ? '!' : '✓'}</i>${stateText}</div>
@@ -2146,6 +2324,7 @@ svg{display:block}
   }
 
   function renderMain(){
+    renderOverview();
     renderTiers();
     renderRoster();
     renderCost();
@@ -3223,19 +3402,31 @@ svg{display:block}
         </section>
       </div>`;
   }
+  function editorStockCalc(draft, product){
+    const stock = Number(draft.stock);
+    const hasNums = draft.stock !== '' && Number.isFinite(stock) && stock >= 0;
+    if (!hasNums) return { hasNums:false, stock:0, sold:0, remaining:0, threshold:0, low:false };
+    const threshold = Math.floor(stock / 2);
+    const remaining = product && stock === product.stock
+      ? Math.min(product.remaining, stock)
+      : threshold;
+    const sold = Math.max(0, stock - remaining);
+    return { hasNums:true, stock, sold, remaining, threshold, low: remaining < threshold };
+  }
   function renderEditor(){
     const e = state.editor;
     if (!e) return '';
     const d = e.draft;
     const product = e.mode === 'edit' ? productById(e.id) : null;
     const slot = product ? product.slot : state.products.reduce((m,p) => Math.max(m, p.slot || 0), 0) + 1;
-    const redeemed = product ? soldOf(product) : 0;
     const tones = [0,1,2,3].map(t => `<button type="button" class="${d.tone === t ? 'on' : ''} tone-${t}" data-action="edit-tone" data-tone="${t}" aria-label="主图色系 ${t + 1}"></button>`).join('');
-    const stock = Number(d.stock);
-    const hasNums = d.stock !== '' && Number.isFinite(stock) && stock >= 0;
-    const remaining = hasNums ? Math.floor(stock / 2) : 0;
-    const threshold = hasNums ? Math.floor(stock / 2) : 0;
-    const low = hasNums && remaining < threshold;
+    const calc = editorStockCalc(d, product);
+    const hasNums = calc.hasNums;
+    const stock = calc.stock;
+    const remaining = calc.remaining;
+    const threshold = calc.threshold;
+    const low = calc.low;
+    const soldCount = calc.sold;
     const hint = product && isLowStock(product)
       ? `<div class="edit-hint"><b>!</b><span>当前剩余 ${product.remaining} 件，低于预警线 ${product.threshold} 件，建议补货 ${restockNeed(product)} 件。可直接调高下方总库存。</span></div>` : '';
     const imagePreview = d.image
@@ -3302,19 +3493,29 @@ svg{display:block}
               </div>
             </div>
             <div class="editor-inventory-head"><b>库存设置</b><small>每个商品独立计算</small></div>
-            <div class="edit-block">
-              <label class="form-label" for="editStock">总库存（件） <i class="edit-required">*</i></label>
-              <input class="field-input" id="editStock" type="number" min="0" step="1" inputmode="numeric" value="${escapeAttr(d.stock)}" placeholder="请输入总库存">
+            <div class="stock-triple">
+              <div class="stock-cell">
+                <label class="form-label" for="editStock">总库存（件） <i class="edit-required">*</i></label>
+                <input class="field-input" id="editStock" type="number" min="0" step="1" inputmode="numeric" value="${escapeAttr(d.stock)}" placeholder="请输入总库存">
+              </div>
+              <div class="stock-cell">
+                <span class="form-label">出货数量（件）</span>
+                <output class="stock-value" id="editSold">${soldCount}</output>
+              </div>
+              <div class="stock-cell">
+                <span class="form-label">剩余库存（件）</span>
+                <output class="stock-value ${low ? 'low' : ''}" id="editRemaining">${remaining}</output>
+              </div>
             </div>
-            <p class="edit-help">输入总库存后，剩余库存与预警线自动按总库存的一半生成；剩余库存低于预警线时提醒补货。</p>
-            <p class="form-help" style="margin:-4px 0 12px">${e.mode === 'edit' ? '当前售出 ' + redeemed + ' 件；修改总库存会自动写入库存记录。' : '添加后将生成一条「活动初始库存」记录。'}</p>
+            <p class="edit-help">剩余库存按总库存的一半自动生成（总库存 80 → 剩余 40）；剩余低于预警线时提醒补货。</p>
+            <p class="form-help" id="editSoldNote" style="margin:-4px 0 12px">${e.mode === 'edit' ? '当前出货 ' + soldCount + ' 件；修改总库存会自动写入库存记录。' : '添加后将生成一条「活动初始库存」记录。'}</p>
             <div class="edit-block">
               <label class="form-label">无图时主图色系</label>
               <div class="edit-tones">${tones}</div>
             </div>
             <div class="edit-preview ${hasNums ? (low ? 'low' : 'ok') : ''}" id="editPreview">
               ${hasNums
-                ? `<b>${low ? '库存不足' : '库存正常'}</b><span>保存后总库存 ${stock} 件 · 剩余 ${remaining} 件 · 预警线 ${threshold} 件</span>`
+                ? `<b>${low ? '库存不足' : '库存正常'}</b><span>总库存 ${stock} 件 · 出货 ${soldCount} 件 · 剩余 ${remaining} 件 · 预警线 ${threshold} 件</span>`
                 : '<b>填写总库存后预览</b><span>剩余库存与预警线自动为总库存的一半</span>'}
             </div>
           </div>
@@ -3340,19 +3541,30 @@ svg{display:block}
   function updateEditorPreview(){
     const e = state.editor;
     if (!e) return;
+    const product = e.mode === 'edit' ? productById(e.id) : null;
+    const calc = editorStockCalc(e.draft, product);
+    const soldEl = document.getElementById('editSold');
+    const remainEl = document.getElementById('editRemaining');
+    const noteEl = document.getElementById('editSoldNote');
+    if (soldEl) soldEl.textContent = calc.hasNums ? calc.sold : '—';
+    if (remainEl) {
+      remainEl.textContent = calc.hasNums ? calc.remaining : '—';
+      remainEl.classList.toggle('low', calc.hasNums && calc.low);
+    }
+    if (noteEl) {
+      noteEl.textContent = state.editor.mode === 'edit'
+        ? (calc.hasNums ? '当前出货 ' + calc.sold + ' 件；修改总库存会自动写入库存记录。' : '填写总库存后自动计算出货数量。')
+        : '添加后将生成一条「活动初始库存」记录。';
+    }
     const el = document.getElementById('editPreview');
     if (!el) return;
-    const stock = Number(e.draft.stock);
-    const hasNums = e.draft.stock !== '' && Number.isFinite(stock) && stock >= 0;
-    if (!hasNums) {
+    if (!calc.hasNums) {
       el.className = 'edit-preview';
       el.innerHTML = '<b>填写总库存后预览</b><span>剩余库存与预警线自动为总库存的一半</span>';
       return;
     }
-    const remaining = Math.floor(stock / 2);
-    const threshold = Math.floor(stock / 2);
-    el.className = 'edit-preview ok';
-    el.innerHTML = `<b>库存正常</b><span>保存后总库存 ${stock} 件 · 剩余 ${remaining} 件 · 预警线 ${threshold} 件</span>`;
+    el.className = 'edit-preview ' + (calc.low ? 'low' : 'ok');
+    el.innerHTML = `<b>${calc.low ? '库存不足' : '库存正常'}</b><span>总库存 ${calc.stock} 件 · 出货 ${calc.sold} 件 · 剩余 ${calc.remaining} 件 · 预警线 ${calc.threshold} 件</span>`;
   }
   function saveEditor(){
     syncEditorDraft();
@@ -3377,7 +3589,7 @@ svg{display:block}
       product.price = round2(price);
       product.cost = round2(cost);
       product.stock = stock;
-      product.remaining = Math.floor(stock / 2);
+      product.remaining = stockDelta === 0 ? Math.min(product.remaining, stock) : Math.floor(stock / 2);
       product.threshold = Math.floor(stock / 2);
       product.tone = e.draft.tone;
       product.image = e.draft.image || '';
@@ -3441,15 +3653,17 @@ svg{display:block}
 
   function renderOverlays(){
     let html = '';
-    if (state.picker) html += renderPicker();
-    else if (state.assign) html += renderAssign();
-    else if (state.editor) { html += renderEditor(); if (state.aiCover) html += renderAiCover(); }
-    else if (state.tierEditor) html += renderTierEditor();
-    else if (state.memberPreview) html += renderMemberPreview();
-    else if (state.records) html += renderRecords();
-    else if (state.aiShare) html += renderAiShare();
+    if (state.picker) { html += renderPicker(); state.rosterSheet = false; }
+    else if (state.assign) { html += renderAssign(); state.rosterSheet = false; }
+    else if (state.editor) { html += renderEditor(); if (state.aiCover) html += renderAiCover(); state.rosterSheet = false; }
+    else if (state.tierEditor) { html += renderTierEditor(); state.rosterSheet = false; }
+    else if (state.memberPreview) { html += renderMemberPreview(); state.rosterSheet = false; }
+    else if (state.records) { html += renderRecords(); state.rosterSheet = false; }
+    else if (state.aiShare) { html += renderAiShare(); state.rosterSheet = false; }
+    else if (state.rosterSheet) html += renderRosterSheet();
     html += renderModal();
     document.getElementById('overlayRoot').innerHTML = html;
+    if (state.rosterSheet) renderRoster();
   }
 
   /* ---------- scrollspy ---------- */
@@ -3615,6 +3829,10 @@ svg{display:block}
     if (action === 'open-stock') { openRecords('inventory', el.dataset.id); return; }
     if (action === 'stock-overview') { openRecords('inventory', null); return; }
     if (action === 'open-claims') { openRecords('claims', null); return; }
+    if (action === 'open-roster') { state.rosterSheet = true; renderOverlays(); return; }
+    if (action === 'close-roster') { state.rosterSheet = false; renderOverlays(); return; }
+    if (action === 'focus-product') { focusProduct(el.dataset.id); return; }
+    if (action === 'ov-draw') { showToast('抽奖按钮固定占用 1 格，九宫格共 8 个商品位'); return; }
     if (action === 'close-records' || action === 'close-stock' || action === 'close-claims') { state.records = null; renderOverlays(); return; }
     if (action === 'records-backdrop') { if (event.target === el) { state.records = null; renderOverlays(); } return; }
     if (action === 'records-tab') {
