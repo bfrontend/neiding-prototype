@@ -1492,7 +1492,7 @@ svg{display:block}
             <div class="gallery-warning" id="warnCard"></div>
             <div id="productList"></div>
             <button class="gallery-add" id="addProductBtn" type="button" data-action="add-product">
-              <span>＋</span><b id="addProductLabel">添加九宫格第 7 档</b>
+              <span>＋</span><b id="addProductLabel">添加九宫格第 7 格</b>
             </button>
             <div class="gallery-records">
               <button type="button" data-action="open-claims">中奖领取记录</button>
@@ -1553,9 +1553,9 @@ svg{display:block}
   });
   TIERS.forEach(t => { t.count = MEMBERS.filter(m => m.level === t.name).length; });
   const GIFT_TIERS = [
-    { id:'g1', code:'一档', name:'高级会员礼品', productIds:['p1'] },
-    { id:'g2', code:'二档', name:'终极会员礼品', productIds:['p2','p3'] },
-    { id:'g3', code:'三档', name:'普通会员礼品', productIds:['p4','p5'] }
+    { id:'g1', name:'高级会员礼品', productIds:['p1'] },
+    { id:'g2', name:'终极会员礼品', productIds:['p2','p3'] },
+    { id:'g3', name:'普通会员礼品', productIds:['p4','p5'] }
   ];
   const PRODUCTS = [
     { id:'p1', slot:1, name:'面部护理礼盒', cost:28, price:98, stock:300, remaining:150, tone:0 },
@@ -1594,7 +1594,7 @@ svg{display:block}
     return {
       memberIds:INITIAL.memberIds.slice(),
       assignments:Object.assign({},INITIAL.assignments),
-      giftTiers:GIFT_TIERS.map(t => ({ id:t.id, code:t.code, name:t.name, productIds:t.productIds.slice() })),
+      giftTiers:GIFT_TIERS.map(t => ({ id:t.id, name:t.name, productIds:t.productIds.slice() })),
       products:cloneProducts(),
       logs:initialLogs(),
       claimMeta:{ 'm:m1':{ assignedAt:'2026/11/25 10:02' }, 'm:m2':{ assignedAt:'2026/11/25 10:02' } },
@@ -1662,14 +1662,6 @@ svg{display:block}
     delete state.assignments[id];
     return m;
   }
-  function nextTierCode(){
-    const codes = ['一档','二档','三档','四档','五档','六档'];
-    return codes.find(c => !state.giftTiers.some(t => t.code === c)) || ('第 ' + (state.giftTiers.length + 1) + ' 档');
-  }
-  function defaultTierName(code){
-    const map = { '一档':'高级会员礼品', '二档':'终极会员礼品', '三档':'普通会员礼品' };
-    return map[code] || '自定义礼品';
-  }
   function nextTierId(){
     state.tierSeq += 1;
     return 'g' + state.tierSeq;
@@ -1710,7 +1702,6 @@ svg{display:block}
       return `
         <article class="gift-tier" data-tier="${t.id}">
           <div class="tier-top">
-            <span class="tier-code">${escapeAttr(t.code)}</span>
             <div class="tier-title">
               <b>${escapeAttr(t.name || '未命名礼品')}</b>
               <small>九宫格商品 ${prods.length}/2 · 已选 ${memberIds.length} 位会员</small>
@@ -1733,7 +1724,7 @@ svg{display:block}
         <h3>礼品档位</h3>
         <button class="tier-preview-btn" type="button" data-action="new-tier">＋ 新增档位</button>
       </div>
-      <div class="tier-list">${rows || '<div class="tier-empty"><b>还没有礼品档位</b>点击右上角「新增档位」创建一档礼品，并选择 1–2 个九宫格商品。</div>'}</div>
+      <div class="tier-list">${rows || '<div class="tier-empty"><b>还没有礼品档位</b>点击右上角「新增档位」创建礼品档位，并选择 1–2 个九宫格商品。</div>'}</div>
     `;
   }
 
@@ -1748,7 +1739,7 @@ svg{display:block}
           <div class="member-detail-badges"><span>积分 ${m.points}</span><span>余额 ￥${m.balance}</span><span>最近到店 ${m.lastVisit}</span></div>
         </div>
         <div class="m-side">
-          <span class="mp-tier-tag ${tier ? '' : 'pending'}">${tier ? escapeAttr(tier.code) + ' · ' + escapeAttr(tier.name) : '待指定档位'}</span>
+          <span class="mp-tier-tag ${tier ? '' : 'pending'}">${tier ? escapeAttr(tier.name) : '待指定档位'}</span>
           ${editMode ? `<button class="mp-remove" type="button" data-action="preview-remove-member" data-id="${m.id}">删除</button>` : ''}
         </div>
       </div>`;
@@ -1766,7 +1757,7 @@ svg{display:block}
       const prodList = prods.length ? prods.map(p => `
         <div class="preview-prod">
           <span class="prod-thumb tone-${p.tone}">${p.image ? `<img src="${p.image}" alt="">` : `<i>${p.slot}</i>`}</span>
-          <div class="m-main"><b>${escapeAttr(p.name)}</b><small>九宫格第 ${p.slot} 档 · 剩余 ${p.remaining} 件 · 单件成本 ￥${p.cost.toFixed(2)}</small></div>
+          <div class="m-main"><b>${escapeAttr(p.name)}</b><small>九宫格第 ${p.slot} 格 · 剩余 ${p.remaining} 件 · 单件成本 ￥${p.cost.toFixed(2)}</small></div>
           <b class="prod-price">￥${p.price.toFixed(2)}</b>
         </div>`).join('') : `<div class="tier-empty"><b>本档还没有选择九宫格商品</b>请点击底部「重新编辑」进入档位编辑选择 1–2 个商品。</div>`;
       const rows = members.length ? members.map(id => previewMemberRow(memberById(id), hasProd ? tier : null, true)).join('')
@@ -1780,7 +1771,6 @@ svg{display:block}
           </header>
           <div class="sheet-scroll">
             <div class="preview-hero">
-              <span class="tier-code">${escapeAttr(tier.code)}</span>
               <h3>${escapeAttr(tier.name || '未命名礼品')}</h3>
               <p>已选 ${prods.length} 个九宫格商品 · 已指定 ${members.length} 位会员</p>
             </div>
@@ -1804,7 +1794,7 @@ svg{display:block}
     const rows = groups.map(g => `
       <div class="level-group">
         <div class="level-head">
-          <div class="level-head-main"><b>${escapeAttr(g.tier.code)} · ${escapeAttr(g.tier.name)}</b><small>${escapeAttr(tierProductLabel(g.tier))} · ${g.ids.length} 人</small></div>
+          <div class="level-head-main"><b>${escapeAttr(g.tier.name)}</b><small>${escapeAttr(tierProductLabel(g.tier))} · ${g.ids.length} 人</small></div>
         </div>
         <div class="level-members" style="padding-left:0">${g.ids.map(id => previewMemberRow(memberById(id), g.tier, mp.editMode)).join('')}</div>
       </div>`).join('');
@@ -1859,7 +1849,7 @@ svg{display:block}
             <small>${m.phone} · ${m.type} · 编号 ${m.no}</small>
           </div>
           <div class="m-side">
-            <button class="prod-tag ${hasProd ? '' : 'pending'}" type="button" data-action="change-product" data-key="${m.id}">${tier ? escapeAttr(tier.code + ' ' + tier.name) : '待指定档位'}</button>
+            <button class="prod-tag ${hasProd ? '' : 'pending'}" type="button" data-action="change-product" data-key="${m.id}">${tier ? escapeAttr(tier.name) : '待指定档位'}</button>
             <button class="rm" type="button" data-action="remove-entry" data-key="${m.id}">移除</button>
           </div>
         </div>
@@ -1912,7 +1902,7 @@ svg{display:block}
     const single = n ? perRound / n : 0;
     const total = perRound * draws;
     const rows = byTier.size ? Array.from(byTier.values()).map(({ tier, cost, count }) =>
-      `<div><span>${escapeAttr(tier.code)} · ${escapeAttr(tier.name)} · ${count} 位会员</span><b>￥${(cost * draws).toFixed(2)}</b></div>`
+      `<div><span>${escapeAttr(tier.name)} · ${count} 位会员</span><b>￥${(cost * draws).toFixed(2)}</b></div>`
     ).join('') + `<div class="cost-total-row"><span>合计 · ${n} 人 × ${draws} 次</span><b>￥${total.toFixed(2)}</b></div>` : `<div><span>尚未指定中奖会员</span><b>￥0.00</b></div>`;
     document.getElementById('costCard').innerHTML = `
       <div class="cost-head">
@@ -1952,7 +1942,7 @@ svg{display:block}
             <div class="prod-copy">
               <strong>${p.name}</strong>
               <div class="prod-meta">
-                <span class="slot-tag">第 ${p.slot} 档</span>
+                <span class="slot-tag">第 ${p.slot} 格</span>
                 <small>单件成本 ￥${p.cost.toFixed(2)}</small>
                 <small>详图 ${(p.detailImages || []).filter(Boolean).length}/3</small>
               </div>
@@ -1993,7 +1983,7 @@ svg{display:block}
     const addBtn = document.getElementById('addProductBtn');
     addBtn.disabled = !canAdd;
     addBtn.style.opacity = canAdd ? '' : '.5';
-    document.getElementById('addProductLabel').textContent = canAdd ? '添加九宫格第 ' + nextSlot + ' 档' : '九宫格已满 8 件';
+    document.getElementById('addProductLabel').textContent = canAdd ? '添加九宫格第 ' + nextSlot + ' 格' : '九宫格已满 8 件';
     const lows = list.map(p => {
       const remaining = p.remaining;
       return { p, remaining, threshold:p.threshold, replenish:restockNeed(p) };
@@ -2017,7 +2007,7 @@ svg{display:block}
       ${lows.map((item, i) => `
         <div class="gw-row">
           <span>
-            <b>${i === 0 ? '<em class="gw-priority">优先补货</em>' : ''}九宫格第 ${item.p.slot} 档 · ${item.p.name}</b>
+            <b>${i === 0 ? '<em class="gw-priority">优先补货</em>' : ''}九宫格第 ${item.p.slot} 格 · ${item.p.name}</b>
             <small>当前剩余 ${item.remaining} 件 · 预警线 ${item.threshold} 件</small>
           </span>
           <span class="gw-action">
@@ -2058,7 +2048,7 @@ svg{display:block}
             <span class="prod-thumb tone-${p.tone}">${p.image ? `<img src="${p.image}" alt="">` : `<i>${p.slot}</i>`}</span>
             <span class="tier-opt-main">
               <b>${escapeAttr(p.name)}</b>
-              <small>第 ${p.slot} 档 · 剩余 ${p.remaining} 件${low ? ' · 库存不足' : ''}</small>
+              <small>九宫格第 ${p.slot} 格 · 剩余 ${p.remaining} 件${low ? ' · 库存不足' : ''}</small>
               <small>成本 ￥${p.cost.toFixed(2)} · 售价 ￥${p.price.toFixed(2)}</small>
             </span>
           </button>
@@ -2080,7 +2070,7 @@ svg{display:block}
         <header class="hdr">
           <button class="hbtn" type="button" data-action="close-tier-editor">‹</button>
           <h1>编辑礼品档位</h1>
-          <span class="haud">${escapeAttr(tier.code)}</span>
+          <span class="haud">${escapeAttr(tier.name)}</span>
         </header>
         <div class="sheet-scroll">
           <p class="tier-edit-note">先设置档位名称并选择 1–2 个九宫格商品（可组合为组合礼品），再在底部「去添加人」为档位勾选会员。</p>
@@ -2167,7 +2157,7 @@ svg{display:block}
     const owner = tierOfMember(m.id);
     const locked = !!owner && !memberPending(m.id);
     const on = locked || picked;
-    const status = locked ? (p.tierId && owner.id === p.tierId ? '已在本档' : '已在' + owner.code) : picked ? '已选' : owner ? '待指定' : '选择';
+    const status = locked ? (p.tierId && owner.id === p.tierId ? '已在本档' : '已指定') : picked ? '已选' : owner ? '待指定' : '选择';
     return `
       <button class="level-member ${locked ? 'disabled' : ''} ${on ? 'is-on' : ''}" type="button" data-action="toggle-member" data-id="${m.id}" ${locked ? 'disabled' : ''}>
         <span class="tick ${locked ? 'lock' : picked ? 'on' : ''}">${on ? '✓' : ''}</span>
@@ -2254,7 +2244,7 @@ svg{display:block}
         const owner = tierOfMember(m.id);
         const locked = !!owner && !memberPending(m.id);
         const on = locked || picked.has(m.id);
-        const status = locked ? (p.tierId && owner.id === p.tierId ? '已在本档' : '已在' + owner.code) : picked.has(m.id) ? '已选' : owner ? '待指定' : '选择';
+        const status = locked ? (p.tierId && owner.id === p.tierId ? '已在本档' : '已指定') : picked.has(m.id) ? '已选' : owner ? '待指定' : '选择';
         html += `
           <button class="native-member ${locked ? 'disabled' : ''} ${on ? 'is-on' : ''}" type="button" data-action="toggle-member" data-id="${m.id}" ${locked ? 'disabled' : ''}>
             <span class="tick ${locked ? 'lock' : picked.has(m.id) ? 'on' : ''}">${on ? '✓' : ''}</span>
@@ -2284,7 +2274,7 @@ svg{display:block}
           <h1>${tier ? '为礼品档位添加会员' : '添加指定人'}</h1>
           <span class="hspace"></span>
         </header>
-        ${tier ? `<div class="hdr-sub">选中会员将加入：<b>${escapeAttr(tier.code)} · ${escapeAttr(tier.name)}</b></div>` : `<div class="hdr-sub">原装会员列表 · 可整级全选，也可逐个勾选</div>`}
+        ${tier ? `<div class="hdr-sub">选中会员将加入：<b>${escapeAttr(tier.name)}</b></div>` : `<div class="hdr-sub">原装会员列表 · 可整级全选，也可逐个勾选</div>`}
         <div class="tab-body" id="pickerBody">${body}</div>
         <div class="picker-bottom-tabs">
           <button type="button" class="${p.tab === 'level' ? 'on' : ''}" data-action="picker-tab" data-tab="level">按会员等级</button>
@@ -2316,7 +2306,7 @@ svg{display:block}
       return `
         <button class="opt ${a.tier === t.id ? 'on' : ''}" type="button" data-action="pick-assign-tier" data-id="${t.id}" style="${hasProd ? '' : 'opacity:.55'}">
           <span class="radio"></span>
-          <span class="opt-main"><b>${escapeAttr(t.code)} · ${escapeAttr(t.name)}</b><small>${hasProd ? escapeAttr(prods.map(p => p.name).join(' + ')) + ' · 单件成本 ￥' + cost.toFixed(2) : '未选择九宫格商品，请先编辑档位'}</small></span>
+          <span class="opt-main"><b>${escapeAttr(t.name)}</b><small>${hasProd ? escapeAttr(prods.map(p => p.name).join(' + ')) + ' · 单件成本 ￥' + cost.toFixed(2) : '未选择九宫格商品，请先编辑档位'}</small></span>
           <span class="opt-stock ${hasProd ? '' : 'warn'}">${hasProd ? '已指定 ' + n + ' 人' : '不可选'}</span>
         </button>
       `;
@@ -2329,7 +2319,7 @@ svg{display:block}
           ${single ? '' : `<span class="tick ${on ? 'on' : ''}">${on ? '✓' : ''}</span>`}
           <span class="avatar">${m.name.slice(0,1)}</span>
           <span class="m-main"><b>${m.name} <span class="lv">${m.level}</span></b><small>${m.phone} · ${m.type} · 编号 ${m.no}</small></span>
-          <span class="status-chip ${cur ? 'done' : ''}">${cur ? '当前：' + escapeAttr(cur.code) + ' ' + escapeAttr(cur.name) : '待指定档位'}</span>
+          <span class="status-chip ${cur ? 'done' : ''}">${cur ? '当前：' + escapeAttr(cur.name) : '待指定档位'}</span>
         </button>
       `;
     }).join('');
@@ -2353,7 +2343,7 @@ svg{display:block}
         </div>
         <footer class="foot">
           <div class="sum">
-            <b>${chosen ? '指定「' + escapeAttr(chosen.code) + ' · ' + escapeAttr(chosen.name) + '」' : '请选择礼品档位'}</b>
+            <b>${chosen ? '指定「' + escapeAttr(chosen.name) + '」' : '请选择礼品档位'}</b>
             <small>${single ? '共 1 人' : '已勾选 ' + totalPeople + ' 人'}</small>
           </div>
           <button class="btn-primary" type="button" data-action="confirm-assign" ${chosen && totalPeople ? '' : 'disabled'}>确认指定</button>
@@ -2496,7 +2486,7 @@ svg{display:block}
         <article class="rec-stock-row">
           <div class="rec-stock-main">
             <strong>${escapeAttr(item.product.name)}</strong>
-            <small>九宫格第 ${item.product.slot} 档 · ${item.low ? '库存偏低' : '库存正常'} · 预警线 ${item.product.threshold} 件</small>
+            <small>九宫格第 ${item.product.slot} 格 · ${item.low ? '库存偏低' : '库存正常'} · 预警线 ${item.product.threshold} 件</small>
           </div>
           <div class="rec-stock-meta">
             <span class="rec-stock-value ${item.low ? 'is-remove' : 'is-add'}">剩余 ${item.remaining} 件</span>
@@ -2911,9 +2901,9 @@ svg{display:block}
           </div>
           <div class="sheet-card">
             <div class="editor-slot-ref">
-              <span>固定奖品位</span>
-              <strong>第 ${slot} 档</strong>
-              <small>会员等级配置按此档位识别</small>
+              <span>九宫格商品</span>
+              <strong>第 ${slot} 格</strong>
+              <small>每个商品独立设置价格与库存</small>
             </div>
             ${hint}
             <div class="edit-block">
@@ -3139,7 +3129,7 @@ svg{display:block}
     renderOverlays();
     const tier = tierId ? giftTierById(tierId) : null;
     if (tier) {
-      showToast('已添加 ' + picked.length + ' 人到「' + tier.code + ' · ' + tier.name + '」');
+      showToast('已添加 ' + picked.length + ' 人到「' + tier.name + '」');
       return;
     }
     const pending = pendingMemberIds();
@@ -3166,7 +3156,7 @@ svg{display:block}
     state.assign = null;
     renderMain();
     renderOverlays();
-    showToast('已为 ' + ids.length + ' 人指定「' + tier.code + ' · ' + tier.name + '」');
+      showToast('已为 ' + ids.length + ' 人指定「' + tier.name + '」');
   }
   function confirmAssign(){
     const a = state.assign;
@@ -3180,7 +3170,7 @@ svg{display:block}
     if (reassign.length) {
       state.modal = {
         title:'确认改派礼品档位',
-        text:'已选会员中有 ' + reassign.length + ' 人指定了其他礼品档位，确认改为「' + tier.code + ' · ' + tier.name + '」？',
+        text:'已选会员中有 ' + reassign.length + ' 人指定了其他礼品档位，确认改为「' + tier.name + '」？',
         ok:'确认改派',
         cancel:'取消',
         danger:true,
@@ -3360,8 +3350,7 @@ svg{display:block}
     }
     if (action === 'roster-filter') { state.rosterFilter = el.dataset.filter; renderRoster(); return; }
     if (action === 'new-tier') {
-      const code = nextTierCode();
-      const tier = { id:nextTierId(), code, name:defaultTierName(code), productIds:[] };
+      const tier = { id:nextTierId(), name:'自定义礼品', productIds:[] };
       state.giftTiers.push(tier);
       state.picker = null;
       state.assign = null;
