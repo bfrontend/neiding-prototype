@@ -273,6 +273,9 @@ svg{display:block}
   background:#f8fbfd;
   cursor:pointer;
 }
+.upload-box.has-image{border-style:solid;border-color:#cfe3ef;background:#fbfdfe}
+.share-image-thumb{width:72px;height:58px;flex:0 0 auto;overflow:hidden;border:1px solid #d7e8f3;border-radius:10px;background:#e9f2f8}
+.share-image-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .upload-plus{
   display:grid;
   place-items:center;
@@ -1152,6 +1155,10 @@ svg{display:block}
 .ai-chips button{height:32px;padding:0 13px;border-radius:10px;border:1.5px solid #e2edf4;background:#fff;color:#4f6a7b;font-size:12px;font-weight:600}
 .ai-chips button.on{border-color:var(--blue);background:#f2f9fe;color:var(--blue)}
 .ai-hint{margin:2px 0 10px;font-size:11px;color:var(--muted);line-height:1.6}
+.ai-share-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:10px}
+.ai-share-grid .ai-field{min-width:0}
+.ai-share-prompt{min-height:116px}
+.ai-auto-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#f0f5f9;color:#8297a4;font-size:9.5px;font-weight:600;vertical-align:1px}
 .ai-results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
 .ai-result{position:relative;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#f2f6f9;aspect-ratio:5/4}
 .ai-result img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1435,13 +1442,7 @@ svg{display:block}
               </div>
               <div class="setting-block">
                 <div class="share-upload-label"><span class="form-label" style="margin-bottom:0">链接分享图片</span><small>会员转发活动链接时展示</small></div>
-                <div class="upload-box" data-action="toast" data-text="上传分享图片（原型演示）">
-                  <span class="upload-plus">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-                  </span>
-                  <span class="upload-copy"><strong>上传分享图片</strong><small>支持 JPG、PNG、WebP，建议比例 5:4</small></span>
-                </div>
-                <button class="ai-btn" type="button" data-action="toast" data-text="AI 生成分享图（原型演示）">AI 生成分享图</button>
+                <div id="shareImageBox"></div>
                 <p class="upload-footnote">图片用于活动链接分享卡片预览，最大 5 MB</p>
               </div>
             </div>
@@ -1603,6 +1604,8 @@ svg{display:block}
       tierSeq:GIFT_TIERS.length,
       editor:null,
       aiCover:null,
+      aiShare:null,
+      shareImage:'',
       tierEditor:null,
       memberPreview:null,
       rosterFilter:'all',
@@ -2023,6 +2026,7 @@ svg{display:block}
     renderRoster();
     renderCost();
     renderProducts();
+    renderShareImageBox();
     const summary = document.getElementById('memberPreviewSummary');
     if (summary) {
       const covered = state.giftTiers.filter(t => tierMemberCount(t.id) > 0).length;
@@ -2842,6 +2846,239 @@ svg{display:block}
         </section>
       </div>`;
   }
+  /* ---------- AI 生成分享图 ---------- */
+  let aiShareTimer = null;
+  function buildAiSharePrompt(a){
+    const shop = String((a && a.shop) || '南溪美甲中心').trim() || '南溪美甲中心';
+    const actName = String((a && a.actName) || '内定活动 2').trim() || '内定活动 2';
+    const address = String((a && a.address) || '').trim();
+    const reward = String(a && a.reward !== undefined && a.reward !== null ? a.reward : '').trim();
+    return '生成一条适合会员分享的' + shop + '活动宣传语，画面简洁为温馨精致的美甲护理店，柔和自然光，礼盒陈列，活动名称为「' + actName + '」' + (address ? '，到店地址为「' + address + '」' : '') + (reward !== '' ? '，转发佣金 ' + reward + ' 元' : '') + '，比例为 5:4。请突出活动利益点，避免夸张文案，画面高级精致。';
+  }
+  function shareFormDefaults(){
+    const actTitleEl = document.getElementById('actTitle');
+    const shareTitleEl = document.getElementById('shareTitle');
+    const rewardEl = document.querySelector('.reward-input');
+    const actName = ((actTitleEl && actTitleEl.value.trim()) || (shareTitleEl && shareTitleEl.value.trim()) || '内定活动 2');
+    const reward = rewardEl ? rewardEl.value : '1';
+    const a = { shop:'南溪美甲中心', reward, address:'上海市静安区南京西路 88 号', actName, prompt:'', promptTouched:false };
+    a.prompt = buildAiSharePrompt(a);
+    return a;
+  }
+  function openAiShare(){
+    state.picker = null;
+    state.assign = null;
+    state.editor = null;
+    state.aiCover = null;
+    state.tierEditor = null;
+    state.memberPreview = null;
+    state.records = null;
+    state.modal = null;
+    const a = shareFormDefaults();
+    a.results = [];
+    a.selected = 0;
+    a.loading = false;
+    state.aiShare = a;
+    renderOverlays();
+  }
+  function closeAiShare(){
+    clearTimeout(aiShareTimer);
+    aiShareTimer = null;
+    state.aiShare = null;
+    renderOverlays();
+  }
+  function syncAiShare(){
+    const a = state.aiShare;
+    if (!a) return;
+    const shop = document.getElementById('aiShareShop');
+    const reward = document.getElementById('aiShareReward');
+    const address = document.getElementById('aiShareAddress');
+    const act = document.getElementById('aiShareAct');
+    const prompt = document.getElementById('aiSharePrompt');
+    if (shop) a.shop = shop.value;
+    if (reward) a.reward = reward.value;
+    if (address) a.address = address.value;
+    if (act) a.actName = act.value;
+    if (prompt) a.prompt = prompt.value;
+  }
+  function generateAiShare(){
+    const a = state.aiShare;
+    if (!a || a.loading) return;
+    syncAiShare();
+    if (!String(a.shop || '').trim()) {
+      showToast('请填写店铺名称');
+      const input = document.getElementById('aiShareShop');
+      if (input) input.focus();
+      return;
+    }
+    if (!String(a.actName || '').trim()) {
+      showToast('请填写活动名称');
+      const input = document.getElementById('aiShareAct');
+      if (input) input.focus();
+      return;
+    }
+    const rewardText = String(a.reward === undefined || a.reward === null ? '' : a.reward).trim();
+    if (rewardText !== '' && (!Number.isFinite(Number(rewardText)) || Number(rewardText) < 0)) {
+      showToast('转发佣金不能小于 0');
+      const input = document.getElementById('aiShareReward');
+      if (input) input.focus();
+      return;
+    }
+    if (!String(a.prompt || '').trim()) {
+      showToast('请填写生成提示词');
+      const input = document.getElementById('aiSharePrompt');
+      if (input) input.focus();
+      return;
+    }
+    a.loading = true;
+    a.results = [];
+    a.selected = 0;
+    renderOverlays();
+    clearTimeout(aiShareTimer);
+    aiShareTimer = setTimeout(() => {
+      if (state.aiShare !== a) return;
+      a.loading = false;
+      a.results = [0,1,2].map(i => buildAiShareDataUrl(a, i));
+      a.selected = 0;
+      renderOverlays();
+      showToast('已生成 3 张分享图');
+    }, 1100);
+  }
+  function applyAiShare(){
+    const a = state.aiShare;
+    if (!a || !a.results.length) return;
+    state.shareImage = a.results[a.selected] || a.results[0];
+    clearTimeout(aiShareTimer);
+    aiShareTimer = null;
+    state.aiShare = null;
+    renderShareImageBox();
+    renderOverlays();
+    showToast('已生成并回填分享图');
+  }
+  function buildAiShareDataUrl(a, variant){
+    const palettes = AI_STYLES[0].palettes;
+    const pal = palettes[variant % palettes.length];
+    const w = 500, h = 400;
+    const shop = Array.from(String(a.shop || '店铺名称').trim() || '店铺名称').slice(0, 12).join('');
+    const actName = Array.from(String(a.actName || '活动名称').trim() || '活动名称').slice(0, 14).join('');
+    const address = Array.from(String(a.address || '').trim() || '到店地址待补充').slice(0, 24).join('');
+    const reward = String(a.reward === undefined || a.reward === null ? '' : a.reward).trim();
+    const badge = reward !== '' ? '转发佣金 ¥' + reward : '会员专享活动';
+    const g = variant === 0 ? [0,0,1,1] : variant === 1 ? [0,1,1,0] : [1,0,0,1];
+    const gx = 250 + (variant === 1 ? -24 : variant === 2 ? 24 : 0);
+    const gy = 148 + (variant === 1 ? 8 : variant === 2 ? -8 : 0);
+    const big = variant === 0 ? [430,44,108] : variant === 1 ? [66,58,96] : [432,346,102];
+    const small = variant === 0 ? [56,340,62] : variant === 1 ? [432,322,58] : [72,76,56];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+      <defs>
+        <linearGradient id="bg" x1="${g[0]}" y1="${g[1]}" x2="${g[2]}" y2="${g[3]}">
+          <stop offset="0" stop-color="${pal[0]}"/>
+          <stop offset="1" stop-color="${pal[1]}"/>
+        </linearGradient>
+      </defs>
+      <rect width="${w}" height="${h}" fill="url(#bg)"/>
+      <circle cx="${big[0]}" cy="${big[1]}" r="${big[2]}" fill="rgba(255,255,255,.32)"/>
+      <circle cx="${small[0]}" cy="${small[1]}" r="${small[2]}" fill="rgba(255,255,255,.22)"/>
+      <circle cx="${variant === 1 ? 430 : 82}" cy="${variant === 2 ? 96 : 72}" r="5" fill="rgba(255,255,255,.62)"/>
+      <circle cx="${variant === 2 ? 398 : 452}" cy="${variant === 1 ? 236 : 260}" r="3.5" fill="rgba(255,255,255,.55)"/>
+      <rect x="30" y="26" width="238" height="32" rx="16" fill="rgba(255,255,255,.74)"/>
+      <text x="46" y="47" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="14" font-weight="700" fill="${pal[2]}">${xmlEscape(shop)}</text>
+      <text x="470" y="47" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="12" font-weight="600" fill="${pal[2]}">会员专享 · 内定活动</text>
+      <g transform="translate(${gx} ${gy}) scale(.82)">
+        <ellipse cx="0" cy="82" rx="82" ry="13" fill="rgba(24,52,70,.10)"/>
+        <rect x="-58" y="-8" width="116" height="78" rx="10" fill="${pal[2]}"/>
+        <rect x="-58" y="-8" width="116" height="78" rx="10" fill="rgba(255,255,255,.08)"/>
+        <rect x="-66" y="-32" width="132" height="30" rx="9" fill="${pal[2]}"/>
+        <rect x="-66" y="-32" width="132" height="30" rx="9" fill="rgba(255,255,255,.22)"/>
+        <rect x="-10" y="-32" width="20" height="102" fill="rgba(255,255,255,.84)"/>
+        <rect x="-58" y="10" width="116" height="18" fill="rgba(255,255,255,.84)"/>
+        <path d="M0 -32 C-32 -72 -68 -50 -38 -30 Z" fill="rgba(255,255,255,.92)"/>
+        <path d="M0 -32 C32 -72 68 -50 38 -30 Z" fill="rgba(255,255,255,.92)"/>
+        <circle cx="0" cy="-32" r="9" fill="#fff"/>
+        <path d="M58 -72l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="rgba(255,255,255,.86)"/>
+        <path d="M-64 -58l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="rgba(255,255,255,.76)"/>
+      </g>
+      <text x="250" y="264" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="28" font-weight="800" fill="${pal[2]}">${xmlEscape(actName)}</text>
+      <text x="250" y="296" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="14" font-weight="500" fill="rgba(38,60,75,.64)">${xmlEscape(address)}</text>
+      <rect x="160" y="316" width="180" height="40" rx="20" fill="${pal[2]}"/>
+      <text x="250" y="342" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="14" font-weight="700" fill="#fff">${xmlEscape(badge)}</text>
+      <text x="250" y="382" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif" font-size="10.5" font-weight="500" fill="rgba(38,60,75,.52)">AI 生成分享图 · 5:4</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function renderShareImageBox(){
+    const box = document.getElementById('shareImageBox');
+    if (!box) return;
+    const hasImage = !!state.shareImage;
+    box.innerHTML = `
+      <div class="upload-box ${hasImage ? 'has-image' : ''}" data-action="toast" data-text="上传分享图片（原型演示）">
+        ${hasImage
+          ? `<span class="share-image-thumb"><img src="${escapeAttr(state.shareImage)}" alt="分享图片预览"></span>`
+          : `<span class="upload-plus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>`}
+        <span class="upload-copy">
+          <strong>${hasImage ? '点击更换分享图片' : '上传分享图片'}</strong>
+          <small>${hasImage ? '已回填 AI 生成分享图 · 建议比例 5:4' : '支持 JPG、PNG、WebP，建议比例 5:4'}</small>
+        </span>
+      </div>
+      <button class="ai-btn" type="button" data-action="ai-share">${hasImage ? '重新 AI 生成分享图' : 'AI 生成分享图'}</button>`;
+  }
+  function renderAiShare(){
+    const a = state.aiShare;
+    if (!a) return '';
+    const loading = a.loading
+      ? `<div class="ai-loading"><div class="ai-skel"></div><div class="ai-skel"></div><div class="ai-skel"></div></div>
+         <div class="ai-loading-text"><span class="ai-dot"></span>AI 正在生成分享图，请稍候…</div>`
+      : '';
+    const results = a.results.length
+      ? `<div class="ai-results">${a.results.map((src, i) => `
+          <button type="button" class="ai-result ${a.selected === i ? 'on' : ''}" data-action="ai-share-pick" data-index="${i}" aria-label="选择分享图方案 ${i + 1}">
+            <img src="${src}" alt="AI 生成分享图方案 ${i + 1}">
+            <span class="ai-check">✓</span>
+            <span class="ai-no">方案 ${i + 1}</span>
+          </button>`).join('')}</div>`
+      : '';
+    const footer = a.loading
+      ? `<button class="ai-cancel" type="button" data-action="ai-share-close">取消</button>
+         <button class="ai-primary" type="button" disabled>生成中…</button>`
+      : a.results.length
+        ? `<button class="ai-cancel" type="button" data-action="ai-share-generate">重新生成</button>
+           <button class="ai-primary" type="button" data-action="ai-share-apply">使用选中图片并回填</button>`
+        : `<button class="ai-cancel" type="button" data-action="ai-share-close">取消</button>
+           <button class="ai-primary" type="button" data-action="ai-share-generate">生成并回填图片</button>`;
+    return `
+      <div class="overlay-screen ai-layer">
+        <div class="ai-backdrop" data-action="ai-share-close"></div>
+        <section class="ai-sheet" role="dialog" aria-modal="true" aria-label="AI 生成分享图">
+          <header class="ai-head">
+            <div><h2>AI 生成分享图</h2><small>生成后自动回填</small></div>
+            <button class="ai-x" type="button" data-action="ai-share-close" aria-label="关闭">×</button>
+          </header>
+          <div class="ai-body">
+            <div class="ai-share-grid">
+              <label class="ai-field" for="aiShareShop"><span>店铺名称 <i>*</i></span>
+                <input class="field-input" id="aiShareShop" maxlength="30" placeholder="例如：南溪美甲中心" value="${escapeAttr(a.shop)}">
+              </label>
+              <label class="ai-field" for="aiShareReward"><span>转发佣金（元）</span>
+                <input class="field-input" id="aiShareReward" type="number" min="0" step="0.1" inputmode="decimal" placeholder="请输入金额" value="${escapeAttr(a.reward)}">
+              </label>
+            </div>
+            <label class="ai-field" for="aiShareAddress"><span>活动地址</span>
+              <input class="field-input" id="aiShareAddress" maxlength="60" placeholder="例如：上海市静安区南京西路 88 号" value="${escapeAttr(a.address)}">
+            </label>
+            <label class="ai-field" for="aiShareAct"><span>活动名称 <i>*</i><em class="ai-auto-tag">自动提取</em></span>
+              <input class="field-input" id="aiShareAct" maxlength="40" placeholder="活动名称待填写" value="${escapeAttr(a.actName)}">
+            </label>
+            <label class="ai-field" for="aiSharePrompt"><span>生成提示词 <i>*</i></span>
+              <textarea class="field-input ai-textarea ai-share-prompt" id="aiSharePrompt" maxlength="300" rows="5" placeholder="请输入生成提示词">${escapeAttr(a.prompt)}</textarea>
+            </label>
+            <p class="ai-hint">生成结果会自动回填到活动分享图 5:4 图片，请核对活动地址、活动名称和提示词后点击生成。</p>
+            ${loading}
+            ${results}
+          </div>
+          <footer class="ai-foot">${footer}</footer>
+        </section>
+      </div>`;
+  }
   function renderEditor(){
     const e = state.editor;
     if (!e) return '';
@@ -3066,6 +3303,7 @@ svg{display:block}
     else if (state.tierEditor) html += renderTierEditor();
     else if (state.memberPreview) html += renderMemberPreview();
     else if (state.records) html += renderRecords();
+    else if (state.aiShare) html += renderAiShare();
     html += renderModal();
     document.getElementById('overlayRoot').innerHTML = html;
   }
@@ -3297,6 +3535,17 @@ svg{display:block}
       if (state.aiCover) {
         syncAiCover();
         state.aiCover.ratio = el.dataset.ratio || '5:4';
+        renderOverlays();
+      }
+      return;
+    }
+    if (action === 'ai-share') { openAiShare(); return; }
+    if (action === 'ai-share-close') { closeAiShare(); return; }
+    if (action === 'ai-share-generate') { generateAiShare(); return; }
+    if (action === 'ai-share-apply') { applyAiShare(); return; }
+    if (action === 'ai-share-pick') {
+      if (state.aiShare) {
+        state.aiShare.selected = Number(el.dataset.index) || 0;
         renderOverlays();
       }
       return;
@@ -3628,6 +3877,17 @@ svg{display:block}
       syncAiCover();
       return;
     }
+    if (state.aiShare && ['aiShareShop','aiShareReward','aiShareAddress','aiShareAct','aiSharePrompt'].indexOf(event.target.id) >= 0) {
+      syncAiShare();
+      if (event.target.id === 'aiSharePrompt') {
+        state.aiShare.promptTouched = true;
+      } else if (!state.aiShare.promptTouched) {
+        state.aiShare.prompt = buildAiSharePrompt(state.aiShare);
+        const prompt = document.getElementById('aiSharePrompt');
+        if (prompt) prompt.value = state.aiShare.prompt;
+      }
+      return;
+    }
     if (state.editor && ['editName','editPrice','editCost','editStock'].indexOf(event.target.id) >= 0) {
       syncEditorDraft();
       updateEditorPreview();
@@ -3669,6 +3929,8 @@ svg{display:block}
   document.getElementById('mainScroll').addEventListener('scroll', updateScrollSpy, { passive:true });
 
   document.getElementById('resetBtn').addEventListener('click', () => {
+    clearTimeout(aiShareTimer);
+    aiShareTimer = null;
     state = initialState();
     document.getElementById('drawCount').textContent = '1';
     document.getElementById('actTitle').value = '内定活动 2';
