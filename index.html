@@ -468,6 +468,8 @@ svg{display:block}
 .ov-cell.empty{background:#fbfcfd;border-style:dashed;color:#9fb3c0;align-items:center;justify-content:center}
 .ov-cell.empty b{color:#9fb3c0;font-weight:600}
 .ov-cell.low b{color:var(--red)}
+.ov-cell.thanks{background:#f7f9fa;border-style:dashed}
+.ov-cell.thanks b{color:#8ba0ad}
 .ov-draw{
   display:flex;
   flex-direction:column;
@@ -657,7 +659,7 @@ svg{display:block}
 .tone-3{background:#fdf3e7;color:#c08a45}
 .prod-copy{flex:1;min-width:0}
 .prod-copy strong{display:block;font-size:14px;color:var(--ink)}
-.prod-meta{display:flex;align-items:center;gap:7px;margin-top:4px}
+.prod-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:4px}
 .slot-tag{
   padding:1px 7px;
   border-radius:7px;
@@ -668,7 +670,7 @@ svg{display:block}
   font-weight:700;
   white-space:nowrap;
 }
-.prod-meta small{font-size:10.5px;color:var(--muted)}
+.prod-meta small{font-size:10.5px;color:var(--muted);white-space:nowrap}
 .prod-brand-tag{
   padding:1px 7px;
   border-radius:7px;
@@ -1333,6 +1335,7 @@ svg{display:block}
 .tier-prod-chip .tpc-body small{font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tier-prod-chip .tpc-price{margin-left:2px;font-style:normal;font-size:11px;font-weight:800;color:#d05a4a;white-space:nowrap}
 .prod-tier-tag{padding:1px 7px;border-radius:7px;background:#f2ecfb;border:1px solid #e1d6f3;color:#7a63b8;font-size:10px;font-weight:700;white-space:nowrap}
+.prod-tier-tag.thanks{background:#f1f4f6;border-color:#e0e7ec;color:#8ba0ad}
 .tier-prod-empty{padding:7px 9px;border-radius:9px;background:var(--amber-bg);color:var(--amber);font-size:10.5px;font-weight:600}
 .tier-members-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid #eef4f8;font-size:10.5px;color:var(--muted)}
 .tier-members-line b{color:var(--ink);font-size:11.5px}
@@ -1342,7 +1345,7 @@ svg{display:block}
 .tier-editor-block{margin-bottom:12px}
 .tier-editor-block .editor-media-title{margin-bottom:8px}
 .tier-option-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.tier-prod-opt{position:relative;display:block;min-width:0;padding:5px 5px 24px;text-align:left;border:1px solid #dfeaf2;border-radius:12px;background:#fff}
+.tier-prod-opt{position:relative;display:block;min-width:0;padding:5px;text-align:left;border:1px solid #dfeaf2;border-radius:12px;background:#fff}
 .tier-prod-opt.on{border-color:var(--blue);background:#f2f9fe;box-shadow:0 0 0 1px var(--blue) inset}
 .tier-opt-toggle{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;text-align:left}
 .tier-prod-opt .prod-thumb{width:100%;height:auto;aspect-ratio:1/1;border-radius:8px;font-size:17px;font-weight:800;font-style:normal}
@@ -1353,7 +1356,8 @@ svg{display:block}
 .tier-opt-main small.tier-opt-cost{white-space:normal}
 .tier-opt-check{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #c3d4de;background:#fff;color:transparent;font-size:10px;font-weight:800}
 .tier-prod-opt.on .tier-opt-check{background:var(--blue);border-color:var(--blue);color:#fff}
-.tier-opt-del{position:absolute;right:5px;bottom:5px;padding:2px 6px;border-radius:6px;background:#fdeeec;color:var(--red);font-size:9px;font-weight:700}
+.tier-prod-opt.used{opacity:.72}
+.tier-opt-main small.tier-opt-used{color:#b06a2c}
 .tier-draw-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;border:1px dashed #e7b38f;background:linear-gradient(145deg,#fff5eb,#ffe8d2);color:#b3591f;text-align:center}
 .tier-draw-cell i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff9a4a,#ef6c2e);color:#fff;font-style:normal;font-size:15px;font-weight:800;box-shadow:0 5px 12px rgba(239,108,46,.28)}
 .tier-draw-cell b{font-size:10.5px;color:#9a4a16}
@@ -1389,6 +1393,24 @@ svg{display:block}
 .member-preview-entry b{display:block;font-size:13px;color:var(--ink)}
 .member-preview-entry small{display:block;margin-top:1px;font-size:10.5px;color:var(--muted)}
 .member-preview-entry .mp-arrow{flex:0 0 auto;color:#8ba0ad;font-size:18px}
+.gallery-entries .member-preview-entry{margin-top:10px}
+.final-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fg-cell{position:relative;display:flex;flex-direction:column;gap:4px;min-height:104px;padding:8px;border:1px solid #e3edf4;border-radius:14px;background:#fff;text-align:left}
+.fg-cell.low{border-color:#f3d3cd;background:#fdf7f6}
+.fg-slot{font-size:9px;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.fg-thumb{display:grid;place-items:center;width:100%;aspect-ratio:5/4;border-radius:9px;overflow:hidden;font-size:18px;font-weight:800;font-style:normal}
+.fg-thumb img{width:100%;height:100%;object-fit:cover}
+.fg-thumb i{font-style:normal}
+.fg-cell b{font-size:11px;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fg-cell small{font-size:10.5px;font-weight:800;color:#d05a4a}
+.fg-cell em{align-self:flex-start;max-width:100%;padding:1px 6px;border-radius:6px;background:#f2ecfb;color:#7a63b8;font-style:normal;font-size:8.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fg-cell.thanks{background:#f7f9fa;border-style:dashed;align-items:center;justify-content:center;gap:3px;text-align:center}
+.fg-cell.thanks b{color:#8ba0ad}
+.fg-cell.thanks small{color:#9fb3c0;font-weight:600;font-size:9px}
+.fg-draw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:14px;border:1px dashed #e7b38f;background:linear-gradient(145deg,#fff5eb,#ffe8d2);color:#b3591f}
+.fg-draw i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff9a4a,#ef6c2e);color:#fff;font-style:normal;font-size:16px;font-weight:800;box-shadow:0 5px 12px rgba(239,108,46,.28)}
+.fg-draw b{font-size:11px}
+.fg-draw small{font-size:8.5px;opacity:.8}
 .mp-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;margin-bottom:10px;border-radius:11px;background:#f4f9fd;border:1px solid #e2eef6;font-size:11px;color:#5e7d90}
 .mp-toolbar b{color:var(--ink)}
 .mp-toolbar button{color:var(--blue);font-size:11.5px;font-weight:700}
@@ -1590,41 +1612,23 @@ svg{display:block}
           </div>
 
           <section class="overview-card" id="overviewCard"></section>
-          <section class="cost-card" id="costCard"></section>
-
-          <div class="content-heading">
-            <h2>九宫格商品</h2>
-            <p>管理九宫格商品、库存记录与领取记录</p>
-          </div>
-          <section class="gallery-card">
-            <div class="section-heading">
-              <h2>商品列表</h2>
-              <span class="count-badge" id="galleryCount">8/8 件</span>
-            </div>
-            <p class="gallery-rule">
-              <span class="gallery-rule-mark">i</span>
-              <span>九宫格商品统一在此管理，可添加 <strong>1–8 个商品</strong>；在礼品档位内选择 1 个九宫格商品作为该档礼品。库存与领取记录按商品统一统计。</span>
-            </p>
-            <div class="gallery-progress"><span>商品数量</span><strong id="galleryProgress">已达上限 8 件，不可继续添加</strong></div>
-            <div class="gallery-warning" id="warnCard"></div>
-            <div id="productList"></div>
-            <button class="gallery-add" id="addProductBtn" type="button" data-action="add-product">
-              <span>＋</span><b id="addProductLabel">九宫格已满 8 件</b>
+          <section class="gallery-entries" id="galleryEntries">
+            <button class="member-preview-entry" type="button" data-action="open-products">
+              <span class="mp-ico">▦</span>
+              <span class="mp-main"><b>九宫格商品管理</b><small id="productsEntrySummary">8/8 件商品 · 库存与领取记录</small></span>
+              <span class="mp-arrow">›</span>
             </button>
-            <div class="gallery-records">
-              <button type="button" data-action="open-claims">中奖领取记录</button>
-              <button type="button" data-action="stock-overview">库存预览</button>
-            </div>
-            <button class="member-preview-entry" type="button" data-action="open-member-preview">
-              <span class="mp-ico">人</span>
-              <span class="mp-main"><b>指定人预览</b><small id="memberPreviewSummary">查看已选会员、等级与对应礼品档位</small></span>
+            <button class="member-preview-entry" type="button" data-action="open-final-grid">
+              <span class="mp-ico">◎</span>
+              <span class="mp-main"><b>最终九宫格预览</b><small id="finalGridEntrySummary">档位礼品 3~6 个，其余为谢谢惠顾</small></span>
               <span class="mp-arrow">›</span>
             </button>
           </section>
+          <section class="cost-card" id="costCard"></section>
 
           <div class="content-heading">
             <h2>礼品档位</h2>
-            <p>创建档位并选择 1 个九宫格商品，再为档位添加指定会员</p>
+            <p>创建档位并选择 1–2 个九宫格商品，再为档位添加指定会员</p>
           </div>
           <section class="tiers-card" id="tiersCard"></section>
         </div>
@@ -1735,6 +1739,8 @@ svg{display:block}
       memberPreview:null,
       rosterFilter:'all',
       rosterSheet:false,
+      productsPage:false,
+      finalGrid:false,
       drawCount:1,
       picker:null,
       assign:null,
@@ -1769,6 +1775,15 @@ svg{display:block}
   }
   function tierProducts(tier){
     return tier ? tier.productIds.map(productById).filter(Boolean) : [];
+  }
+  function productTiers(productId){
+    return state.giftTiers.filter(t => t.productIds.indexOf(productId) >= 0);
+  }
+  function productInAnyTier(productId){
+    return productTiers(productId).length > 0;
+  }
+  function tierProductTotal(){
+    return state.giftTiers.reduce((sum, tier) => sum + tier.productIds.length, 0);
   }
   function tierProductLabel(tier){
     const list = tierProducts(tier);
@@ -1941,10 +1956,18 @@ svg{display:block}
       slotIndex += 1;
       const p = products.find(x => x.slot === slot);
       if (!p) {
-        cells.push('<div class="ov-cell empty"><b>第 ' + slot + ' 格</b><small>待添加商品</small></div>');
+        cells.push('<div class="ov-cell thanks"><i>第 ' + slot + ' 格</i><b>谢谢惠顾</b><small>未放置礼品</small></div>');
         continue;
       }
       const low = isLowStock(p);
+      if (!productInAnyTier(p.id)) {
+        cells.push('<button class="ov-cell thanks" type="button" data-action="focus-product" data-id="' + p.id + '" aria-label="第 ' + slot + ' 格 谢谢惠顾">' +
+          '<i>第 ' + slot + ' 格</i>' +
+          '<b>谢谢惠顾</b>' +
+          '<small>' + escapeAttr(p.name) + ' 未加入礼品档位</small>' +
+        '</button>');
+        continue;
+      }
       cells.push('<button class="ov-cell ' + (low ? 'low' : '') + '" type="button" data-action="focus-product" data-id="' + p.id + '" aria-label="第 ' + slot + ' 格 ' + escapeAttr(p.name) + '">' +
         '<i>第 ' + slot + ' 格</i>' +
         '<b>' + escapeAttr(p.name) + '</b>' +
@@ -1962,17 +1985,24 @@ svg{display:block}
         <div><strong>${state.memberIds.length}</strong><small>指定会员</small></div>
         <div><strong class="${lows.length ? 'warn' : ''}">${lows.length}</strong><small>库存预警</small></div>
       </div>
-      <div class="ov-grid-title"><b>九宫格布局</b><small>8 个商品位 + 1 个抽奖按钮</small></div>
+      <div class="ov-grid-title"><b>九宫格布局</b><small>档位礼品 ${tierProductTotal()} 个 · 谢谢惠顾 ${Math.max(0, 8 - tierProductTotal())} 格</small></div>
       <div class="ov-grid">${cells.join('')}</div>
       <div class="ov-actions">
         <button type="button" class="btn-ghost" data-action="open-roster">审核 · 中奖名单</button>
         <button type="button" class="btn-primary" data-action="open-member-preview">指定人预览</button>
       </div>`;
+    const entrySummary = document.getElementById('productsEntrySummary');
+    if (entrySummary) entrySummary.textContent = products.length + '/8 件商品 · 库存与领取记录';
+    const finalEntrySummary = document.getElementById('finalGridEntrySummary');
+    if (finalEntrySummary) {
+      const total = tierProductTotal();
+      finalEntrySummary.textContent = '档位礼品 ' + total + ' 个 · 谢谢惠顾 ' + Math.max(0, 8 - total) + ' 格';
+    }
   }
 
   function focusProduct(pid){
     const target = document.getElementById('prod-' + pid);
-    const sc = document.getElementById('mainScroll');
+    const sc = document.querySelector('.sheet-scroll') || document.getElementById('mainScroll');
     if (!target || !sc) return;
     const scRect = sc.getBoundingClientRect();
     const tRect = target.getBoundingClientRect();
@@ -1992,14 +2022,14 @@ svg{display:block}
           <span class="tpc-body"><b>${escapeAttr(p.name)}</b><small>${p.brand ? escapeAttr(p.brand) + ' · ' : ''}${escapeAttr(t.name)} · 第 ${p.slot} 格</small></span>
           <em class="tpc-price">￥${p.price.toFixed(2)}</em>
         </span>`).join('')
-        : `<span class="tier-prod-empty">未选择九宫格商品，点击「编辑档位」添加</span>`;
+        : `<span class="tier-prod-empty">未选择九宫格商品，点击「编辑档位」选择</span>`;
       const names = memberIds.slice(0, 3).map(id => (memberById(id) || {}).name || '').filter(Boolean).join('、');
       return `
         <article class="gift-tier" data-tier="${t.id}">
           <div class="tier-top">
             <div class="tier-title">
               <b>${escapeAttr(t.name || '未命名礼品')}</b>
-              <small>九宫格商品 ${prods.length}/1 · 已选 ${memberIds.length} 位会员</small>
+              <small>九宫格商品 ${prods.length}/2 · 已选 ${memberIds.length} 位会员</small>
             </div>
             <button class="tier-preview-btn" type="button" data-action="tier-preview" data-id="${t.id}">预览</button>
           </div>
@@ -2019,7 +2049,8 @@ svg{display:block}
         <h3>礼品档位</h3>
         <button class="tier-preview-btn" type="button" data-action="new-tier">＋ 新增档位</button>
       </div>
-      <div class="tier-list">${rows || '<div class="tier-empty"><b>还没有礼品档位</b>点击右上角「新增档位」创建礼品档位，并选择 1 个九宫格商品。</div>'}</div>
+      <p class="tier-edit-note">三个档位合计选择 3~6 个九宫格商品（当前 ${tierProductTotal()} 个），其余格位在最终九宫格中显示「谢谢惠顾」。</p>
+      <div class="tier-list">${rows || '<div class="tier-empty"><b>还没有礼品档位</b>点击右上角「新增档位」创建礼品档位，并选择 1–2 个九宫格商品。</div>'}</div>
     `;
   }
 
@@ -2054,7 +2085,7 @@ svg{display:block}
           <span class="prod-thumb tone-${p.tone}">${p.image ? `<img src="${p.image}" alt="">` : `<i>${p.slot}</i>`}</span>
           <div class="m-main"><b>${escapeAttr(p.name)}</b><small>${p.brand ? escapeAttr(p.brand) + ' · ' : ''}九宫格第 ${p.slot} 格 · 剩余 ${p.remaining} 件 · 单件成本 ￥${p.cost.toFixed(2)}</small></div>
           <b class="prod-price">￥${p.price.toFixed(2)}</b>
-        </div>`).join('') : `<div class="tier-empty"><b>本档还没有选择九宫格商品</b>请点击底部「重新编辑」进入档位编辑选择 1 个商品。</div>`;
+        </div>`).join('') : `<div class="tier-empty"><b>本档还没有选择九宫格商品</b>请点击底部「重新编辑」进入档位编辑选择 1–2 个商品。</div>`;
       const rows = members.length ? members.map(id => previewMemberRow(memberById(id), hasProd ? tier : null, true)).join('')
         : `<div class="tier-empty"><b>本档还没有指定会员</b>点击底部「添加指定会员」选择会员。</div>`;
       return `
@@ -2241,7 +2272,9 @@ svg{display:block}
   }
 
   function renderProducts(){
-    document.getElementById('productList').innerHTML = state.products.map(p => {
+    const host = document.getElementById('productList');
+    if (!host) return;
+    host.innerHTML = state.products.map(p => {
       const remaining = p.remaining;
       const isLow = isLowStock(p);
       const replenish = restockNeed(p);
@@ -2249,7 +2282,8 @@ svg{display:block}
       const n = productAssignedCount(p.id);
       const required = n * Math.max(1, state.drawCount);
       const overAssigned = required > remaining;
-      const prodTier = state.giftTiers.find(t => t.productIds.indexOf(p.id) >= 0);
+      const prodTiers = productTiers(p.id);
+      const prodTier = prodTiers[0];
       const stateText = isLow
         ? '库存不足 · 剩余 ' + remaining + ' 件，报警数量 ' + p.threshold + ' 件，建议补货 ' + replenish + ' 件'
         : '库存正常 · 剩余 ' + remaining + ' 件，报警数量 ' + p.threshold + ' 件';
@@ -2264,7 +2298,7 @@ svg{display:block}
               <div class="prod-meta">
                 <span class="slot-tag">第 ${p.slot} 格</span>
                 ${p.brand ? `<span class="prod-brand-tag">${escapeAttr(p.brand)}</span>` : ''}
-                ${prodTier ? `<span class="prod-tier-tag">${escapeAttr(prodTier.name)}</span>` : ''}
+                ${prodTiers.length ? prodTiers.map(t => `<span class="prod-tier-tag">${escapeAttr(t.name)}</span>`).join('') : '<span class="prod-tier-tag thanks">谢谢惠顾</span>'}
                 <small>单件成本 ￥${p.cost.toFixed(2)}</small>
                 <small>详图 ${(p.detailImages || []).filter(Boolean).length}/3</small>
               </div>
@@ -2295,8 +2329,10 @@ svg{display:block}
   }
 
   function renderGalleryMeta(){
+    const countEl = document.getElementById('galleryCount');
+    if (!countEl) return;
     const list = state.products;
-    document.getElementById('galleryCount').textContent = list.length + '/8 件';
+    countEl.textContent = list.length + '/8 件';
     const canAdd = list.length < 8;
     const nextSlot = nextFreeSlot();
     const prog = document.getElementById('galleryProgress');
@@ -2347,13 +2383,15 @@ svg{display:block}
     renderCost();
     renderProducts();
     renderShareImageBox();
+    updateMemberPreviewSummary();
+  }
+  function updateMemberPreviewSummary(){
     const summary = document.getElementById('memberPreviewSummary');
-    if (summary) {
-      const covered = state.giftTiers.filter(t => tierMemberCount(t.id) > 0).length;
-      summary.textContent = state.memberIds.length
-        ? '已选 ' + state.memberIds.length + ' 位会员 · 覆盖 ' + covered + ' 个礼品档位'
-        : '查看已选会员、等级与对应礼品档位';
-    }
+    if (!summary) return;
+    const covered = state.giftTiers.filter(t => tierMemberCount(t.id) > 0).length;
+    summary.textContent = state.memberIds.length
+      ? '已选 ' + state.memberIds.length + ' 位会员 · 覆盖 ' + covered + ' 个礼品档位'
+      : '查看已选会员、等级与对应礼品档位';
   }
 
   /* ---------- 礼品档位编辑 ---------- */
@@ -2366,18 +2404,19 @@ svg{display:block}
     const tileHtml = p => {
       const on = tier.productIds.indexOf(p.id) >= 0;
       const low = isLowStock(p);
+      const other = state.giftTiers.find(t => t.id !== tier.id && t.productIds.indexOf(p.id) >= 0);
       return `
-        <div class="tier-prod-opt ${on ? 'on' : ''}">
+        <div class="tier-prod-opt ${on ? 'on' : ''} ${other ? 'used' : ''}">
           <button class="tier-opt-toggle" type="button" data-action="toggle-tier-product" data-id="${p.id}">
             <span class="prod-thumb tone-${p.tone}">${p.image ? `<img src="${p.image}" alt="">` : `<i>${p.slot}</i>`}</span>
             <span class="tier-opt-main">
               <b>${escapeAttr(p.name)}</b>
               <small>剩余 ${p.remaining} 件${low ? ' · 库存不足' : ''}</small>
               <small class="tier-opt-cost">成本 ￥${p.cost.toFixed(2)} · 售价 ￥${p.price.toFixed(2)}</small>
+              ${other ? `<small class="tier-opt-used">已用于${escapeAttr(other.name)}</small>` : ''}
             </span>
           </button>
           <span class="tier-opt-check">✓</span>
-          <button class="tier-opt-del" type="button" data-action="edit-product" data-id="${p.id}" data-return-to="tier">编辑</button>
         </div>`;
     };
     const ringSlots = [1, 2, 3, 8, 4, 7, 6, 5];
@@ -2416,7 +2455,7 @@ svg{display:block}
           <span class="haud">${escapeAttr(tier.name)}</span>
         </header>
         <div class="sheet-scroll">
-          <p class="tier-edit-note">先设置档位名称并选择 1 个九宫格商品，再在底部「去添加人」为档位勾选会员。</p>
+          <p class="tier-edit-note">先设置档位名称并选择 1–2 个九宫格商品，再在底部「去添加人」为档位勾选会员。未加入任何档位的商品，在最终九宫格中显示为「谢谢惠顾」。</p>
           <div class="sheet-card">
             <div class="tier-editor-block">
               <label class="form-label" for="tierName">档位 / 礼品名称 <i class="edit-required">*</i></label>
@@ -2424,7 +2463,7 @@ svg{display:block}
               <p class="edit-help" style="margin:6px 0 0">可自定义名称，也可填写组合礼品名称，预览页按此名称展示。</p>
             </div>
             <div class="tier-editor-block" style="margin-bottom:0">
-              <div class="editor-media-title"><b>选择九宫格商品</b><small>已选 ${tier.productIds.length}/1 · 单选 1 个</small></div>
+              <div class="editor-media-title"><b>选择九宫格商品</b><small>本档 ${tier.productIds.length}/2 · 三档合计 ${tierProductTotal()}/6</small></div>
               <div class="tier-option-grid">${options || '<div class="tier-empty">九宫格暂无商品</div>'}</div>
             </div>
           </div>
@@ -3871,6 +3910,101 @@ svg{display:block}
     return String(str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
 
+  /* ---------- 九宫格商品管理子页面 ---------- */
+  function renderProductsPage(){
+    if (!state.productsPage) return '';
+    return `
+      <div class="overlay-screen">
+        <header class="hdr">
+          <button class="hbtn" type="button" data-action="close-products">‹</button>
+          <h1>九宫格商品管理</h1>
+          <span class="haud">${state.products.length}/8 件</span>
+        </header>
+        <div class="sheet-scroll">
+          <section class="gallery-card">
+            <div class="section-heading">
+              <h2>商品列表</h2>
+              <span class="count-badge" id="galleryCount">${state.products.length}/8 件</span>
+            </div>
+            <p class="gallery-rule">
+              <span class="gallery-rule-mark">i</span>
+              <span>九宫格商品统一在此管理，可添加 <strong>1–8 个商品</strong>；在礼品档位内选择 1–2 个九宫格商品作为该档礼品。三个档位合计选择 3~6 个商品，未加入档位的商品在最终九宫格中显示为「谢谢惠顾」。</span>
+            </p>
+            <div class="gallery-progress"><span>商品数量</span><strong id="galleryProgress">已达上限 8 件，不可继续添加</strong></div>
+            <div class="gallery-warning" id="warnCard"></div>
+            <div id="productList"></div>
+            <button class="gallery-add" id="addProductBtn" type="button" data-action="add-product">
+              <span>＋</span><b id="addProductLabel">九宫格已满 8 件</b>
+            </button>
+            <div class="gallery-records">
+              <button type="button" data-action="open-claims">中奖领取记录</button>
+              <button type="button" data-action="stock-overview">库存预览</button>
+            </div>
+            <button class="member-preview-entry" type="button" data-action="open-member-preview">
+              <span class="mp-ico">人</span>
+              <span class="mp-main"><b>指定人预览</b><small id="memberPreviewSummary">查看已选会员、等级与对应礼品档位</small></span>
+              <span class="mp-arrow">›</span>
+            </button>
+          </section>
+        </div>
+        <footer class="foot tier-foot">
+          <button class="btn-ghost" type="button" data-action="close-products">返回</button>
+          <button class="btn-primary" type="button" data-action="close-products">完成</button>
+        </footer>
+      </div>`;
+  }
+
+  /* ---------- 最终九宫格预览子页面 ---------- */
+  function renderFinalGrid(){
+    if (!state.finalGrid) return '';
+    const ringSlots = [1, 2, 3, 8, 4, 7, 6, 5];
+    const cells = [];
+    let ringIndex = 0;
+    for (let i = 0; i < 9; i += 1) {
+      if (i === 4) {
+        cells.push('<div class="fg-draw"><i>抽</i><b>抽奖按钮</b><small>固定占位</small></div>');
+        continue;
+      }
+      const slot = ringSlots[ringIndex];
+      ringIndex += 1;
+      const p = state.products.find(x => x.slot === slot);
+      if (!p || !productInAnyTier(p.id)) {
+        cells.push('<div class="fg-cell thanks"><span class="fg-slot">第 ' + slot + ' 格</span><b>谢谢惠顾</b><small>' + (p ? escapeAttr(p.name) + ' 未加入档位' : '未放置礼品') + '</small></div>');
+        continue;
+      }
+      const low = isLowStock(p);
+      const tiers = productTiers(p.id);
+      cells.push(`<div class="fg-cell ${low ? 'low' : ''}">
+        <span class="fg-slot">第 ${slot} 格</span>
+        <span class="fg-thumb tone-${p.tone}">${p.image ? `<img src="${p.image}" alt="">` : `<i>${p.slot}</i>`}</span>
+        <b>${escapeAttr(p.name)}</b>
+        <small>￥${p.price.toFixed(2)}</small>
+        ${tiers.map(t => `<em>${escapeAttr(t.name)}</em>`).join('')}
+      </div>`);
+    }
+    const tierCount = state.products.filter(p => productInAnyTier(p.id)).length;
+    const thanksCount = 8 - tierCount;
+    return `
+      <div class="overlay-screen">
+        <header class="hdr">
+          <button class="hbtn" type="button" data-action="close-final-grid">‹</button>
+          <h1>最终九宫格预览</h1>
+          <span class="haud">只读预览</span>
+        </header>
+        <div class="sheet-scroll">
+          <p class="tier-edit-note">最终抽奖九宫格：8 个商品位 + 中心抽奖按钮。已加入礼品档位的商品 ${tierCount} 个，其余 ${thanksCount} 格为「谢谢惠顾」。预览页不可编辑，避免误触。</p>
+          <div class="sheet-card">
+            <div class="ov-grid-title"><b>九宫格最终布局</b><small>档位礼品 ${tierCount} 个 · 谢谢惠顾 ${thanksCount} 格</small></div>
+            <div class="final-grid">${cells.join('')}</div>
+          </div>
+        </div>
+        <footer class="foot tier-foot">
+          <button class="btn-ghost" type="button" data-action="open-products">管理九宫格商品</button>
+          <button class="btn-primary" type="button" data-action="close-final-grid">返回</button>
+        </footer>
+      </div>`;
+  }
+
   function renderOverlays(){
     let html = '';
     if (state.picker) { html += renderPicker(); state.rosterSheet = false; }
@@ -3880,11 +4014,17 @@ svg{display:block}
     else if (state.memberPreview) { html += renderMemberPreview(); state.rosterSheet = false; }
     else if (state.records) { html += renderRecords(); state.rosterSheet = false; }
     else if (state.aiShare) { html += renderAiShare(); state.rosterSheet = false; }
+    else if (state.finalGrid) { html += renderFinalGrid(); state.rosterSheet = false; }
+    else if (state.productsPage) { html += renderProductsPage(); state.rosterSheet = false; }
     else if (state.rosterSheet) html += renderRosterSheet();
     html += renderModal();
     document.getElementById('overlayRoot').innerHTML = html;
     if (state.rosterSheet) renderRoster();
     if (state.editor) updateEditorPreview();
+    if (document.getElementById('productList')) {
+      renderProducts();
+      updateMemberPreviewSummary();
+    }
   }
 
   /* ---------- scrollspy ---------- */
@@ -3908,6 +4048,31 @@ svg{display:block}
   }
 
   /* ---------- actions ---------- */
+  function openProductsPage(focusId){
+    state.picker = null;
+    state.assign = null;
+    state.editor = null;
+    state.tierEditor = null;
+    state.memberPreview = null;
+    state.records = null;
+    state.modal = null;
+    state.finalGrid = false;
+    state.productsPage = true;
+    renderOverlays();
+    if (focusId) setTimeout(() => focusProduct(focusId), 60);
+  }
+  function openFinalGrid(){
+    state.picker = null;
+    state.assign = null;
+    state.editor = null;
+    state.tierEditor = null;
+    state.memberPreview = null;
+    state.records = null;
+    state.modal = null;
+    state.productsPage = false;
+    state.finalGrid = true;
+    renderOverlays();
+  }
   function openPicker(context){
     state.picker = { tierId:context || null, tab:'level', members:new Set(), levelSel:new Set(), search:'', memberType:'全部', level:'全部', expanded:new Set() };
     state.assign = null;
@@ -4052,7 +4217,11 @@ svg{display:block}
     if (action === 'open-claims') { openRecords('claims', null); return; }
     if (action === 'open-roster') { state.rosterSheet = true; renderOverlays(); return; }
     if (action === 'close-roster') { state.rosterSheet = false; renderOverlays(); return; }
-    if (action === 'focus-product') { focusProduct(el.dataset.id); return; }
+    if (action === 'open-products') { openProductsPage(); return; }
+    if (action === 'close-products') { state.productsPage = false; renderOverlays(); return; }
+    if (action === 'open-final-grid') { openFinalGrid(); return; }
+    if (action === 'close-final-grid') { state.finalGrid = false; renderOverlays(); return; }
+    if (action === 'focus-product') { openProductsPage(el.dataset.id); return; }
     if (action === 'ov-draw') { showToast('抽奖按钮固定占用 1 格，九宫格共 8 个商品位'); return; }
     if (action === 'close-records' || action === 'close-stock' || action === 'close-claims') { state.records = null; renderOverlays(); return; }
     if (action === 'records-backdrop') { if (event.target === el) { state.records = null; renderOverlays(); } return; }
@@ -4230,8 +4399,16 @@ svg{display:block}
       if (!tier) return;
       const pid = el.dataset.id;
       if (!productById(pid)) return;
-      if (tier.productIds.indexOf(pid) >= 0) return;
-      tier.productIds = [pid];
+      if (tier.productIds.indexOf(pid) >= 0) {
+        tier.productIds = tier.productIds.filter(id => id !== pid);
+        renderOverlays();
+        return;
+      }
+      const other = state.giftTiers.find(t => t.id !== tier.id && t.productIds.indexOf(pid) >= 0);
+      if (other) { showToast('该商品已用于「' + other.name + '」，请先在其他档位移除'); return; }
+      if (tier.productIds.length >= 2) { showToast('每个礼品档位最多选择 2 个九宫格商品'); return; }
+      if (tierProductTotal() >= 6) { showToast('三个档位合计最多选择 6 个九宫格商品'); return; }
+      tier.productIds = tier.productIds.concat(pid);
       renderOverlays();
       return;
     }
@@ -4242,7 +4419,9 @@ svg{display:block}
       const nameInput = document.getElementById('tierName');
       const name = nameInput ? nameInput.value.trim() : '';
       if (!name) { showToast('请填写档位 / 礼品名称'); if (nameInput) nameInput.focus(); return; }
-      if (tier.productIds.length !== 1) { showToast('请为档位选择 1 个九宫格商品'); return; }
+      if (tier.productIds.length < 1) { showToast('请为档位选择 1–2 个九宫格商品'); return; }
+      if (tierProductTotal() < 3) { showToast('三个档位合计至少需要 3 个九宫格商品'); return; }
+      if (tierProductTotal() > 6) { showToast('三个档位合计最多选择 6 个九宫格商品'); return; }
       tier.name = name;
       state.tierEditor = null;
       renderMain();
@@ -4256,7 +4435,7 @@ svg{display:block}
         if (!tier) return;
         const nameInput = document.getElementById('tierName');
         if (nameInput && nameInput.value.trim()) tier.name = nameInput.value.trim();
-        if (!tier.productIds.length) { showToast('请先选择 1 个九宫格商品'); return; }
+        if (!tier.productIds.length) { showToast('请先选择 1–2 个九宫格商品'); return; }
       }
       openPicker(el.dataset.id || null);
       return;
