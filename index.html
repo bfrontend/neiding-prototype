@@ -1063,6 +1063,89 @@ svg{display:block}
 .edit-preview.low b{color:#b0483b}
 .edit-preview.ok{background:#eef8f3;border-color:#cfe9dc}
 .edit-preview.ok b{color:#22755f}
+.records-overlay{
+  position:absolute;
+  inset:0;
+  z-index:30;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:10px;
+  background:rgba(23,50,70,.45);
+  animation:fadeIn .18s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.records-sheet{
+  width:100%;
+  max-height:80%;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border-radius:17px;
+  background:#f4f8fa;
+  box-shadow:0 14px 36px rgba(18,45,64,.22);
+  animation:sheetUp .24s cubic-bezier(.2,.8,.25,1);
+}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.5}to{transform:none;opacity:1}}
+.records-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px 10px;background:#fff}
+.records-head strong{display:block;font-size:14px;color:var(--ink)}
+.records-head small{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.records-close{width:30px;height:30px;flex:0 0 auto;border-radius:50%;border:0;background:#f1f5f7;color:#718691;font-size:16px;line-height:1}
+.record-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0 12px;padding:4px;border-radius:11px;background:#e9f0f4}
+.record-tabs button{min-height:34px;border:0;border-radius:9px;background:transparent;color:#708796;font-size:12.5px;font-weight:700}
+.record-tabs button.on{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(48,84,109,.08)}
+.record-content{flex:1 1 auto;min-height:90px;overflow:auto;padding:11px 12px;overscroll-behavior:contain;scrollbar-width:thin}
+.record-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}
+.record-metrics > div{padding:9px 5px;border:1px solid #e7eef2;border-radius:10px;background:#fff;text-align:center}
+.record-metrics b{display:block;color:var(--blue);font-size:15px;font-variant-numeric:tabular-nums}
+.record-metrics small{display:block;margin-top:2px;color:#8a9ca5;font-size:10.5px}
+.record-filters{display:flex;gap:6px;overflow:auto;margin:0 0 9px;scrollbar-width:none}
+.record-filters::-webkit-scrollbar{display:none}
+.record-filters button{flex:0 0 auto;min-height:28px;padding:0 10px;border:1px solid #e1eaf0;border-radius:99px;background:#fff;color:#768d9a;font-size:11.5px;font-weight:600}
+.record-filters button.on{border-color:#74b5d5;color:var(--blue);background:#eef8fc}
+.rec-claim-row,.rec-stock-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;margin-bottom:7px;border:1px solid #e7eef2;border-radius:11px;background:#fff}
+.rec-claim-main,.rec-stock-main{min-width:0;flex:1}
+.rec-claim-main strong,.rec-stock-main strong{display:block;font-size:12.5px;color:var(--ink);line-height:1.45}
+.rec-claim-main small,.rec-stock-main small{display:block;margin-top:3px;font-size:10.5px;color:var(--muted);line-height:1.45}
+.rec-claim-meta,.rec-stock-meta{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.rec-state{display:inline-block;padding:3px 7px;border-radius:99px;background:#fff4e7;color:#b17835;font-size:10px;font-weight:700;white-space:nowrap}
+.rec-state.is-complete{background:#e8f6ef;color:#25866d}
+.rec-complete-btn,.rec-stock-detail{min-height:28px;padding:0 9px;border:1px solid #dceaf2;border-radius:8px;background:#f7fbfd;color:var(--blue);font-size:11px;font-weight:700;white-space:nowrap}
+.rec-stock-value{font-size:12px;font-weight:800;white-space:nowrap}
+.rec-stock-value.is-add{color:#2c9b7d}
+.rec-stock-value.is-remove{color:#c0503f}
+.rec-stock-back{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px;margin-bottom:9px;border:1px solid #dceaf2;border-radius:8px;background:#fff;color:var(--blue);font-size:11.5px;font-weight:700}
+.record-empty{padding:22px 10px;border:1px dashed #d7e4eb;border-radius:10px;background:#fff;color:#8498a3;font-size:12px;text-align:center}
+.record-note{flex:0 0 auto;margin:0;padding:0 12px 11px;color:#98a7af;background:#f4f8fa;font-size:10px;line-height:1.4;text-align:center}
+.rec-stock-row.is-detail{margin-bottom:0;border-radius:0;border:0;border-top:1px solid #eef4f8;background:transparent;padding:10px 1px}
+.rec-stock-row.is-detail:first-of-type{border-top:0}
+.rec-stock-delta{font-size:12.5px;font-weight:800;white-space:nowrap}
+.rec-stock-delta.is-add{color:#2c9b7d}
+.rec-stock-delta.is-remove{color:#c0503f}
+.editor-media{margin-bottom:12px}
+.editor-media-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 7px;color:#36566f;font-size:12px;font-weight:700}
+.editor-media-title small{color:var(--muted);font-size:10.5px;font-weight:400}
+.gallery-image-pick{position:relative;display:flex;align-items:center;gap:10px;min-height:78px;padding:9px 11px;overflow:hidden;border:1px dashed #92c6e1;border-radius:12px;background:#f6fbfe}
+.gallery-image-pick.has-image{border-style:solid;background:#fbfdfe}
+.gallery-image-preview{width:72px;height:58px;flex:0 0 auto;display:grid;place-items:center;overflow:hidden;border-radius:8px;color:#4389ac;background:#edf5f9}
+.gallery-image-preview img{width:100%;height:100%;object-fit:cover}
+.gallery-image-copy{min-width:0;flex:1;color:#496373;font-size:12px;font-weight:700;line-height:1.45}
+.gallery-image-copy small{display:block;margin-top:4px;color:#7993a0;font-size:10px;font-weight:400;line-height:1.45}
+.gallery-image-chevron{flex:0 0 auto;color:#8ba0ad;font-size:20px;line-height:1}
+.gallery-image-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ai-cover-btn{width:100%;height:36px;margin-top:8px;border:1px solid #d9e9f3;border-radius:10px;background:#f4f9fd;color:var(--blue);font-size:12px;font-weight:700}
+.editor-slot-ref{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:9px 11px;border-radius:11px;background:var(--blue-soft);color:var(--blue)}
+.editor-slot-ref span{font-size:11px;color:#6e93ab}
+.editor-slot-ref strong{font-size:12.5px}
+.editor-slot-ref small{margin-left:auto;font-size:10px;color:#6e93ab}
+.edit-help{margin:-6px 0 12px;font-size:10.5px;color:var(--muted)}
+.edit-required{color:#c0503f;font-style:normal}
+.editor-save{flex:1;width:100%}
+.record-foot-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.editor-inventory-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 0 9px}
+.editor-inventory-head b{font-size:12.5px;color:var(--ink)}
+.editor-inventory-head small{font-size:10.5px;color:var(--muted)}
+.prod-thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .foot .btn-primary{padding:0 16px}
 
 .toast{
@@ -1310,12 +1393,18 @@ svg{display:block}
   }
   function initialLogs(){
     const logs = {};
+    const base = { p1:281, p2:281, p3:61, p4:29, p6:31 };
     PRODUCTS.forEach(p => {
-      logs[p.id] = [{ label:'活动初始库存', delta:p.stock, time:'2026/11/24 10:00', ref:'商品配置' }];
+      const initial = base[p.id] || p.stock;
+      logs[p.id] = [
+        { label:'库存补充', delta:20, time:'2026/11/25 09:30', ref:'库存调整' },
+        { label:'中奖礼品出库', delta:-1, time:'2026/11/24 14:18', ref:'中奖单号 LZ-1024' },
+        { label:'活动初始库存', delta:initial, time:'2026/11/17 12:16', ref:'商品配置' }
+      ];
     });
     logs.p5 = [
-      { label:'中奖礼品出库', delta:-20, time:'2026/11/25 14:18', ref:'中奖单号 LZ-1024' },
-      { label:'活动初始库存', delta:26, time:'2026/11/24 10:00', ref:'商品配置' }
+      { label:'中奖礼品出库', delta:-20, time:'2026/11/24 14:18', ref:'中奖单号 LZ-1024' },
+      { label:'活动初始库存', delta:26, time:'2026/11/17 12:16', ref:'商品配置' }
     ];
     return logs;
   }
@@ -1327,9 +1416,8 @@ svg{display:block}
       products:cloneProducts(),
       logs:initialLogs(),
       claimMeta:{ 'm:m1|m1':{ assignedAt:'2026/11/25 10:02' }, 'm:m2|m2':{ assignedAt:'2026/11/25 10:02' } },
-      claimsView:null,
+      records:null,
       productSeq:PRODUCTS.length,
-      stockView:null,
       editor:null,
       rosterFilter:'all',
       drawCount:1,
@@ -1508,7 +1596,7 @@ svg{display:block}
         <article class="prod-card">
           <div class="prod-top">
             <span class="prod-thumb tone-${p.tone}">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.5" width="16" height="10" rx="1.5"/><path d="M3.5 6.5h17v3h-17zM12 6.5v13"/><path d="M12 6.5c-2.4 0-3.8-1-3.8-2.3S9.6 2.6 12 6.5c2.4-3.9 3.8-2.3 3.8-1S14.4 6.5 12 6.5z"/></svg>
+              ${p.image ? `<img src="${p.image}" alt="">` : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.5" width="16" height="10" rx="1.5"/><path d="M3.5 6.5h17v3h-17zM12 6.5v13"/><path d="M12 6.5c-2.4 0-3.8-1-3.8-2.3S9.6 2.6 12 6.5c2.4-3.9 3.8-2.3 3.8-1S14.4 6.5 12 6.5z"/></svg>`}
             </span>
             <div class="prod-copy">
               <strong>${p.name}</strong>
@@ -1826,107 +1914,167 @@ svg{display:block}
     `;
   }
 
-  /* ---------- 库存记录 ---------- */
-  function openStock(id){
-    state.stockView = { id:id || null };
+  /* ---------- 活动记录弹层：中奖领取 / 库存记录 ---------- */
+  function fmtTime(value){
+    return String(value || '').replace(/\//g, '-');
+  }
+  function openRecords(tab, productId){
+    const index = productId ? state.products.findIndex(p => p.id === productId) : -1;
+    state.records = {
+      tab: tab || 'claims',
+      claimFilter: 'all',
+      claimProduct: 'all',
+      productIndex: tab === 'inventory' ? index : -1
+    };
     state.picker = null;
     state.assign = null;
     state.editor = null;
+    state.modal = null;
     renderOverlays();
   }
-  function renderStock(){
-    const sv = state.stockView;
-    if (!sv) return '';
-    const product = sv.id ? productById(sv.id) : null;
-    if (!product) {
-      const rows = state.products.map(p => {
-        const remaining = Math.max(0, p.stock - p.redeemed);
-        const isLow = remaining <= p.threshold;
-        return `
-          <div class="log-row">
-            <span class="log-ico ${isLow ? 'out' : ''}">${isLow ? '!' : '✓'}</span>
-            <span class="log-main"><b>${p.name}</b><small>第 ${p.slot} 档 · 总库存 ${p.stock} · 已领取 ${p.redeemed} · 预警线 ${p.threshold}</small></span>
-            <button class="mini-btn" type="button" data-action="open-stock" data-id="${p.id}">查看变动</button>
-          </div>`;
-      }).join('');
-      return `
-        <div class="overlay-screen">
-          <header class="hdr">
-            <button class="hbtn" data-action="close-stock">‹</button>
-            <h1>库存记录</h1>
-            <span class="hspace"></span>
-          </header>
-          <div class="sheet-scroll">
-            <div class="sheet-card">
-              <div class="log-title"><b>商品库存总览</b><small>共 ${state.products.length} 件商品</small></div>
-              ${rows}
+  function renderRecords(){
+    const rv = state.records;
+    if (!rv) return '';
+    const actTitle = (document.getElementById('actTitle') && document.getElementById('actTitle').value.trim()) || '内定活动 2';
+    const body = rv.tab === 'claims' ? renderRecordClaims(rv) : renderRecordInventory(rv);
+    return `
+      <div class="records-overlay" data-action="records-backdrop">
+        <section class="records-sheet" role="dialog" aria-modal="true" aria-label="${rv.tab === 'claims' ? '中奖领取记录' : '库存记录'}">
+          <header class="records-head">
+            <div>
+              <strong>${rv.tab === 'claims' ? '中奖领取记录' : '库存记录'}</strong>
+              <small>${escapeAttr(actTitle)}</small>
             </div>
+            <button class="records-close" type="button" data-action="close-records" aria-label="关闭活动记录">×</button>
+          </header>
+          <nav class="record-tabs" aria-label="活动记录类型">
+            <button type="button" class="${rv.tab === 'claims' ? 'on' : ''}" data-action="records-tab" data-tab="claims" aria-selected="${rv.tab === 'claims'}">中奖领取</button>
+            <button type="button" class="${rv.tab === 'inventory' ? 'on' : ''}" data-action="records-tab" data-tab="inventory" aria-selected="${rv.tab === 'inventory'}">库存记录</button>
+          </nav>
+          <div class="record-content" id="recordContent">${body}</div>
+          <p class="record-note">原型演示记录 · 不代表真实会员与库存数据</p>
+        </section>
+      </div>`;
+  }
+  function renderRecordClaims(rv){
+    const all = claimRecords();
+    const pendingCount = all.filter(r => !r.claimedAt).length;
+    const completeCount = all.length - pendingCount;
+    const products = Array.from(new Set(all.map(r => r.product.id))).map(id => productById(id)).filter(Boolean);
+    const list = all.filter(r => {
+      if (rv.claimFilter === 'pending' && r.claimedAt) return false;
+      if (rv.claimFilter === 'complete' && !r.claimedAt) return false;
+      if (rv.claimProduct !== 'all' && r.product.id !== rv.claimProduct) return false;
+      return true;
+    });
+    const rows = list.length ? list.map(r => {
+      const done = !!r.claimedAt;
+      const time = fmtTime(done ? r.claimedAt : (r.assignedAt || ''));
+      return `
+        <article class="rec-claim-row">
+          <div class="rec-claim-main">
+            <strong>${escapeAttr(r.product.name)}</strong>
+            <small>${escapeAttr(r.member.phone)} · ${escapeAttr(r.member.level)} · ${escapeAttr(r.member.name)}${time ? ' · ' + escapeAttr(time) : ''}</small>
           </div>
-          <footer class="foot">
-            <span class="foot-note">点击商品查看库存变动明细</span>
-            <button class="btn-primary" type="button" data-action="close-stock">关闭</button>
-          </footer>
-        </div>`;
+          <div class="rec-claim-meta">
+            <span class="rec-state ${done ? 'is-complete' : ''}">${done ? '已核销' : '待领取'}</span>
+            <button class="rec-complete-btn" type="button" data-action="claim-toggle" data-rid="${escapeAttr(r.rid)}">${done ? '撤销核销' : '标记已核销'}</button>
+          </div>
+        </article>`;
+    }).join('') : '<div class="record-empty">当前筛选下暂无领取记录</div>';
+    const productChips = products.length > 1
+      ? `<div class="record-filters">
+           <button type="button" class="${rv.claimProduct === 'all' ? 'on' : ''}" data-action="claims-product" data-id="all">全部商品</button>
+           ${products.map(p => `<button type="button" class="${rv.claimProduct === p.id ? 'on' : ''}" data-action="claims-product" data-id="${p.id}">${escapeAttr(p.name)}</button>`).join('')}
+         </div>`
+      : '';
+    return `
+      <div class="record-metrics">
+        <div><b>${all.length}</b><small>中奖记录</small></div>
+        <div><b>${pendingCount}</b><small>待领取</small></div>
+        <div><b>${completeCount}</b><small>已核销</small></div>
+      </div>
+      <div class="record-filters">
+        <button type="button" class="${rv.claimFilter === 'all' ? 'on' : ''}" data-action="claims-filter" data-filter="all">全部 ${all.length}</button>
+        <button type="button" class="${rv.claimFilter === 'pending' ? 'on' : ''}" data-action="claims-filter" data-filter="pending">待领取 ${pendingCount}</button>
+        <button type="button" class="${rv.claimFilter === 'complete' ? 'on' : ''}" data-action="claims-filter" data-filter="complete">已核销 ${completeCount}</button>
+      </div>
+      ${productChips}
+      ${rows}
+      <div class="record-foot-actions">
+        <button class="rec-complete-btn" type="button" data-action="claims-picker">＋ 添加指定人</button>
+      </div>`;
+  }
+  function renderRecordInventory(rv){
+    const items = state.products.map((product, index) => {
+      const remaining = Math.max(0, product.stock - product.redeemed);
+      return { product, index, remaining, low: remaining <= product.threshold };
+    });
+    const detail = rv.productIndex >= 0 ? items.find(item => item.index === rv.productIndex) : null;
+    if (rv.productIndex >= 0 && !detail) { rv.productIndex = -1; }
+    const chosen = detail ? [detail] : items;
+    const totalStock = chosen.reduce((sum, item) => sum + item.remaining, 0);
+    const lowCount = chosen.filter(item => item.low).length;
+    const summary = `
+      <div class="record-metrics">
+        <div><b>${chosen.length}</b><small>商品数量</small></div>
+        <div><b>${totalStock}</b><small>当前库存</small></div>
+        <div><b>${lowCount}</b><small>预警商品</small></div>
+      </div>`;
+    if (!detail) {
+      const rows = items.map(item => `
+        <article class="rec-stock-row">
+          <div class="rec-stock-main">
+            <strong>${escapeAttr(item.product.name)}</strong>
+            <small>九宫格第 ${item.product.slot} 档 · ${item.low ? '库存偏低' : '库存正常'} · 预警线 ${item.product.threshold} 件</small>
+          </div>
+          <div class="rec-stock-meta">
+            <span class="rec-stock-value ${item.low ? 'is-remove' : 'is-add'}">剩余 ${item.remaining} 件</span>
+            <button class="rec-stock-detail" type="button" data-action="records-stock-detail" data-index="${item.index}">查看变动</button>
+          </div>
+        </article>`).join('');
+      return `${summary}${rows || '<div class="record-empty">尚未配置商品库存</div>'}`;
     }
-    const remaining = Math.max(0, product.stock - product.redeemed);
-    const isLow = remaining <= product.threshold;
-    const replenish = Math.max(0, product.threshold - remaining);
+    const product = detail.product;
     const logs = state.logs[product.id] || [];
     const logRows = logs.length ? logs.map(item => `
-      <div class="log-row">
-        <span class="log-ico ${item.delta < 0 ? 'out' : ''}">${item.delta < 0 ? '−' : '+'}</span>
-        <span class="log-main"><b>${item.label}</b><small>${item.time} · ${item.ref}</small></span>
-        <span class="log-delta ${item.delta < 0 ? 'out' : ''}">${item.delta < 0 ? '−' : '+'}${Math.abs(item.delta)} 件</span>
-      </div>`).join('') : '<div class="empty-mini"><b>暂无库存变动</b>库存调整后会记录在这里</div>';
+      <article class="rec-stock-row is-detail">
+        <div class="rec-stock-main">
+          <strong>${escapeAttr(item.label)}</strong>
+          <small>${escapeAttr(fmtTime(item.time))} · ${escapeAttr(item.ref)}</small>
+        </div>
+        <div class="rec-stock-meta">
+          <span class="rec-stock-delta ${item.delta < 0 ? 'is-remove' : 'is-add'}">${item.delta < 0 ? '−' : '+'}${Math.abs(item.delta)} 件</span>
+        </div>
+      </article>`).join('') : '<div class="record-empty">该活动尚无库存变动记录。</div>';
+    const replenish = Math.max(0, product.threshold - detail.remaining);
     const chips = [10, 20, 50].map(n => `<button type="button" data-action="restock-quick" data-n="${n}">+${n} 件</button>`).join('');
     return `
-      <div class="overlay-screen">
-        <header class="hdr">
-          <button class="hbtn" data-action="close-stock">‹</button>
-          <h1>库存记录</h1>
-          <span class="hspace"></span>
-        </header>
-        <div class="sheet-scroll">
-          <div class="sheet-card">
-            <div class="stock-sum-top">
-              <div>
-                <strong>${product.name}</strong>
-                <small>九宫格第 ${product.slot} 档 · 预警线 ${product.threshold} 件</small>
-              </div>
-              <span class="stock-badge ${isLow ? 'low' : ''}">${isLow ? '库存不足' : '库存正常'}</span>
-            </div>
-            <div class="stock-sum-grid">
-              <div><b>${product.stock}</b><small>总库存</small></div>
-              <div><b>${product.redeemed}</b><small>已领取</small></div>
-              <div class="${isLow ? 'low' : ''}"><b>${remaining}</b><small>剩余库存</small></div>
-            </div>
-          </div>
-          <div class="restock-card">
-            <div class="restock-head"><b>补充库存</b><small>${isLow ? '低于预警线，建议补 ' + replenish + ' 件' : '当前库存充足'}</small></div>
-            <div class="restock-row">
-              <input class="field-input" id="restockInput" type="number" min="1" step="1" inputmode="numeric" placeholder="输入补货数量（件）">
-              <button class="btn-primary" type="button" data-action="restock-apply">确认补货</button>
-            </div>
-            <div class="restock-chips">
-              ${isLow ? `<button class="suggest" type="button" data-action="restock-quick" data-n="${replenish}">建议补 ${replenish} 件</button>` : ''}
-              ${chips}
-            </div>
-          </div>
-          <div class="sheet-card">
-            <div class="log-title"><b>库存变动记录</b><small>共 ${logs.length} 条</small></div>
-            ${logRows}
-          </div>
+      <button class="rec-stock-back" type="button" data-action="records-stock-back">‹ 返回全部库存</button>
+      ${summary}
+      <div class="record-filters">
+        <span class="rec-state ${detail.low ? '' : 'is-complete'}">${escapeAttr(product.name)} · 预警线 ${product.threshold} 件</span>
+      </div>
+      ${logRows}
+      <div class="restock-card">
+        <div class="restock-head"><b>补充库存</b><small>${detail.low ? '低于预警线，建议补 ' + replenish + ' 件' : '当前库存充足'}</small></div>
+        <div class="restock-row">
+          <input class="field-input" id="restockInput" type="number" min="1" step="1" inputmode="numeric" placeholder="输入补货数量（件）">
+          <button class="btn-primary" type="button" data-action="restock-apply">确认补货</button>
         </div>
-        <footer class="foot">
-          <button class="btn-ghost" type="button" data-action="stock-edit">编辑商品</button>
-          <button class="btn-primary" type="button" data-action="close-stock">完成</button>
-        </footer>
+        <div class="restock-chips">
+          ${detail.low ? `<button class="suggest" type="button" data-action="restock-quick" data-n="${replenish}">建议补 ${replenish} 件</button>` : ''}
+          ${chips}
+        </div>
+      </div>
+      <div class="record-foot-actions">
+        <button class="rec-complete-btn" type="button" data-action="stock-edit">编辑商品</button>
       </div>`;
   }
   function applyRestock(value){
-    const sv = state.stockView;
-    if (!sv || !sv.id) return;
-    const product = productById(sv.id);
+    const rv = state.records;
+    if (!rv || rv.tab !== 'inventory' || rv.productIndex < 0) return;
+    const product = state.products[rv.productIndex];
     if (!product) return;
     const n = Math.floor(Number(value));
     if (!Number.isFinite(n) || n <= 0) { showToast('请输入大于 0 的补货数量'); return; }
@@ -1939,7 +2087,6 @@ svg{display:block}
     showToast('已补充「' + product.name + '」库存 +' + n + ' 件');
   }
 
-  /* ---------- 中奖领取记录 ---------- */
   function membersForKey(key){
     if (!key) return [];
     if (key.startsWith('t:')) {
@@ -1977,91 +2124,6 @@ svg{display:block}
     state.memberIds.forEach(id => push('m:' + id, '指定人'));
     return out;
   }
-  function openClaims(){
-    state.claimsView = { filter:'all', product:'all' };
-    state.picker = null;
-    state.assign = null;
-    state.stockView = null;
-    state.editor = null;
-    renderOverlays();
-  }
-  function renderClaims(){
-    const cv = state.claimsView;
-    if (!cv) return '';
-    const all = claimRecords();
-    const pendingCount = all.filter(r => !r.claimedAt).length;
-    const doneCount = all.length - pendingCount;
-    const products = Array.from(new Set(all.map(r => r.product.id))).map(id => productById(id)).filter(Boolean);
-    const list = all.filter(r => {
-      if (cv.filter === 'pending' && r.claimedAt) return false;
-      if (cv.filter === 'done' && !r.claimedAt) return false;
-      if (cv.product !== 'all' && r.product.id !== cv.product) return false;
-      return true;
-    });
-    const rows = list.length ? list.map(r => {
-      const done = !!r.claimedAt;
-      return `
-        <div class="claim-row">
-          <span class="claim-ico ${done ? 'done' : ''}">${done ? '✓' : '待'}</span>
-          <span class="log-main">
-            <b>${r.member.name} · ${r.product.name}</b>
-            <small>${r.member.phone} · ${r.source} · ${done ? '核销于 ' + r.claimedAt : (r.assignedAt ? '指定于 ' + r.assignedAt + ' · 待领取' : '待领取')}</small>
-          </span>
-          <span class="claim-acts">
-            <button class="mini-btn ${done ? 'muted' : ''}" type="button" data-action="claim-toggle" data-rid="${escapeAttr(r.rid)}">${done ? '撤销核销' : '核销领取'}</button>
-          </span>
-        </div>`;
-    }).join('') : `
-      <div class="claim-empty">
-        <b>${all.length ? '没有符合条件的领取记录' : '还没有中奖领取记录'}</b>
-        ${all.length ? '切换筛选条件查看其他记录。' : '为会员指定中奖商品后，会在这里生成领取记录。'}
-        ${all.length ? '' : '<button class="mini-btn" type="button" data-action="claims-picker">＋ 去指定中奖会员</button>'}
-      </div>`;
-    const productChips = products.length > 1
-      ? `<div class="chips">
-           <button class="${cv.product === 'all' ? 'on' : ''}" type="button" data-action="claims-product" data-id="all">全部商品</button>
-           ${products.map(p => `<button class="${cv.product === p.id ? 'on' : ''}" type="button" data-action="claims-product" data-id="${p.id}">${p.name}</button>`).join('')}
-         </div>`
-      : '';
-    return `
-      <div class="overlay-screen">
-        <header class="hdr">
-          <button class="hbtn" data-action="close-claims">‹</button>
-          <h1>中奖领取记录</h1>
-          <span class="hspace"></span>
-        </header>
-        <div class="sheet-scroll">
-          <div class="sheet-card">
-            <div class="stock-sum-top">
-              <div>
-                <strong>领取进度</strong>
-                <small>核销后自动扣减对应商品库存并写入库存记录</small>
-              </div>
-              <span class="stock-badge ${pendingCount ? 'low' : ''}">${pendingCount ? '待核销 ' + pendingCount : '全部已领取'}</span>
-            </div>
-            <div class="stock-sum-grid">
-              <div><b>${all.length}</b><small>中奖记录</small></div>
-              <div class="${pendingCount ? 'low' : ''}"><b>${pendingCount}</b><small>待领取</small></div>
-              <div><b>${doneCount}</b><small>已领取</small></div>
-            </div>
-          </div>
-          <div class="claim-filter">
-            <button class="${cv.filter === 'all' ? 'on' : ''}" type="button" data-action="claims-filter" data-filter="all">全部 ${all.length}</button>
-            <button class="${cv.filter === 'pending' ? 'on' : ''}" type="button" data-action="claims-filter" data-filter="pending">待领取 ${pendingCount}</button>
-            <button class="${cv.filter === 'done' ? 'on' : ''}" type="button" data-action="claims-filter" data-filter="done">已领取 ${doneCount}</button>
-          </div>
-          ${productChips}
-          <div class="sheet-card">
-            <div class="log-title"><b>领取明细</b><small>共 ${list.length} 条</small></div>
-            ${rows}
-          </div>
-        </div>
-        <footer class="foot">
-          <button class="btn-ghost" type="button" data-action="claims-picker">添加指定人</button>
-          <button class="btn-primary" type="button" data-action="close-claims">完成</button>
-        </footer>
-      </div>`;
-  }
   function toggleClaim(rid){
     const rec = claimRecords().find(r => r.rid === rid);
     if (!rec) { showToast('该领取记录已失效'); return; }
@@ -2073,6 +2135,7 @@ svg{display:block}
       delete meta.claimedAt;
       product.redeemed = Math.max(0, product.redeemed - 1);
       state.logs[product.id].unshift({ label:'撤销核销回库', delta:1, time:nowText(), ref:'会员 ' + rec.member.name + ' · ' + product.name });
+      if (state.records) state.records.claimFilter = 'all';
       renderMain();
       renderOverlays();
       showToast('已撤销「' + rec.member.name + '」的核销，库存 +1');
@@ -2086,6 +2149,7 @@ svg{display:block}
     meta.claimedAt = nowText();
     product.redeemed += 1;
     state.logs[product.id].unshift({ label:'中奖礼品出库', delta:-1, time:meta.claimedAt, ref:'会员 ' + rec.member.name + ' · ' + product.name });
+    if (state.records) state.records.claimFilter = 'all';
     renderMain();
     renderOverlays();
     showToast('已核销「' + rec.member.name + '」领取「' + product.name + '」，库存 -1');
@@ -2096,17 +2160,80 @@ svg{display:block}
     const product = id ? productById(id) : null;
     if (!product && state.products.length >= 8) { showToast('九宫格最多添加 8 件商品'); return; }
     state.editor = product
-      ? { mode:'edit', id:product.id, focus:focus || '', draft:{ name:product.name, price:String(product.price), cost:String(product.cost), stock:String(product.stock), threshold:String(product.threshold), tone:product.tone } }
-      : { mode:'add', id:null, focus:'', draft:{ name:'', price:'', cost:'', stock:'', threshold:'10', tone:state.products.length % 4 } };
+      ? { mode:'edit', id:product.id, focus:focus || '', draft:{ name:product.name, price:String(product.price), cost:String(product.cost), stock:String(product.stock), threshold:String(product.threshold), tone:product.tone, image:product.image || '' } }
+      : { mode:'add', id:null, focus:'', draft:{ name:'', price:'', cost:'', stock:'', threshold:'10', tone:state.products.length % 4, image:'' } };
     state.picker = null;
     state.assign = null;
-    state.stockView = null;
+    state.records = null;
     renderOverlays();
     setTimeout(() => {
       if (!state.editor) return;
       const target = document.getElementById(state.editor.focus === 'stock' ? 'editStock' : 'editName');
       if (target) { target.focus(); if (state.editor.focus === 'stock') target.select(); }
     }, 40);
+  }
+  function readProductImage(file, maxDimension = 360){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('图片读取失败'));
+      reader.onload = () => {
+        const image = new Image();
+        image.onerror = () => reject(new Error('图片读取失败'));
+        image.onload = () => {
+          const scale = Math.min(1, maxDimension / Math.max(image.width, image.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          const context = canvas.getContext('2d');
+          context.fillStyle = '#ffffff';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.78));
+        };
+        image.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function generateCoverDataUrl(name, tone){
+    const palettes = [
+      ['#eaf4fb', '#8fc2e3', '#2b7fb5'],
+      ['#eaf6f0', '#93cfb6', '#2c8a70'],
+      ['#fdf3e6', '#e5b780', '#b06a2c'],
+      ['#f8edf1', '#dda5b8', '#a45370']
+    ];
+    const palette = palettes[Number(tone) % palettes.length];
+    const canvas = document.createElement('canvas');
+    canvas.width = 360;
+    canvas.height = 288;
+    const ctx = canvas.getContext('2d');
+    const gradient = ctx.createLinearGradient(0, 0, 360, 288);
+    gradient.addColorStop(0, palette[0]);
+    gradient.addColorStop(1, palette[1]);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 360, 288);
+    ctx.fillStyle = 'rgba(255,255,255,.34)';
+    ctx.beginPath();
+    ctx.arc(300, 48, 88, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = palette[2];
+    ctx.fillRect(132, 108, 96, 72);
+    ctx.fillRect(124, 92, 112, 22);
+    ctx.fillStyle = 'rgba(255,255,255,.82)';
+    ctx.fillRect(172, 92, 16, 88);
+    ctx.beginPath();
+    ctx.arc(164, 84, 16, 0, Math.PI * 2);
+    ctx.arc(196, 84, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = palette[2];
+    ctx.font = '700 22px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';
+    ctx.textAlign = 'center';
+    const label = String(name || '商品主图').trim().slice(0, 10) || '商品主图';
+    ctx.fillText(label, 180, 232);
+    ctx.font = '500 13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';
+    ctx.fillStyle = 'rgba(38,60,75,.62)';
+    ctx.fillText('AI 生成主图 · 原型演示', 180, 258);
+    return canvas.toDataURL('image/jpeg', 0.84);
   }
   function renderEditor(){
     const e = state.editor;
@@ -2123,44 +2250,66 @@ svg{display:block}
     const currentRemaining = product ? Math.max(0, product.stock - product.redeemed) : 0;
     const hint = product && currentRemaining <= product.threshold
       ? `<div class="edit-hint"><b>!</b><span>当前剩余 ${currentRemaining} 件，低于预警线 ${product.threshold} 件，建议补货 ${Math.max(0, product.threshold - currentRemaining)} 件。可直接调高下方总库存。</span></div>` : '';
+    const imagePreview = d.image
+      ? `<img src="${d.image}" alt="商品图片预览">`
+      : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.5" width="16" height="10" rx="1.5"/><path d="M3.5 6.5h17v3h-17zM12 6.5v13"/><path d="M12 6.5c-2.4 0-3.8-1-3.8-2.3S9.6 2.6 12 6.5c2.4-3.9 3.8-2.3 3.8-1S14.4 6.5 12 6.5z"/></svg>`;
     return `
       <div class="overlay-screen">
         <header class="hdr">
           <button class="hbtn" data-action="close-editor">‹</button>
           <h1>${e.mode === 'edit' ? '编辑商品' : '添加商品'}</h1>
-          <span class="hspace"></span>
+          <span class="haud">商家端</span>
         </header>
         <div class="sheet-scroll">
+          <div class="editor-media">
+            <div class="editor-media-title"><b>主图添加</b><small>用于商品列表和抽奖预览</small></div>
+            <label class="gallery-image-pick ${d.image ? 'has-image' : ''}" for="editImageInput">
+              <span class="gallery-image-preview">${imagePreview}</span>
+              <span class="gallery-image-copy">
+                <b>${d.image ? '点击修改商品主图' : '上传商品主图'}</b>
+                <small>支持 JPG、PNG、WebP，建议 5:4，单张最大 5 MB</small>
+              </span>
+              <span class="gallery-image-chevron" aria-hidden="true">›</span>
+              <input id="editImageInput" type="file" accept="image/jpeg,image/png,image/webp" aria-label="上传或更换商品主图">
+            </label>
+            <button class="ai-cover-btn" type="button" data-action="ai-cover">AI 生成主图</button>
+          </div>
           <div class="sheet-card">
-            <div class="edit-slot">九宫格第 ${slot} 档</div>
+            <div class="editor-slot-ref">
+              <span>固定奖品位</span>
+              <strong>第 ${slot} 档</strong>
+              <small>会员等级配置按此档位识别</small>
+            </div>
             ${hint}
             <div class="edit-block">
-              <label class="form-label" for="editName">商品名称</label>
-              <input class="field-input" id="editName" value="${escapeAttr(d.name)}" maxlength="24" placeholder="请输入商品名称">
+              <label class="form-label" for="editName">商品名称 <i class="edit-required">*</i></label>
+              <input class="field-input" id="editName" value="${escapeAttr(d.name)}" maxlength="40" placeholder="请输入商品名称">
             </div>
             <div class="edit-grid">
               <div class="edit-block">
-                <label class="form-label" for="editPrice">售价（元）</label>
-                <input class="field-input" id="editPrice" type="number" min="0" step="0.01" inputmode="decimal" value="${escapeAttr(d.price)}" placeholder="0.00">
+                <label class="form-label" for="editPrice">商品价格（元） <i class="edit-required">*</i></label>
+                <input class="field-input" id="editPrice" type="number" min="0" step="0.01" inputmode="decimal" value="${escapeAttr(d.price)}" placeholder="请输入商品价格">
               </div>
               <div class="edit-block">
-                <label class="form-label" for="editCost">单件成本（元）</label>
-                <input class="field-input" id="editCost" type="number" min="0" step="0.01" inputmode="decimal" value="${escapeAttr(d.cost)}" placeholder="0.00">
+                <label class="form-label" for="editCost">单件成本价（元） <i class="edit-required">*</i></label>
+                <input class="field-input" id="editCost" type="number" min="0" step="0.01" inputmode="decimal" value="${escapeAttr(d.cost)}" placeholder="用于成本估算">
               </div>
             </div>
+            <div class="editor-inventory-head"><b>库存设置</b><small>每个商品独立计算</small></div>
             <div class="edit-grid">
               <div class="edit-block">
-                <label class="form-label" for="editStock">总库存（件）</label>
-                <input class="field-input" id="editStock" type="number" min="${redeemed}" step="1" inputmode="numeric" value="${escapeAttr(d.stock)}" placeholder="0">
+                <label class="form-label" for="editStock">总库存（件） <i class="edit-required">*</i></label>
+                <input class="field-input" id="editStock" type="number" min="${redeemed}" step="1" inputmode="numeric" value="${escapeAttr(d.stock)}" placeholder="请输入总库存">
               </div>
               <div class="edit-block">
-                <label class="form-label" for="editThreshold">库存预警线（件）</label>
-                <input class="field-input" id="editThreshold" type="number" min="0" step="1" inputmode="numeric" value="${escapeAttr(d.threshold)}" placeholder="10">
+                <label class="form-label" for="editThreshold">库存预警值（件） <i class="edit-required">*</i></label>
+                <input class="field-input" id="editThreshold" type="number" min="0" step="1" inputmode="numeric" value="${escapeAttr(d.threshold)}" placeholder="100">
               </div>
             </div>
+            <p class="edit-help">库存低于此值时提醒补货</p>
             <p class="form-help" style="margin:-4px 0 12px">${e.mode === 'edit' ? '已领取 ' + redeemed + ' 件；修改总库存会自动写入库存记录。' : '添加后将生成一条「活动初始库存」记录。'}</p>
             <div class="edit-block">
-              <label class="form-label">商品主图色系</label>
+              <label class="form-label">无图时主图色系</label>
               <div class="edit-tones">${tones}</div>
             </div>
             <div class="edit-preview ${hasNums ? (low ? 'low' : 'ok') : ''}" id="editPreview">
@@ -2172,7 +2321,7 @@ svg{display:block}
         </div>
         <footer class="foot">
           <button class="btn-ghost" type="button" data-action="close-editor">取消</button>
-          <button class="btn-primary" type="button" data-action="save-editor">${e.mode === 'edit' ? '保存修改' : '添加商品'}</button>
+          <button class="btn-primary editor-save" type="button" data-action="save-editor">保存</button>
         </footer>
       </div>`;
   }
@@ -2218,11 +2367,11 @@ svg{display:block}
     const stock = Number(e.draft.stock);
     const threshold = Number(e.draft.threshold);
     const focusField = id => { const el = document.getElementById(id); if (el) { el.focus(); el.select && el.select(); } };
-    if (!name) { showToast('请输入商品名称'); focusField('editName'); return; }
-    if (e.draft.price === '' || !Number.isFinite(price) || price < 0) { showToast('请输入正确的售价'); focusField('editPrice'); return; }
-    if (e.draft.cost === '' || !Number.isFinite(cost) || cost < 0) { showToast('请输入正确的单件成本'); focusField('editCost'); return; }
-    if (e.draft.stock === '' || !Number.isFinite(stock) || stock < 0 || !Number.isInteger(stock)) { showToast('总库存需为不小于 0 的整数'); focusField('editStock'); return; }
-    if (e.draft.threshold === '' || !Number.isFinite(threshold) || threshold < 0) { showToast('请输入正确的库存预警线'); focusField('editThreshold'); return; }
+    if (!name) { showToast('请填写商品名称'); focusField('editName'); return; }
+    if (e.draft.price === '' || !Number.isFinite(price) || price < 0) { showToast('请填写有效的商品价格'); focusField('editPrice'); return; }
+    if (e.draft.cost === '' || !Number.isFinite(cost) || cost < 0) { showToast('请填写有效的单件成本价'); focusField('editCost'); return; }
+    if (e.draft.stock === '' || !Number.isFinite(stock) || stock < 0 || !Number.isInteger(stock)) { showToast('请填写 0 或正整数库存'); focusField('editStock'); return; }
+    if (e.draft.threshold === '' || !Number.isFinite(threshold) || threshold < 0 || !Number.isInteger(threshold)) { showToast('预警值需为 0 或正整数'); focusField('editThreshold'); return; }
     const round2 = v => Math.round(v * 100) / 100;
     if (e.mode === 'edit') {
       const product = productById(e.id);
@@ -2236,6 +2385,7 @@ svg{display:block}
       product.stock = stock;
       product.threshold = Math.floor(threshold);
       product.tone = e.draft.tone;
+      product.image = e.draft.image || '';
       if (stockDelta !== 0) {
         state.logs[product.id] = state.logs[product.id] || [];
         state.logs[product.id].unshift({ label:stockDelta > 0 ? '库存补充' : '库存调整', delta:stockDelta, time:nowText(), ref:'编辑商品' });
@@ -2243,19 +2393,19 @@ svg{display:block}
       state.editor = null;
       renderMain();
       renderOverlays();
-      showToast('「' + oldName + '」已更新');
+      showToast('商品已更新');
       return;
     }
     if (state.products.length >= 8) { showToast('九宫格最多添加 8 件商品'); return; }
     state.productSeq += 1;
     const id = 'p' + state.productSeq;
     const slot = state.products.reduce((m,p) => Math.max(m, p.slot || 0), 0) + 1;
-    state.products.push({ id, slot, name, cost:round2(cost), price:round2(price), stock, redeemed:0, threshold:Math.floor(threshold), tone:e.draft.tone });
+    state.products.push({ id, slot, name, cost:round2(cost), price:round2(price), stock, redeemed:0, threshold:Math.floor(threshold), tone:e.draft.tone, image:e.draft.image || '' });
     state.logs[id] = [{ label:'活动初始库存', delta:stock, time:nowText(), ref:'商品配置' }];
     state.editor = null;
     renderMain();
     renderOverlays();
-    showToast('已添加「' + name + '」到第 ' + slot + ' 档');
+    showToast('商品已添加');
   }
   function askDelete(id){
     const product = productById(id);
@@ -2273,7 +2423,7 @@ svg{display:block}
         Object.keys(state.assignments).forEach(k => { if (state.assignments[k] === product.id) delete state.assignments[k]; });
         delete state.logs[product.id];
         state.editor = null;
-        state.stockView = null;
+        state.records = null;
         renderMain();
         renderOverlays();
         showToast('已移除「' + product.name + '」' + (n ? '，' + n + ' 位会员待重新指定' : ''));
@@ -2290,9 +2440,8 @@ svg{display:block}
     let html = '';
     if (state.picker) html += renderPicker();
     else if (state.assign) html += renderAssign();
-    else if (state.stockView) html += renderStock();
-    else if (state.claimsView) html += renderClaims();
     else if (state.editor) html += renderEditor();
+    else if (state.records) html += renderRecords();
     html += renderModal();
     document.getElementById('overlayRoot').innerHTML = html;
   }
@@ -2321,6 +2470,8 @@ svg{display:block}
   function openPicker(context){
     state.picker = { context:context || null, tab:'tier', tiers:new Set(), members:new Set(), search:'', level:'全部', expanded:'' };
     state.assign = null;
+    state.records = null;
+    state.editor = null;
     renderOverlays();
   }
   function openAssign(keys, single){
@@ -2478,16 +2629,38 @@ svg{display:block}
 
     if (action === 'noop') return;
     if (action === 'toast') { showToast(el.dataset.text || ''); return; }
-    if (action === 'open-stock') { openStock(el.dataset.id); return; }
-    if (action === 'stock-overview') { openStock(null); return; }
-    if (action === 'close-stock') { state.stockView = null; renderOverlays(); return; }
-    if (action === 'open-claims') { openClaims(); return; }
-    if (action === 'close-claims') { state.claimsView = null; renderOverlays(); return; }
-    if (action === 'claims-filter') { if (state.claimsView) { state.claimsView.filter = el.dataset.filter; renderOverlays(); } return; }
-    if (action === 'claims-product') { if (state.claimsView) { state.claimsView.product = el.dataset.id; renderOverlays(); } return; }
+    if (action === 'open-stock') { openRecords('inventory', el.dataset.id); return; }
+    if (action === 'stock-overview') { openRecords('inventory', null); return; }
+    if (action === 'open-claims') { openRecords('claims', null); return; }
+    if (action === 'close-records' || action === 'close-stock' || action === 'close-claims') { state.records = null; renderOverlays(); return; }
+    if (action === 'records-backdrop') { if (event.target === el) { state.records = null; renderOverlays(); } return; }
+    if (action === 'records-tab') {
+      if (state.records) {
+        state.records.tab = el.dataset.tab === 'inventory' ? 'inventory' : 'claims';
+        state.records.productIndex = -1;
+        state.records.claimFilter = 'all';
+        renderOverlays();
+      }
+      return;
+    }
+    if (action === 'claims-filter') { if (state.records) { state.records.claimFilter = el.dataset.filter; renderOverlays(); } return; }
+    if (action === 'claims-product') { if (state.records) { state.records.claimProduct = el.dataset.id; renderOverlays(); } return; }
     if (action === 'claim-toggle') { toggleClaim(el.dataset.rid); return; }
-    if (action === 'claims-picker') { state.claimsView = null; openPicker(null); return; }
-    if (action === 'stock-edit') { openEditor(state.stockView && state.stockView.id); return; }
+    if (action === 'claims-picker') { state.records = null; openPicker(null); return; }
+    if (action === 'records-stock-detail') {
+      if (state.records) { state.records.tab = 'inventory'; state.records.productIndex = Number(el.dataset.index); renderOverlays(); }
+      return;
+    }
+    if (action === 'records-stock-back') {
+      if (state.records) { state.records.productIndex = -1; renderOverlays(); }
+      return;
+    }
+    if (action === 'stock-edit') {
+      const rv = state.records;
+      const product = rv && rv.tab === 'inventory' && rv.productIndex >= 0 ? state.products[rv.productIndex] : null;
+      openEditor(product ? product.id : null);
+      return;
+    }
     if (action === 'restock-quick') { applyRestock(Number(el.dataset.n)); return; }
     if (action === 'restock-apply') {
       const input = document.getElementById('restockInput');
@@ -2498,6 +2671,14 @@ svg{display:block}
     if (action === 'add-product') { openEditor(null); return; }
     if (action === 'close-editor') { state.editor = null; renderOverlays(); return; }
     if (action === 'save-editor') { saveEditor(); return; }
+    if (action === 'ai-cover') {
+      if (!state.editor) return;
+      syncEditorDraft();
+      state.editor.draft.image = generateCoverDataUrl(state.editor.draft.name, state.editor.draft.tone);
+      renderOverlays();
+      showToast('已生成商品主图（演示）');
+      return;
+    }
     if (action === 'edit-tone') {
       if (!state.editor) return;
       syncEditorDraft();
@@ -2651,6 +2832,19 @@ svg{display:block}
       syncEditorDraft();
       updateEditorPreview();
     }
+  });
+  document.addEventListener('change', event => {
+    if (event.target.id !== 'editImageInput' || !state.editor) return;
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) { showToast('仅支持 JPG、PNG、WebP 图片'); return; }
+    if (file.size > 5 * 1024 * 1024) { showToast('图片不能超过 5 MB'); return; }
+    readProductImage(file).then(data => {
+      if (!state.editor) return;
+      state.editor.draft.image = data;
+      renderOverlays();
+      showToast('商品主图已更新');
+    }).catch(() => showToast('图片读取失败'));
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Enter') return;
