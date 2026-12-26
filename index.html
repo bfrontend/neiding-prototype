@@ -1134,6 +1134,17 @@ svg{display:block}
 .gallery-image-chevron{flex:0 0 auto;color:#8ba0ad;font-size:20px;line-height:1}
 .gallery-image-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .ai-cover-btn{width:100%;height:36px;margin-top:8px;border:1px solid #d9e9f3;border-radius:10px;background:#f4f9fd;color:var(--blue);font-size:12px;font-weight:700}
+.editor-detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.detail-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:1/1;overflow:hidden;border:1px dashed #92c6e1;border-radius:11px;background:#f6fbfe;color:#4389ac;font-size:11px;font-weight:700;text-align:center;cursor:pointer}
+.detail-slot.detail-add span{font-size:20px;line-height:1;font-weight:400}
+.detail-slot.detail-add small{color:#5b7c90;font-size:10.5px;font-weight:700}
+.detail-slot.has-image{border-style:solid;border-color:#dceaf2;background:#fff;cursor:default}
+.detail-slot.has-image img{width:100%;height:100%;object-fit:cover}
+.detail-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.detail-remove{position:absolute;top:4px;right:4px;z-index:2;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(24,42,56,.72);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.detail-replace{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:5px 0;background:rgba(24,42,56,.58);color:#fff;font-size:10px;font-weight:600;cursor:pointer}
+.detail-replace input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.detail-count{color:var(--blue);font-weight:700}
 .editor-slot-ref{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:9px 11px;border-radius:11px;background:var(--blue-soft);color:var(--blue)}
 .editor-slot-ref span{font-size:11px;color:#6e93ab}
 .editor-slot-ref strong{font-size:12.5px}
@@ -1603,6 +1614,7 @@ svg{display:block}
               <div class="prod-meta">
                 <span class="slot-tag">第 ${p.slot} 档</span>
                 <small>单件成本 ￥${p.cost.toFixed(2)}</small>
+                <small>详图 ${(p.detailImages || []).filter(Boolean).length}/3</small>
               </div>
             </div>
             <div class="prod-aside">
@@ -2159,9 +2171,10 @@ svg{display:block}
   function openEditor(id, focus){
     const product = id ? productById(id) : null;
     if (!product && state.products.length >= 8) { showToast('九宫格最多添加 8 件商品'); return; }
+    const detailImages = product ? [0,1,2].map(i => (product.detailImages || [])[i] || '') : ['','',''];
     state.editor = product
-      ? { mode:'edit', id:product.id, focus:focus || '', draft:{ name:product.name, price:String(product.price), cost:String(product.cost), stock:String(product.stock), threshold:String(product.threshold), tone:product.tone, image:product.image || '' } }
-      : { mode:'add', id:null, focus:'', draft:{ name:'', price:'', cost:'', stock:'', threshold:'10', tone:state.products.length % 4, image:'' } };
+      ? { mode:'edit', id:product.id, focus:focus || '', draft:{ name:product.name, price:String(product.price), cost:String(product.cost), stock:String(product.stock), threshold:String(product.threshold), tone:product.tone, image:product.image || '', detailImages } }
+      : { mode:'add', id:null, focus:'', draft:{ name:'', price:'', cost:'', stock:'', threshold:'10', tone:state.products.length % 4, image:'', detailImages } };
     state.picker = null;
     state.assign = null;
     state.records = null;
@@ -2253,6 +2266,20 @@ svg{display:block}
     const imagePreview = d.image
       ? `<img src="${d.image}" alt="商品图片预览">`
       : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.5" width="16" height="10" rx="1.5"/><path d="M3.5 6.5h17v3h-17zM12 6.5v13"/><path d="M12 6.5c-2.4 0-3.8-1-3.8-2.3S9.6 2.6 12 6.5c2.4-3.9 3.8-2.3 3.8-1S14.4 6.5 12 6.5z"/></svg>`;
+    const details = [0,1,2].map(i => {
+      const src = (d.detailImages || [])[i] || '';
+      return src
+        ? `<div class="detail-slot has-image">
+            <img src="${src}" alt="商品详图 ${i + 1}">
+            <button class="detail-remove" type="button" data-action="remove-detail" data-index="${i}" aria-label="删除详图 ${i + 1}">×</button>
+            <label class="detail-replace">更换<input id="editDetailInput${i}" type="file" accept="image/jpeg,image/png,image/webp" data-detail-index="${i}" aria-label="更换商品详图 ${i + 1}"></label>
+          </div>`
+        : `<label class="detail-slot detail-add" for="editDetailInput${i}">
+            <span>＋</span><small>添加详图 ${i + 1}</small>
+            <input id="editDetailInput${i}" type="file" accept="image/jpeg,image/png,image/webp" data-detail-index="${i}" aria-label="上传商品详图 ${i + 1}">
+          </label>`;
+    }).join('');
+    const detailCount = (d.detailImages || []).filter(Boolean).length;
     return `
       <div class="overlay-screen">
         <header class="hdr">
@@ -2273,6 +2300,10 @@ svg{display:block}
               <input id="editImageInput" type="file" accept="image/jpeg,image/png,image/webp" aria-label="上传或更换商品主图">
             </label>
             <button class="ai-cover-btn" type="button" data-action="ai-cover">AI 生成主图</button>
+          </div>
+          <div class="editor-media">
+            <div class="editor-media-title"><b>商品详图</b><small><span class="detail-count">${detailCount}</span>/3 张 · 用于商品详情展示</small></div>
+            <div class="editor-detail-grid">${details}</div>
           </div>
           <div class="sheet-card">
             <div class="editor-slot-ref">
@@ -2386,6 +2417,7 @@ svg{display:block}
       product.threshold = Math.floor(threshold);
       product.tone = e.draft.tone;
       product.image = e.draft.image || '';
+      product.detailImages = [0,1,2].map(i => (e.draft.detailImages || [])[i] || '');
       if (stockDelta !== 0) {
         state.logs[product.id] = state.logs[product.id] || [];
         state.logs[product.id].unshift({ label:stockDelta > 0 ? '库存补充' : '库存调整', delta:stockDelta, time:nowText(), ref:'编辑商品' });
@@ -2400,7 +2432,7 @@ svg{display:block}
     state.productSeq += 1;
     const id = 'p' + state.productSeq;
     const slot = state.products.reduce((m,p) => Math.max(m, p.slot || 0), 0) + 1;
-    state.products.push({ id, slot, name, cost:round2(cost), price:round2(price), stock, redeemed:0, threshold:Math.floor(threshold), tone:e.draft.tone, image:e.draft.image || '' });
+    state.products.push({ id, slot, name, cost:round2(cost), price:round2(price), stock, redeemed:0, threshold:Math.floor(threshold), tone:e.draft.tone, image:e.draft.image || '', detailImages:[0,1,2].map(i => (e.draft.detailImages || [])[i] || '') });
     state.logs[id] = [{ label:'活动初始库存', delta:stock, time:nowText(), ref:'商品配置' }];
     state.editor = null;
     renderMain();
@@ -2679,6 +2711,21 @@ svg{display:block}
       showToast('已生成商品主图（演示）');
       return;
     }
+    if (action === 'remove-detail') {
+      if (!state.editor) return;
+      syncEditorDraft();
+      const index = Number(el.dataset.index);
+      const scrollEl = document.querySelector('.sheet-scroll');
+      const scrollTop = scrollEl ? scrollEl.scrollTop : 0;
+      if (state.editor.draft.detailImages && state.editor.draft.detailImages[index]) {
+        state.editor.draft.detailImages[index] = '';
+        renderOverlays();
+        const nextScroll = document.querySelector('.sheet-scroll');
+        if (nextScroll) nextScroll.scrollTop = scrollTop;
+        showToast('已删除商品详图');
+      }
+      return;
+    }
     if (action === 'edit-tone') {
       if (!state.editor) return;
       syncEditorDraft();
@@ -2834,16 +2881,28 @@ svg{display:block}
     }
   });
   document.addEventListener('change', event => {
-    if (event.target.id !== 'editImageInput' || !state.editor) return;
+    const detailInput = event.target.matches && event.target.matches('[data-detail-index]');
+    if (event.target.id !== 'editImageInput' && !detailInput) return;
+    if (!state.editor) return;
     const file = event.target.files && event.target.files[0];
     if (!file) return;
     if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) { showToast('仅支持 JPG、PNG、WebP 图片'); return; }
     if (file.size > 5 * 1024 * 1024) { showToast('图片不能超过 5 MB'); return; }
-    readProductImage(file).then(data => {
+    const detailIndex = detailInput ? Number(event.target.dataset.detailIndex) : -1;
+    const scrollEl = document.querySelector('.sheet-scroll');
+    const scrollTop = scrollEl ? scrollEl.scrollTop : 0;
+    readProductImage(file, detailInput ? 720 : 360).then(data => {
       if (!state.editor) return;
-      state.editor.draft.image = data;
+      if (detailInput) {
+        state.editor.draft.detailImages = state.editor.draft.detailImages || ['','',''];
+        state.editor.draft.detailImages[detailIndex] = data;
+      } else {
+        state.editor.draft.image = data;
+      }
       renderOverlays();
-      showToast('商品主图已更新');
+      const nextScroll = document.querySelector('.sheet-scroll');
+      if (nextScroll) nextScroll.scrollTop = scrollTop;
+      showToast(detailInput ? '商品详图已更新' : '商品主图已更新');
     }).catch(() => showToast('图片读取失败'));
   });
   document.addEventListener('keydown', event => {
