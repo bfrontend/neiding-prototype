@@ -1129,6 +1129,8 @@ svg{display:block}
   line-height:1.55;
 }
 .edit-hint b{flex:0 0 auto;display:grid;place-items:center;width:16px;height:16px;margin-top:1px;border-radius:50%;background:#c9574a;color:#fff;font-size:10px}
+.edit-hint.ok{background:#f1f8f4;border-color:#cfe7d8;color:#2f7d55}
+.edit-hint.ok b{background:#2f7d55}
 .edit-preview{
   display:flex;
   align-items:center;
@@ -3427,8 +3429,7 @@ svg{display:block}
     const threshold = calc.threshold;
     const low = calc.low;
     const soldCount = calc.sold;
-    const hint = product && isLowStock(product)
-      ? `<div class="edit-hint"><b>!</b><span>当前剩余 ${product.remaining} 件，低于预警线 ${product.threshold} 件，建议补货 ${restockNeed(product)} 件。可直接调高下方总库存。</span></div>` : '';
+    const hint = '<div class="edit-hint" id="editLowHint"></div>';
     const imagePreview = d.image
       ? `<img src="${d.image}" alt="商品图片预览">`
       : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.5" width="16" height="10" rx="1.5"/><path d="M3.5 6.5h17v3h-17zM12 6.5v13"/><path d="M12 6.5c-2.4 0-3.8-1-3.8-2.3S9.6 2.6 12 6.5c2.4-3.9 3.8-2.3 3.8-1S14.4 6.5 12 6.5z"/></svg>`;
@@ -3546,6 +3547,23 @@ svg{display:block}
     const soldEl = document.getElementById('editSold');
     const remainEl = document.getElementById('editRemaining');
     const noteEl = document.getElementById('editSoldNote');
+    const hintEl = document.getElementById('editLowHint');
+    if (hintEl) {
+      const wasLow = product && isLowStock(product);
+      if (!calc.hasNums) {
+        hintEl.className = 'edit-hint';
+        hintEl.innerHTML = '';
+      } else if (calc.low) {
+        hintEl.className = 'edit-hint';
+        hintEl.innerHTML = `<b>!</b><span>当前剩余 ${calc.remaining} 件，低于预警线 ${calc.threshold} 件，建议补货 ${calc.threshold - calc.remaining} 件。可直接调高下方总库存。</span>`;
+      } else if (wasLow) {
+        hintEl.className = 'edit-hint ok';
+        hintEl.innerHTML = `<b>✓</b><span>库存已恢复正常：剩余 ${calc.remaining} 件，预警线 ${calc.threshold} 件。</span>`;
+      } else {
+        hintEl.className = 'edit-hint';
+        hintEl.innerHTML = '';
+      }
+    }
     if (soldEl) soldEl.textContent = calc.hasNums ? calc.sold : '—';
     if (remainEl) {
       remainEl.textContent = calc.hasNums ? calc.remaining : '—';
@@ -3664,6 +3682,7 @@ svg{display:block}
     html += renderModal();
     document.getElementById('overlayRoot').innerHTML = html;
     if (state.rosterSheet) renderRoster();
+    if (state.editor) updateEditorPreview();
   }
 
   /* ---------- scrollspy ---------- */
