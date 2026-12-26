@@ -1233,16 +1233,25 @@ svg{display:block}
 .tier-actions .btn-ghost{height:38px;font-size:12px}
 .tier-editor-block{margin-bottom:12px}
 .tier-editor-block .editor-media-title{margin-bottom:8px}
-.tier-option-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.tier-prod-opt{position:relative;display:flex;align-items:flex-start;gap:8px;padding:8px 8px 24px;text-align:left;border:1px solid #dfeaf2;border-radius:12px;background:#fff}
+.tier-option-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tier-prod-opt{position:relative;display:block;min-width:0;padding:5px 5px 24px;text-align:left;border:1px solid #dfeaf2;border-radius:12px;background:#fff}
 .tier-prod-opt.on{border-color:var(--blue);background:#f2f9fe;box-shadow:0 0 0 1px var(--blue) inset}
-.tier-prod-opt .prod-thumb{width:42px;height:42px;flex:0 0 auto;border-radius:9px}
-.tier-opt-main{flex:1;min-width:0}
-.tier-opt-main b{display:block;font-size:11.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tier-opt-main small{display:block;margin-top:2px;font-size:9.5px;color:var(--muted);line-height:1.45}
-.tier-opt-check{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #c3d4de;background:#fff;color:transparent;font-size:10px;font-weight:800}
+.tier-opt-toggle{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;text-align:left}
+.tier-prod-opt .prod-thumb{width:100%;height:auto;aspect-ratio:1/1;border-radius:8px;font-size:17px;font-weight:800;font-style:normal}
+.tier-prod-opt .prod-thumb i{font-style:normal}
+.tier-opt-main{min-width:0}
+.tier-opt-main b{display:block;font-size:10.5px;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tier-opt-main small{display:block;margin-top:1px;font-size:8.5px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tier-opt-main small.tier-opt-cost{white-space:normal}
+.tier-opt-check{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #c3d4de;background:#fff;color:transparent;font-size:10px;font-weight:800}
 .tier-prod-opt.on .tier-opt-check{background:var(--blue);border-color:var(--blue);color:#fff}
-.tier-opt-del{position:absolute;right:6px;bottom:6px;padding:2px 5px;border-radius:6px;background:#fdeeec;color:var(--red);font-size:9px;font-weight:700}
+.tier-opt-del{position:absolute;right:5px;bottom:5px;padding:2px 6px;border-radius:6px;background:#fdeeec;color:var(--red);font-size:9px;font-weight:700}
+.tier-draw-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;border:1px dashed #e7b38f;background:linear-gradient(145deg,#fff5eb,#ffe8d2);color:#b3591f;text-align:center}
+.tier-draw-cell i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff9a4a,#ef6c2e);color:#fff;font-style:normal;font-size:15px;font-weight:800;box-shadow:0 5px 12px rgba(239,108,46,.28)}
+.tier-draw-cell b{font-size:10.5px;color:#9a4a16}
+.tier-draw-cell small{font-size:8.5px;color:#b57a52}
+.tier-empty-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;border-radius:12px;border:1px dashed #cfe1ed;background:#f9fcfe;color:#9ab0be;font-size:9px;text-align:center}
+.tier-empty-slot b{font-size:15px;font-weight:400;line-height:1}
 .tier-empty{padding:18px 10px;text-align:center;border:1px dashed #cfe1ed;border-radius:12px;color:#8ba0ad;font-size:11.5px;line-height:1.7}
 .tier-empty b{display:block;color:#4f6b7c;font-size:12.5px}
 .tier-member-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #eef4f8}
@@ -1469,7 +1478,7 @@ svg{display:block}
 
           <div class="content-heading" id="sec-gift">
             <h2>指定中奖礼品</h2>
-            <p>先创建礼品档位并选择 1–2 个九宫格商品，再为档位添加指定会员。</p>
+            <p>先创建礼品档位并选择 1 个九宫格商品，再为档位添加指定会员。</p>
           </div>
 
           <section class="tiers-card" id="tiersCard"></section>
@@ -1483,17 +1492,17 @@ svg{display:block}
           <section class="gallery-card">
             <div class="section-heading">
               <h2>商品列表</h2>
-              <span class="count-badge" id="galleryCount">6/8 件</span>
+              <span class="count-badge" id="galleryCount">8/8 件</span>
             </div>
             <p class="gallery-rule">
               <span class="gallery-rule-mark">i</span>
-              <span>九宫格商品统一在此管理，可添加 <strong>1–8 个商品</strong>；在礼品档位内选择 1–2 个九宫格商品作为该档礼品。库存与领取记录按商品统一统计。</span>
+              <span>九宫格商品统一在此管理，可添加 <strong>1–8 个商品</strong>；在礼品档位内选择 1 个九宫格商品作为该档礼品。库存与领取记录按商品统一统计。</span>
             </p>
-            <div class="gallery-progress"><span>商品数量</span><strong id="galleryProgress">已满足最少数量，还可添加 2 件</strong></div>
+            <div class="gallery-progress"><span>商品数量</span><strong id="galleryProgress">已达上限 8 件，不可继续添加</strong></div>
             <div class="gallery-warning" id="warnCard"></div>
             <div id="productList"></div>
             <button class="gallery-add" id="addProductBtn" type="button" data-action="add-product">
-              <span>＋</span><b id="addProductLabel">添加九宫格第 7 格</b>
+              <span>＋</span><b id="addProductLabel">九宫格已满 8 件</b>
             </button>
             <div class="gallery-records">
               <button type="button" data-action="open-claims">中奖领取记录</button>
@@ -1552,11 +1561,12 @@ svg{display:block}
   MEMBERS.forEach((m, i) => {
     m.no = 'M' + String(10001 + i);
   });
+  const BASE_MEMBERS = MEMBERS.map(m => Object.assign({}, m));
   TIERS.forEach(t => { t.count = MEMBERS.filter(m => m.level === t.name).length; });
   const GIFT_TIERS = [
     { id:'g1', name:'高级会员礼品', productIds:['p1'] },
-    { id:'g2', name:'终极会员礼品', productIds:['p2','p3'] },
-    { id:'g3', name:'普通会员礼品', productIds:['p4','p5'] }
+    { id:'g2', name:'终极会员礼品', productIds:['p2'] },
+    { id:'g3', name:'普通会员礼品', productIds:['p4'] }
   ];
   const PRODUCTS = [
     { id:'p1', slot:1, name:'面部护理礼盒', cost:28, price:98, stock:300, remaining:150, tone:0 },
@@ -1564,7 +1574,9 @@ svg{display:block}
     { id:'p3', slot:3, name:'保湿喷雾', cost:18, price:79, stock:80, remaining:40, tone:2 },
     { id:'p4', slot:4, name:'胶原面膜套装', cost:36, price:128, stock:48, remaining:24, tone:3 },
     { id:'p5', slot:5, name:'口红礼盒', cost:48, price:199, stock:6, remaining:2, tone:0 },
-    { id:'p6', slot:6, name:'精华护理套装', cost:72, price:326, stock:50, remaining:25, tone:1 }
+    { id:'p6', slot:6, name:'精华护理套装', cost:72, price:326, stock:50, remaining:25, tone:1 },
+    { id:'p7', slot:7, name:'香氛护手礼盒', cost:32, price:118, stock:120, remaining:60, tone:2 },
+    { id:'p8', slot:8, name:'焕颜精华液', cost:58, price:268, stock:90, remaining:45, tone:3 }
   ];
   PRODUCTS.forEach(p => {
     p.threshold = Math.floor(p.stock / 2);
@@ -1619,6 +1631,13 @@ svg{display:block}
 
   const memberById = id => MEMBERS.find(m => m.id === id);
   const productById = id => state.products.find(p => p.id === id);
+  function nextFreeSlot(){
+    const used = state.products.map(p => p.slot);
+    for (let slot = 1; slot <= 8; slot += 1) {
+      if (used.indexOf(slot) < 0) return slot;
+    }
+    return 0;
+  }
   const tierByName = name => TIERS.find(t => t.name === name);
   const giftTierById = id => state.giftTiers.find(t => t.id === id);
   function nowText(){
@@ -1692,6 +1711,104 @@ svg{display:block}
     showToast.timer = setTimeout(() => el.classList.remove('show'), 2000);
   }
 
+  const FLOW_STORAGE_KEY = 'neiding' + '-flow-v1';
+  function memberPageUrl(tierId){
+    let base;
+    if (location.protocol === 'file:') base = new URL('./member/index.html', location.href).href;
+    else {
+      const dir = location.pathname.replace(/[^/]*$/, '');
+      base = (dir === '/' || dir === '/neiding/')
+        ? location.origin + '/member/index.html'
+        : location.origin + dir + 'member/index.html';
+    }
+    const back = location.href.split('#')[0].split('?')[0];
+    const q = new URLSearchParams();
+    q.set('pick', '1');
+    q.set('return', back);
+    if (tierId) q.set('tier', tierId);
+    return base + '?' + q.toString();
+  }
+  function saveFlowState(){
+    try {
+      const snapshot = Object.assign({}, state, {
+        records:null, editor:null, tierEditor:null, memberPreview:null,
+        picker:null, assign:null, modal:null, aiCover:null, aiShare:null,
+        members:MEMBERS.map(m => Object.assign({}, m))
+      });
+      sessionStorage.setItem(FLOW_STORAGE_KEY, JSON.stringify(snapshot));
+    } catch (e) {}
+  }
+  function restoreFlowState(){
+    try {
+      const raw = sessionStorage.getItem(FLOW_STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || !Array.isArray(saved.products) || !Array.isArray(saved.giftTiers) || !Array.isArray(saved.memberIds)) return;
+      if (Array.isArray(saved.members) && saved.members.length) {
+        MEMBERS.length = 0;
+        saved.members.forEach(m => MEMBERS.push(m));
+      }
+      delete saved.members;
+      state = Object.assign(initialState(), saved);
+      state.records = null;
+      state.editor = null;
+      state.tierEditor = null;
+      state.memberPreview = null;
+      state.picker = null;
+      state.assign = null;
+      state.modal = null;
+      state.aiCover = null;
+      state.aiShare = null;
+    } catch (e) {}
+  }
+  function jumpToMemberPage(tierId){
+    saveFlowState();
+    location.href = memberPageUrl(tierId || '');
+  }
+  function applyPickedFromUrl(){
+    let picked = null;
+    let tierId = '';
+    try {
+      const q = new URLSearchParams(location.search);
+      const raw = q.get('picked');
+      if (raw) picked = JSON.parse(raw);
+      tierId = q.get('tier') || '';
+    } catch (e) { picked = null; }
+    if (!picked || !Array.isArray(picked) || !picked.length) return null;
+    const tier = tierId ? giftTierById(tierId) : null;
+    let added = 0;
+    picked.forEach((item, idx) => {
+      if (!item || !item.name) return;
+      let m = item.id ? MEMBERS.find(x => x.extId === item.id) : null;
+      if (!m) {
+        const id = 'ext_' + (item.id || (Date.now() + '_' + idx));
+        m = {
+          id,
+          extId: item.id || '',
+          name: item.name,
+          phone: item.phone || '未记录',
+          level: item.level || '普通会员',
+          type: item.type || '微信会员',
+          points: 0,
+          balance: 0,
+          joined: '2026-12-26',
+          lastVisit: '2026-12-26'
+        };
+        m.no = 'M' + String(10001 + MEMBERS.length);
+        MEMBERS.push(m);
+      }
+      if (!state.memberIds.includes(m.id)) state.memberIds.push(m.id);
+      if (tier && tier.productIds.length) {
+        state.assignments[m.id] = tier.id;
+        stampClaimMeta(m.id);
+      }
+      added += 1;
+    });
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    saveFlowState();
+    return { added, tier };
+  }
+
   /* ---------- main dynamic renders ---------- */
   function renderTiers(){
     const tiers = state.giftTiers;
@@ -1707,7 +1824,7 @@ svg{display:block}
           <div class="tier-top">
             <div class="tier-title">
               <b>${escapeAttr(t.name || '未命名礼品')}</b>
-              <small>九宫格商品 ${prods.length}/2 · 已选 ${memberIds.length} 位会员</small>
+              <small>九宫格商品 ${prods.length}/1 · 已选 ${memberIds.length} 位会员</small>
             </div>
             <button class="tier-preview-btn" type="button" data-action="tier-preview" data-id="${t.id}">预览</button>
           </div>
@@ -1718,7 +1835,8 @@ svg{display:block}
           </div>
           <div class="tier-actions">
             <button class="btn-ghost" type="button" data-action="open-tier-editor" data-id="${t.id}">编辑档位</button>
-            <button class="btn-primary" type="button" data-action="tier-add-members" data-id="${t.id}">去添加人</button>
+            <button class="btn-ghost" type="button" data-action="tier-add-members" data-id="${t.id}">按等级选择</button>
+            <button class="btn-primary" type="button" data-action="jump-member-page" data-id="${t.id}">去添加人</button>
           </div>
         </article>`;
     }).join('');
@@ -1727,7 +1845,7 @@ svg{display:block}
         <h3>礼品档位</h3>
         <button class="tier-preview-btn" type="button" data-action="new-tier">＋ 新增档位</button>
       </div>
-      <div class="tier-list">${rows || '<div class="tier-empty"><b>还没有礼品档位</b>点击右上角「新增档位」创建礼品档位，并选择 1–2 个九宫格商品。</div>'}</div>
+      <div class="tier-list">${rows || '<div class="tier-empty"><b>还没有礼品档位</b>点击右上角「新增档位」创建礼品档位，并选择 1 个九宫格商品。</div>'}</div>
     `;
   }
 
@@ -1762,7 +1880,7 @@ svg{display:block}
           <span class="prod-thumb tone-${p.tone}">${p.image ? `<img src="${p.image}" alt="">` : `<i>${p.slot}</i>`}</span>
           <div class="m-main"><b>${escapeAttr(p.name)}</b><small>九宫格第 ${p.slot} 格 · 剩余 ${p.remaining} 件 · 单件成本 ￥${p.cost.toFixed(2)}</small></div>
           <b class="prod-price">￥${p.price.toFixed(2)}</b>
-        </div>`).join('') : `<div class="tier-empty"><b>本档还没有选择九宫格商品</b>请点击底部「重新编辑」进入档位编辑选择 1–2 个商品。</div>`;
+        </div>`).join('') : `<div class="tier-empty"><b>本档还没有选择九宫格商品</b>请点击底部「重新编辑」进入档位编辑选择 1 个商品。</div>`;
       const rows = members.length ? members.map(id => previewMemberRow(memberById(id), hasProd ? tier : null, true)).join('')
         : `<div class="tier-empty"><b>本档还没有指定会员</b>点击底部「添加指定会员」选择会员。</div>`;
       return `
@@ -1787,7 +1905,8 @@ svg{display:block}
           </div>
           <div class="mp-edit-bar">
             <button class="btn-ghost" type="button" data-action="re-edit-tier" data-id="${tier.id}">重新编辑</button>
-            <button class="btn-primary" type="button" data-action="preview-add-members" data-id="${tier.id}">＋ 添加指定会员</button>
+            <button class="tier-preview-btn" type="button" data-action="preview-add-members" data-id="${tier.id}">按等级选择</button>
+            <button class="btn-primary" type="button" data-action="jump-member-page" data-id="${tier.id}">＋ 添加指定会员</button>
           </div>
         </div>`;
     }
@@ -1828,7 +1947,8 @@ svg{display:block}
         </div>
         <div class="mp-edit-bar">
           <button class="btn-ghost" type="button" data-action="toggle-preview-edit">${mp.editMode ? '完成编辑' : '重新选择'}</button>
-          <button class="btn-primary" type="button" data-action="preview-add-members">＋ 添加指定会员</button>
+          <button class="tier-preview-btn" type="button" data-action="preview-add-members">按等级选择</button>
+          <button class="btn-primary" type="button" data-action="jump-member-page">＋ 添加指定会员</button>
         </div>
       </div>`;
   }
@@ -1879,8 +1999,11 @@ svg{display:block}
       </div>
       ${rows}
       <div class="btn-row">
-        <button class="btn-primary" type="button" data-action="open-picker">＋ 添加指定人</button>
+        <button class="btn-primary" type="button" data-action="jump-member-page">＋ 添加指定人</button>
         <button class="btn-ghost" type="button" data-action="batch-assign" ${pendingIds.length ? '' : 'disabled'}>批量指定档位${pendingIds.length ? '（' + pendingIds.length + '）' : ''}</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn-ghost" type="button" data-action="open-picker">按会员等级选择</button>
       </div>
     `;
   }
@@ -1933,6 +2056,7 @@ svg{display:block}
       const n = productAssignedCount(p.id);
       const required = n * Math.max(1, state.drawCount);
       const overAssigned = required > remaining;
+      const prodTier = state.giftTiers.find(t => t.productIds.indexOf(p.id) >= 0);
       const stateText = isLow
         ? '库存不足 · 剩余 ' + remaining + ' 件，预警线 ' + p.threshold + ' 件，建议补货 ' + replenish + ' 件'
         : '库存正常 · 剩余 ' + remaining + ' 件，预警线 ' + p.threshold + ' 件';
@@ -1961,7 +2085,7 @@ svg{display:block}
             <span>剩余库存<b>${remaining}</b></span>
           </div>
           <div class="stock-state ${isLow ? 'low' : ''}"><i>${isLow ? '!' : '✓'}</i>${stateText}</div>
-          <button class="prod-pick ${overAssigned ? 'over' : n ? 'has' : ''}" data-action="pick-for-product" data-id="${p.id}">
+          <button class="prod-pick ${overAssigned ? 'over' : n ? 'has' : ''}" data-action="jump-member-page" data-id="${prodTier ? prodTier.id : ''}">
             <span>指定中奖会员</span><small>${overAssigned ? '已指定 ' + n + ' 人 · 需 ' + required + ' 件' : '已指定 ' + n + ' 人'}</small>
           </button>
           <div class="prod-actions">
@@ -1979,7 +2103,7 @@ svg{display:block}
     const list = state.products;
     document.getElementById('galleryCount').textContent = list.length + '/8 件';
     const canAdd = list.length < 8;
-    const nextSlot = list.reduce((m,p) => Math.max(m, p.slot || 0), 0) + 1;
+    const nextSlot = nextFreeSlot();
     const prog = document.getElementById('galleryProgress');
     prog.textContent = canAdd ? '已满足最少数量，还可添加 ' + (8 - list.length) + ' 件' : '已达上限 8 件，不可继续添加';
     prog.style.color = canAdd ? '' : 'var(--amber)';
@@ -2043,7 +2167,7 @@ svg{display:block}
     const tier = giftTierById(te.id);
     if (!tier) return '';
     const members = tierMemberIds(tier.id);
-    const options = state.products.map(p => {
+    const tileHtml = p => {
       const on = tier.productIds.indexOf(p.id) >= 0;
       const low = isLowStock(p);
       return `
@@ -2052,14 +2176,33 @@ svg{display:block}
             <span class="prod-thumb tone-${p.tone}">${p.image ? `<img src="${p.image}" alt="">` : `<i>${p.slot}</i>`}</span>
             <span class="tier-opt-main">
               <b>${escapeAttr(p.name)}</b>
-              <small>九宫格第 ${p.slot} 格 · 剩余 ${p.remaining} 件${low ? ' · 库存不足' : ''}</small>
-              <small>成本 ￥${p.cost.toFixed(2)} · 售价 ￥${p.price.toFixed(2)}</small>
+              <small>剩余 ${p.remaining} 件${low ? ' · 库存不足' : ''}</small>
+              <small class="tier-opt-cost">成本 ￥${p.cost.toFixed(2)} · 售价 ￥${p.price.toFixed(2)}</small>
             </span>
           </button>
           <span class="tier-opt-check">✓</span>
           <button class="tier-opt-del" type="button" data-action="edit-product" data-id="${p.id}" data-return-to="tier">编辑</button>
         </div>`;
-    }).join('');
+    };
+    const ringSlots = [1, 2, 3, 8, 4, 7, 6, 5];
+    const ringProducts = [];
+    ringSlots.forEach(slot => {
+      const product = state.products.find(p => p.slot === slot);
+      if (product) ringProducts.push(product);
+    });
+    state.products.forEach(p => {
+      if (ringProducts.indexOf(p) < 0) ringProducts.push(p);
+    });
+    const cells = [];
+    for (let i = 0; i < 9; i += 1) {
+      if (i === 4) {
+        cells.push(`<div class="tier-draw-cell" aria-label="抽奖按钮，固定占位"><i>抽</i><b>抽奖按钮</b><small>固定按钮位</small></div>`);
+      } else {
+        const p = ringProducts.shift();
+        cells.push(p ? tileHtml(p) : `<div class="tier-empty-slot"><b>＋</b><span>待添加商品</span></div>`);
+      }
+    }
+    const options = cells.join('');
     const memberRows = members.length ? members.map(id => {
       const m = memberById(id);
       if (!m) return '';
@@ -2077,7 +2220,7 @@ svg{display:block}
           <span class="haud">${escapeAttr(tier.name)}</span>
         </header>
         <div class="sheet-scroll">
-          <p class="tier-edit-note">先设置档位名称并选择 1–2 个九宫格商品（可组合为组合礼品），再在底部「去添加人」为档位勾选会员。</p>
+          <p class="tier-edit-note">先设置档位名称并选择 1 个九宫格商品，再在底部「去添加人」为档位勾选会员。</p>
           <div class="sheet-card">
             <div class="tier-editor-block">
               <label class="form-label" for="tierName">档位 / 礼品名称 <i class="edit-required">*</i></label>
@@ -2085,18 +2228,18 @@ svg{display:block}
               <p class="edit-help" style="margin:6px 0 0">可自定义名称，也可填写组合礼品名称，预览页按此名称展示。</p>
             </div>
             <div class="tier-editor-block" style="margin-bottom:0">
-              <div class="editor-media-title"><b>选择九宫格商品</b><small>已选 ${tier.productIds.length}/2 · 可选 1–2 个</small></div>
+              <div class="editor-media-title"><b>选择九宫格商品</b><small>已选 ${tier.productIds.length}/1 · 单选 1 个</small></div>
               <div class="tier-option-grid">${options || '<div class="tier-empty">九宫格暂无商品</div>'}</div>
             </div>
           </div>
           <div class="sheet-card">
-            <div class="editor-media-title"><b>本档指定会员</b><small>已选 ${members.length} 人</small></div>
+            <div class="editor-media-title"><b>本档指定会员</b><span><small>已选 ${members.length} 人</small> <button class="tier-preview-btn" type="button" data-action="tier-add-members" data-id="${tier.id}">按等级选择</button></span></div>
             ${memberRows}
           </div>
         </div>
         <footer class="foot tier-foot">
           <button class="btn-ghost" type="button" data-action="close-tier-editor">取消</button>
-          <button class="btn-ghost" type="button" data-action="tier-add-members" data-id="${tier.id}">去添加人</button>
+          <button class="btn-ghost" type="button" data-action="jump-member-page" data-id="${tier.id}">去添加人</button>
           <button class="btn-primary" type="button" data-action="save-tier">保存档位</button>
         </footer>
       </div>`;
@@ -2466,7 +2609,8 @@ svg{display:block}
       ${productChips}
       ${rows}
       <div class="record-foot-actions">
-        <button class="rec-complete-btn" type="button" data-action="claims-picker">＋ 添加指定人</button>
+        <button class="tier-preview-btn" type="button" data-action="claims-picker">按等级选择</button>
+        <button class="rec-complete-btn" type="button" data-action="jump-member-page">＋ 添加指定人</button>
       </div>`;
   }
   function renderRecordInventory(rv){
@@ -3251,7 +3395,7 @@ svg{display:block}
     if (state.products.length >= 8) { showToast('九宫格最多添加 8 件商品'); return; }
     state.productSeq += 1;
     const id = 'p' + state.productSeq;
-    const slot = state.products.reduce((m,p) => Math.max(m, p.slot || 0), 0) + 1;
+    const slot = nextFreeSlot();
     const remaining = Math.floor(stock / 2);
     state.products.push({ id, slot, name, cost:round2(cost), price:round2(price), stock, remaining, threshold:remaining, tone:e.draft.tone, image:e.draft.image || '', detailImages:[0,1,2].map(i => (e.draft.detailImages || [])[i] || '') });
     state.logs[id] = [{ label:'活动初始库存', delta:stock, time:nowText(), ref:'商品配置' }];
@@ -3467,6 +3611,7 @@ svg{display:block}
 
     if (action === 'noop') return;
     if (action === 'toast') { showToast(el.dataset.text || ''); return; }
+    if (action === 'jump-member-page') { jumpToMemberPage(el.dataset.id || null); return; }
     if (action === 'open-stock') { openRecords('inventory', el.dataset.id); return; }
     if (action === 'stock-overview') { openRecords('inventory', null); return; }
     if (action === 'open-claims') { openRecords('claims', null); return; }
@@ -3643,12 +3788,9 @@ svg{display:block}
       const tier = te ? giftTierById(te.id) : null;
       if (!tier) return;
       const pid = el.dataset.id;
-      const i = tier.productIds.indexOf(pid);
-      if (i >= 0) tier.productIds.splice(i, 1);
-      else {
-        if (tier.productIds.length >= 2) { showToast('每个档位最多选择 2 个九宫格商品'); return; }
-        tier.productIds.push(pid);
-      }
+      if (!productById(pid)) return;
+      if (tier.productIds.indexOf(pid) >= 0) return;
+      tier.productIds = [pid];
       renderOverlays();
       return;
     }
@@ -3659,7 +3801,7 @@ svg{display:block}
       const nameInput = document.getElementById('tierName');
       const name = nameInput ? nameInput.value.trim() : '';
       if (!name) { showToast('请填写档位 / 礼品名称'); if (nameInput) nameInput.focus(); return; }
-      if (tier.productIds.length < 1 || tier.productIds.length > 2) { showToast('请为档位选择 1–2 个九宫格商品'); return; }
+      if (tier.productIds.length !== 1) { showToast('请为档位选择 1 个九宫格商品'); return; }
       tier.name = name;
       state.tierEditor = null;
       renderMain();
@@ -3673,7 +3815,7 @@ svg{display:block}
         if (!tier) return;
         const nameInput = document.getElementById('tierName');
         if (nameInput && nameInput.value.trim()) tier.name = nameInput.value.trim();
-        if (!tier.productIds.length) { showToast('请先选择 1–2 个九宫格商品'); return; }
+        if (!tier.productIds.length) { showToast('请先选择 1 个九宫格商品'); return; }
       }
       openPicker(el.dataset.id || null);
       return;
@@ -3931,6 +4073,9 @@ svg{display:block}
   document.getElementById('resetBtn').addEventListener('click', () => {
     clearTimeout(aiShareTimer);
     aiShareTimer = null;
+    try { sessionStorage.removeItem(FLOW_STORAGE_KEY); } catch (e) {}
+    MEMBERS.length = 0;
+    BASE_MEMBERS.forEach(m => MEMBERS.push(Object.assign({}, m)));
     state = initialState();
     document.getElementById('drawCount').textContent = '1';
     document.getElementById('actTitle').value = '内定活动 2';
@@ -3950,8 +4095,19 @@ svg{display:block}
     showToast('已重置演示');
   });
 
+  restoreFlowState();
+  const pickedResult = applyPickedFromUrl();
   renderMain();
   renderOverlays();
+  if (pickedResult && pickedResult.added) {
+    if (pickedResult.tier && pickedResult.tier.productIds.length) {
+      showToast('已添加 ' + pickedResult.added + ' 人到「' + pickedResult.tier.name + '」');
+    } else {
+      showToast('已添加 ' + pickedResult.added + ' 人，请指定礼品档位');
+      const pending = pendingMemberIds();
+      if (pending.length) setTimeout(() => openAssign(pending, false), 260);
+    }
+  }
 })();
 </script>
 </body>
